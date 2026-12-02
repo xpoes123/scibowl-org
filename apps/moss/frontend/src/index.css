@@ -1480,6 +1480,14 @@ button.word.wordBold {
   color: color-mix(in srgb, currentColor 85%, transparent);
 }
 
+/* Filled once the moderator picks the team / player, so the popup's default never looks already typed.
+   Same specificity as the hover rule above, so it must stay after it to win. */
+.attemptPopup button.active.picked .hotkeyHint {
+  background: var(--sb-text);
+  border-color: var(--sb-text);
+  color: var(--sb-card);
+}
+
 @media (hover: none) {
   .hotkeyHint {
     display: none;

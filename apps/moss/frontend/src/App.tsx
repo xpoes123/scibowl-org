@@ -963,7 +963,8 @@ type AttemptEditor = {
   left: number;
   top: number;
   selection: Omit<Attempt, "result">;
-  // True once the moderator chose the player (key or click), as opposed to the popup's default.
+  // True once the moderator chose the team / player (key or click), as opposed to the popup's default.
+  teamPicked?: boolean;
   playerPicked?: boolean;
 };
 
@@ -6035,13 +6036,21 @@ function ModeratorApp() {
                             <button
                               key={t.id}
                               type="button"
-                              className={active ? "active" : ""}
+                              className={[active ? "active" : "", active && currentAttemptEditor.teamPicked ? "picked" : ""]
+                                .filter(Boolean)
+                                .join(" ")}
                               disabled={disabled}
                               onClick={() => {
-                                if (t.id === currentAttemptEditor.selection.teamId) return;
+                                if (t.id === currentAttemptEditor.selection.teamId) {
+                                  // Re-picking the default team still confirms it.
+                                  setAttemptEditor((prev) => (prev ? { ...prev, teamPicked: true } : prev));
+                                  return;
+                                }
                                 const { playerPicked, ...picked } = selectionForTeam(t.id);
                                 setAttemptEditor((prev) =>
-                                  prev ? { ...prev, playerPicked, selection: { ...prev.selection, ...picked } } : prev
+                                  prev
+                                    ? { ...prev, teamPicked: true, playerPicked, selection: { ...prev.selection, ...picked } }
+                                    : prev
                                 );
                               }}
                               aria-label={`Select ${teamRoleLabelForIndex(idx)}`}
@@ -6061,7 +6070,9 @@ function ModeratorApp() {
                         onChange={(e) => {
                           const { playerPicked, ...picked } = selectionForTeam(e.target.value);
                           setAttemptEditor((prev) =>
-                            prev ? { ...prev, playerPicked, selection: { ...prev.selection, ...picked } } : prev
+                            prev
+                              ? { ...prev, teamPicked: true, playerPicked, selection: { ...prev.selection, ...picked } }
+                              : prev
                           );
                         }}
                         aria-label="Select team"
@@ -6087,7 +6098,13 @@ function ModeratorApp() {
                             <button
                               key={p.id}
                               type="button"
-                              className={["playerPickRow", active ? "active" : ""].filter(Boolean).join(" ")}
+                              className={[
+                                "playerPickRow",
+                                active ? "active" : "",
+                                active && currentAttemptEditor.playerPicked ? "picked" : "",
+                              ]
+                                .filter(Boolean)
+                                .join(" ")}
                               disabled={disabled}
                               onClick={() => {
                                 const playerId = p.id;
