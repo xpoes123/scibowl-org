@@ -123,7 +123,10 @@ function questionKey(packet_checksum: string, question_id: number): QuestionKey 
 function clean(text: string): string {
   return (text || "")
     .replace(/\\textbf\{\[[^\]]*\]\}/g, "")
+    // Moss renders \\ (outside math) as a line break, not a word.
+    .replace(/\\\\/g, " ")
     .replace(/\$[^$]*\$/g, "")
+    .replace(/\\\([\s\S]*?\\\)/g, "")
     .replace(/\s+/g, " ")
     .trim();
 }
