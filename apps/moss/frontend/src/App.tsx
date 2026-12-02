@@ -999,6 +999,9 @@ type AttemptEditor = {
   left: number;
   top: number;
   selection: Omit<Attempt, "result">;
+  // True once the moderator chose the team / player (key or click), as opposed to the popup's default.
+  teamPicked?: boolean;
+  playerPicked?: boolean;
 };
 
 type ScoresheetAttemptEditModalState = {
@@ -1029,6 +1032,35 @@ function getAnchorRectFromPoint(x: number, y: number): AnchorRect {
 
 function clamp(n: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, n));
+}
+
+// Hotkeys click the popup's own buttons, so disabled/selection rules stay in one place.
+function clickPopupHotkey(popup: HTMLElement | null, e: KeyboardEvent): boolean {
+  if (!popup || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return false;
+  const target = e.target instanceof HTMLElement ? e.target : null;
+  if (target?.closest("input, textarea, select, [contenteditable='true']")) return false;
+  // Enter on a Tab-focused popup button activates it natively (mouse clicks don't focus them, see keepFocusOnMouseDown).
+  if (e.key === "Enter" && target?.closest("button") && popup.contains(target)) return false;
+  const key = e.key === "Enter" || e.key === "=" ? "+" : e.key.toLowerCase();
+  const button = Array.from(popup.querySelectorAll<HTMLButtonElement>("[data-hotkey]")).find(
+    (b) => b.dataset.hotkey === key
+  );
+  if (!button || button.disabled) return false;
+  button.click();
+  return true;
+}
+
+// Mouse clicks on popup buttons shouldn't steal focus, or Enter would re-click them instead of marking Correct.
+function keepFocusOnMouseDown(e: React.MouseEvent) {
+  if (e.target instanceof HTMLElement && e.target.closest("button")) e.preventDefault();
+}
+
+function HotkeyHint({ k }: { k: string }) {
+  return (
+    <kbd className="hotkeyHint" aria-hidden="true">
+      {k}
+    </kbd>
+  );
 }
 
 function teamLetterLabelForIndex(index: number): string {
@@ -4612,7 +4644,11 @@ function ModeratorApp() {
     if (!attemptEditor) return;
 
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") setAttemptEditor(null);
+      if (e.key === "Escape") {
+        setAttemptEditor(null);
+        return;
+      }
+      if (clickPopupHotkey(attemptPopupRef.current, e)) e.preventDefault();
     }
 
     window.addEventListener("keydown", onKeyDown);
@@ -4623,7 +4659,11 @@ function ModeratorApp() {
     if (!bonusResultEditor) return;
 
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") setBonusResultEditor(null);
+      if (e.key === "Escape") {
+        setBonusResultEditor(null);
+        return;
+      }
+      if (clickPopupHotkey(bonusPopupRef.current, e)) e.preventDefault();
     }
 
     window.addEventListener("keydown", onKeyDown);
@@ -6364,6 +6404,7 @@ function ModeratorApp() {
               className="attemptPopup"
               role="dialog"
               aria-label="Mark attempt"
+              onMouseDown={keepFocusOnMouseDown}
               style={{ left: currentAttemptEditor.left, top: currentAttemptEditor.top }}
             >
               {popupQuestion.question_type !== "BONUS" && (() => {
@@ -6389,6 +6430,20 @@ function ModeratorApp() {
                   return available?.id ?? currentPlayerId;
                 }
 
+                // A player the moderator already picked keeps their slot on the new team, so "3B" and "B3"
+                // both land on B's third player. Otherwise fall back to the default pick.
+                function selectionForTeam(teamId: string): { teamId: string; playerId?: string; playerPicked: boolean } {
+                  const team = teams.find((t) => t.id === teamId);
+                  if (team && currentAttemptEditor.playerPicked) {
+                    const slot = activePlayers.findIndex((p) => p.id === currentAttemptEditor.selection.playerId);
+                    const sameSlot = slot >= 0 ? activePlayersForTeamAtTossup(team, tossupNumber)[slot] : undefined;
+                    if (sameSlot && !attemptedPlayerIds.has(sameSlot.id)) {
+                      return { teamId, playerId: sameSlot.id, playerPicked: true };
+                    }
+                  }
+                  return { teamId, playerId: pickPlayerIdForTeam(teamId), playerPicked: false };
+                }
+
                 return (
                   <div className="attemptPopupSelectors">
                     {useTeamToggle ? (
@@ -6400,19 +6455,29 @@ function ModeratorApp() {
                             <button
                               key={t.id}
                               type="button"
-                              className={active ? "active" : ""}
+                              className={[active ? "active" : "", active && currentAttemptEditor.teamPicked ? "picked" : ""]
+                                .filter(Boolean)
+                                .join(" ")}
                               disabled={disabled}
                               onClick={() => {
-                                if (t.id === currentAttemptEditor.selection.teamId) return;
-                                const teamId = t.id;
-                                const playerId = pickPlayerIdForTeam(teamId);
+                                if (t.id === currentAttemptEditor.selection.teamId) {
+                                  // Re-picking the default team still confirms it.
+                                  setAttemptEditor((prev) => (prev ? { ...prev, teamPicked: true } : prev));
+                                  return;
+                                }
+                                const { playerPicked, ...picked } = selectionForTeam(t.id);
                                 setAttemptEditor((prev) =>
-                                  prev ? { ...prev, selection: { ...prev.selection, teamId, playerId } } : prev
+                                  prev
+                                    ? { ...prev, teamPicked: true, playerPicked, selection: { ...prev.selection, ...picked } }
+                                    : prev
                                 );
                               }}
                               aria-label={`Select ${teamRoleLabelForIndex(idx)}`}
+                              aria-keyshortcuts={teamLetterLabelForIndex(idx)}
+                              data-hotkey={teamLetterLabelForIndex(idx).toLowerCase()}
                             >
                               {teamRoleLabelForIndex(idx)}
+                              <HotkeyHint k={teamLetterLabelForIndex(idx)} />
                             </button>
                           );
                         })}
@@ -6422,10 +6487,11 @@ function ModeratorApp() {
                         className="selectInput"
                         value={currentAttemptEditor.selection.teamId}
                         onChange={(e) => {
-                          const teamId = e.target.value;
-                          const playerId = pickPlayerIdForTeam(teamId);
+                          const { playerPicked, ...picked } = selectionForTeam(e.target.value);
                           setAttemptEditor((prev) =>
-                            prev ? { ...prev, selection: { ...prev.selection, teamId, playerId } } : prev
+                            prev
+                              ? { ...prev, teamPicked: true, playerPicked, selection: { ...prev.selection, ...picked } }
+                              : prev
                           );
                         }}
                         aria-label="Select team"
@@ -6451,18 +6517,27 @@ function ModeratorApp() {
                             <button
                               key={p.id}
                               type="button"
-                              className={["playerPickRow", active ? "active" : ""].filter(Boolean).join(" ")}
+                              className={[
+                                "playerPickRow",
+                                active ? "active" : "",
+                                active && currentAttemptEditor.playerPicked ? "picked" : "",
+                              ]
+                                .filter(Boolean)
+                                .join(" ")}
                               disabled={disabled}
                               onClick={() => {
                                 const playerId = p.id;
                                 setAttemptEditor((prev) =>
-                                  prev ? { ...prev, selection: { ...prev.selection, playerId } } : prev
+                                  prev ? { ...prev, playerPicked: true, selection: { ...prev.selection, playerId } } : prev
                                 );
                               }}
                               role="option"
                               aria-selected={active}
+                              aria-keyshortcuts={String(idx + 1)}
+                              data-hotkey={String(idx + 1)}
                             >
-                              {p.name || `Player ${idx + 1}`}
+                              <span className="playerPickName">{p.name || `Player ${idx + 1}`}</span>
+                              <HotkeyHint k={String(idx + 1)} />
                             </button>
                           );
                         })}
@@ -6474,7 +6549,7 @@ function ModeratorApp() {
                         onChange={(e) => {
                           const playerId = e.target.value;
                           setAttemptEditor((prev) =>
-                            prev ? { ...prev, selection: { ...prev.selection, playerId } } : prev
+                            prev ? { ...prev, playerPicked: true, selection: { ...prev.selection, playerId } } : prev
                           );
                         }}
                         aria-label="Select player"
@@ -6501,8 +6576,11 @@ function ModeratorApp() {
                     setAttemptResult(popupQuestion.id, "correct");
                     setAttemptEditor(null);
                   }}
+                  aria-keyshortcuts="Enter"
+                  data-hotkey="+"
                 >
                   {popupQuestion.question_type === "BONUS" ? "Correct (+10)" : "Correct"}
+                  <HotkeyHint k="↵" />
                 </button>
                 <button
                   type="button"
@@ -6511,8 +6589,11 @@ function ModeratorApp() {
                     setAttemptResult(popupQuestion.id, "incorrect");
                     setAttemptEditor(null);
                   }}
+                  aria-keyshortcuts="-"
+                  data-hotkey="-"
                 >
                   {popupQuestion.question_type === "BONUS" ? "Incorrect (0)" : "Incorrect"}
+                  <HotkeyHint k="−" />
                 </button>
               </div>
             </div>
@@ -6531,6 +6612,7 @@ function ModeratorApp() {
               className="attemptPopup"
               role="dialog"
               aria-label="Mark bonus"
+              onMouseDown={keepFocusOnMouseDown}
               style={{ left: bonusResultEditor.left, top: bonusResultEditor.top }}
             >
               <div className="attemptPopupButtons">
@@ -6541,8 +6623,11 @@ function ModeratorApp() {
                     setBonusResult(bonusQuestion, "correct");
                     setBonusResultEditor(null);
                   }}
+                  aria-keyshortcuts="Enter"
+                  data-hotkey="+"
                 >
                   Correct (+10)
+                  <HotkeyHint k="↵" />
                 </button>
                 <button
                   type="button"
@@ -6552,8 +6637,11 @@ function ModeratorApp() {
                     setBonusResult(bonusQuestion, "incorrect");
                     setBonusResultEditor(null);
                   }}
+                  aria-keyshortcuts="-"
+                  data-hotkey="-"
                 >
                   Incorrect (0)
+                  <HotkeyHint k="−" />
                 </button>
               </div>
             </div>

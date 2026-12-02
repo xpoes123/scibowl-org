@@ -1508,6 +1508,71 @@ button.word.wordBold {
   gap: 8px;
 }
 
+.attemptPopup button {
+  position: relative;
+}
+
+.attemptPopup .playerPickRow {
+  padding-right: 34px;
+}
+
+.playerPickName {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hotkeyHint {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  /* Flat outline: tinted from the button's own text color so it works on light and dark buttons. */
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 5px;
+  color: color-mix(in srgb, currentColor 60%, transparent);
+  font: 500 11px/16px system-ui, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+
+.attemptPopup .scoreToggle .hotkeyHint {
+  position: static;
+  transform: none;
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: 1px;
+}
+
+.attemptPopup button:disabled .hotkeyHint {
+  display: none;
+}
+
+.attemptPopup button.active .hotkeyHint,
+.attemptPopup button:hover:not(:disabled) .hotkeyHint {
+  border-color: color-mix(in srgb, currentColor 35%, transparent);
+  color: color-mix(in srgb, currentColor 85%, transparent);
+}
+
+/* Filled once the moderator picks the team / player, so the popup's default never looks already typed.
+   Same specificity as the hover rule above, so it must stay after it to win. */
+.attemptPopup button.active.picked .hotkeyHint {
+  background: var(--sb-text);
+  border-color: var(--sb-text);
+  color: var(--sb-card);
+}
+
+@media (hover: none) {
+  .hotkeyHint {
+    display: none;
+  }
+}
+
 .answer {
   margin-top: 12px;
   padding: 14px;
