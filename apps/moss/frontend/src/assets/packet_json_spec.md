@@ -22,6 +22,23 @@ This packet format wraps a list of question objects with minimal metadata.
   - `SHORT_ANSWER`: string.
 - `source` (string, optional): Packet source label.
 
+## Text formatting
+`question_text`, each entry in `options`, and string `correct_answer` values support a small LaTeX-style subset. Anything else is shown as written.
+
+| What | Write in the JSON string | Notes |
+|---|---|---|
+| Line break | `"\n"` (JSON newline escape), or `"\\\\"` (LaTeX `\\`) | `\\` is only a line break outside math. A blank line (`"\n\n"`) is kept, but a longer run of breaks shows as one blank line. |
+| Inline math | `"$x^2$"` or `"\\(x^2\\)"` | Rendered with KaTeX. Display math (`$$...$$`, `\[...\]`) is not supported. |
+| Bold | `"\\textbf{...}"` | Commonly used for pronunciation guides, e.g. `"\\textbf{[TOO-byuh-lin]}"`. |
+| Subscript / superscript | `"H_{2}O"`, `"x^{2}"` | Outside math only; converted to Unicode characters. |
+
+Remember that a backslash must itself be escaped in JSON: LaTeX `\\` is `"\\\\"` in the file, and `\(` is `"\\("`.
+
+Example multi-part bonus:
+```json
+"question_text": "Answer the following two questions:\n\n1) Which of the following is true?\nW) First choice\nX) Second choice\n\n2) What is the name of the anion?"
+```
+
 ## Example
 ```json
 {

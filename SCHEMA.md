@@ -73,7 +73,7 @@ An individual tossup or bonus question, belonging to a specific pair within a pa
 | `id` | Primary key. |
 | `packet` | FK → `Packet`. The packet this question belongs to. |
 | `pair_id` | 1-based index of the tossup/bonus pair within the packet (both the tossup and bonus share the same `pair_id`). |
-| `question_text` | The full text of the question prompt. |
+| `question_text` | The full text of the question prompt. Supports line breaks and a LaTeX subset; see [Text formatting](apps/moss/frontend/src/assets/packet_json_spec.md#text-formatting). |
 | `category` | Subject category: `BIOLOGY`, `CHEMISTRY`, `PHYSICS`, `EARTH_SPACE`, `MATH`, `ENERGY`, or `OTHER`. |
 | `question_style` | Answer format: `MULTIPLE_CHOICE`, `SHORT_ANSWER`, `IDENTIFY_ALL`, or `RANK`. |
 | `question_type` | Whether this is a `TOSSUP` or `BONUS` question. |
