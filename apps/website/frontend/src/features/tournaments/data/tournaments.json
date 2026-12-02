@@ -1273,5 +1273,112 @@
         "contacts": [],
         "links": [],
         "updated_at": "2026-11-12T00:00:00Z"
+    },
+    {
+        "slug": "berkeley-science-bowl-2026",
+        "name": "Berkeley Science Bowl 2026",
+        "status": "PUBLISHED",
+        "mode": "IN_PERSON",
+        "timezone": "America/Los_Angeles",
+        "dates": {
+            "start": "2026-12-05",
+            "end": "2026-12-05"
+        },
+        "divisions": [
+            "HS"
+        ],
+        "location": {
+            "city": "Berkeley",
+            "state": "CA",
+            "address": "UC Berkeley"
+        },
+        "difficulty": "Regionals to Nationals-level",
+        "notes": {
+            "logistics": "Hosted by ACS@Berkeley. Teams of 4-5 students (strict cap of 5); each school needs a non-competing adult chaperone. Eliminated teams can play informal scrimmages in the afternoon.",
+            "writing_team": "UC Berkeley student volunteers (ACS@Berkeley)"
+        },
+        "format": {
+            "summary": "5 round robin rounds in the morning, followed by a double elimination bracket, a championship qualifier, and a championship. Questions range from Regionals-level in round robin to Nationals-level by the end of double elimination.",
+            "rounds_guaranteed": 5
+        },
+        "contacts": [
+            {
+                "type": "EMAIL",
+                "value": "acsberkeley@berkeley.edu",
+                "label": "ACS@Berkeley"
+            }
+        ],
+        "registration": {
+            "method": "WEBSITE",
+            "instructions": "See the tournament website for registration details.",
+            "url": "https://www.berkeleysb.org/",
+            "deadlines": []
+        },
+        "links": [
+            {
+                "type": "WEBSITE",
+                "url": "https://www.berkeleysb.org/",
+                "label": "Website"
+            },
+            {
+                "type": "OTHER",
+                "url": "https://www.berkeleysb.org/resources/rules-and-samples",
+                "label": "Rules and Samples"
+            }
+        ],
+        "updated_at": "2026-12-01T00:00:00Z"
+    },
+    {
+        "slug": "rice-science-bowl-2026",
+        "name": "Rice x Berkeley Science Bowl Invitational 2026",
+        "status": "PUBLISHED",
+        "mode": "IN_PERSON",
+        "timezone": "America/Chicago",
+        "dates": {
+            "start": "2026-12-05",
+            "end": "2026-12-05"
+        },
+        "divisions": [
+            "HS"
+        ],
+        "location": {
+            "city": "Houston",
+            "state": "TX",
+            "address": "Rice University"
+        },
+        "difficulty": "Regionals to Nationals-level",
+        "notes": {
+            "logistics": "8:30 AM - 6:30 PM. Capped at 24 teams. Eliminated teams can join afternoon scrimmages, a Rice campus tour, and a Rice student Q&A.",
+            "writing_team": "Berkeley Science Bowl 2026 (mirror set)"
+        },
+        "format": {
+            "summary": "Mirror of Berkeley Science Bowl, using the same questions, rules, and format. 5 round robin rounds in the morning, followed by a double elimination bracket, a championship qualifier, and a championship. Questions range from Regionals-level in round robin to Nationals-level by the end of double elimination.",
+            "rounds_guaranteed": 5
+        },
+        "contacts": [
+            {
+                "type": "EMAIL",
+                "value": "rice.sciencebowl@gmail.com",
+                "label": "Tournament Directors"
+            }
+        ],
+        "registration": {
+            "method": "FORM",
+            "instructions": "Registration is closed.",
+            "deadlines": []
+        },
+        "links": [
+            {
+                "type": "WEBSITE",
+                "url": "https://www.ricesciencebowl.com/",
+                "label": "Website"
+            },
+            {
+                "type": "OTHER",
+                "url": "https://www.ricesciencebowl.com/s/Tournament-Schedule-a442.pdf",
+                "label": "Tournament Schedule"
+            }
+        ],
+        "updated_at": "2026-12-01T00:00:00Z"
     }
 ]
