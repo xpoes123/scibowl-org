@@ -151,6 +151,8 @@ STAGE_RE = re.compile(r"^(ROUND[ _]ROBIN|DOUBLE[ _]ELIM(?:INATION)?)[ _]?(\d+)$"
 # Drop pronunciation hints and LaTeX so word_index aligns with what MoSS speaks.
 PRONUNCIATION_RE = re.compile(r"\\textbf\{\[[^\]]*\]\}")
 LATEX_INLINE_RE = re.compile(r"\$[^$]*\$")
+LATEX_PAREN_INLINE_RE = re.compile(r"\\\(.*?\\\)", re.DOTALL)
+LATEX_LINE_BREAK_RE = re.compile(r"\\\\")
 
 
 def normalize_stage(name: str) -> tuple[str, int]:
@@ -171,7 +173,10 @@ def normalize_stage(name: str) -> tuple[str, int]:
 def strip_for_words(text: str) -> str:
     """Strip pronunciation + LaTeX so split() word indices line up with what's read."""
     cleaned = PRONUNCIATION_RE.sub("", text or "")
+    # Moss renders \\ (outside math) as a line break, not a word.
+    cleaned = LATEX_LINE_BREAK_RE.sub(" ", cleaned)
     cleaned = LATEX_INLINE_RE.sub("", cleaned)
+    cleaned = LATEX_PAREN_INLINE_RE.sub("", cleaned)
     return re.sub(r"\s+", " ", cleaned).strip()
 
 

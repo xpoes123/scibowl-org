@@ -3,7 +3,8 @@ export type PacketTextFlavor = "plain" | "texlite";
 export type RichTextPart =
   | { kind: "text"; content: string }
   | { kind: "math"; latex: string }
-  | { kind: "bold"; content: string };
+  | { kind: "bold"; content: string }
+  | { kind: "break" };
 
 export type RenderPacketTextOptions = {
   flavor?: PacketTextFlavor;
@@ -94,7 +95,8 @@ function toSuperscript(text: string): string {
 }
 
 /**
- * Splits text into rich parts: plain text, inline math ($...$), and bold (\textbf{...}).
+ * Splits text into rich parts: plain text, inline math ($...$ or \(...\)), bold (\textbf{...}),
+ * and line breaks (newlines, or the LaTeX line break `\\` outside math).
  * Math content is passed as-is to KaTeX. Text content has TeX-lite scripts converted.
  */
 export function splitRichParts(rawText: string): RichTextPart[] {
@@ -123,6 +125,35 @@ export function splitRichParts(rawText: string): RichTextPart[] {
       }
     }
 
+    // \(...\) inline math
+    if (rawText.startsWith("\\(", i)) {
+      const start = i + 2;
+      const end = rawText.indexOf("\\)", start);
+      if (end !== -1) {
+        flushText();
+        const latex = rawText.slice(start, end);
+        if (latex) parts.push({ kind: "math", latex });
+        i = end + 2;
+        continue;
+      }
+    }
+
+    // Line break: \n or \r\n
+    if (rawText[i] === "\n" || (rawText[i] === "\r" && rawText[i + 1] === "\n")) {
+      flushText();
+      parts.push({ kind: "break" });
+      i += rawText[i] === "\r" ? 2 : 1;
+      continue;
+    }
+
+    // LaTeX line break: \\ (only outside math; math is consumed above)
+    if (rawText.startsWith("\\\\", i)) {
+      flushText();
+      parts.push({ kind: "break" });
+      i += 2;
+      continue;
+    }
+
     // \textbf{...}
     if (rawText.startsWith("\\textbf{", i)) {
       flushText();
@@ -145,7 +176,39 @@ export function splitRichParts(rawText: string): RichTextPart[] {
   }
 
   flushText();
-  return parts;
+  return normalizeBreaks(parts);
+}
+
+/**
+ * Trims whitespace that touches a line break (so "a \n b" doesn't leave stray
+ * spaces at line edges), caps a run of breaks at two (one blank line), and drops
+ * breaks at the very start or end of the text.
+ *
+ * The cap matters because authors unsure which syntax works often combine them
+ * (e.g. "\n\\ \\"), which would otherwise stack up several blank lines.
+ */
+function normalizeBreaks(parts: RichTextPart[]): RichTextPart[] {
+  const out: RichTextPart[] = [];
+  for (let idx = 0; idx < parts.length; idx += 1) {
+    const part = parts[idx];
+    if (part.kind === "break") {
+      const n = out.length;
+      if (out[n - 1]?.kind === "break" && out[n - 2]?.kind === "break") continue;
+      out.push(part);
+      continue;
+    }
+    if (part.kind !== "text") {
+      out.push(part);
+      continue;
+    }
+    let content = part.content;
+    if (out[out.length - 1]?.kind === "break") content = content.replace(/^\s+/, "");
+    if (parts[idx + 1]?.kind === "break") content = content.replace(/\s+$/, "");
+    if (content) out.push({ kind: "text", content });
+  }
+  while (out[0]?.kind === "break") out.shift();
+  while (out[out.length - 1]?.kind === "break") out.pop();
+  return out;
 }
 
 function renderTeXLiteScriptsToUnicode(text: string): string {
