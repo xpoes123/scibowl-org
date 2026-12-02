@@ -119,6 +119,7 @@ function renderRichParts(parts: RichTextPart[]): ReactNode {
       return <span key={i} className="mathInline" dangerouslySetInnerHTML={{ __html: html }} />;
     }
     if (part.kind === "bold") return <strong key={i}>{part.content}</strong>;
+    if (part.kind === "break") return <br key={i} />;
     return <span key={i}>{part.content}</span>;
   });
 }
@@ -854,6 +855,7 @@ function tokenizeText(text: string): TextSegment[] {
 
 type TokenizedRichTextSegment =
   | { kind: "sep"; text: string }
+  | { kind: "break" }
   | { kind: "math"; latex: string; partIndex: number }
   | { kind: "word"; chunks: Array<{ text: string; bold: boolean }> };
 
@@ -864,6 +866,11 @@ function tokenizeRichPartsForWordSelection(richParts: RichTextPart[]): Tokenized
     const part = richParts[partIndex];
     if (part.kind === "math") {
       segments.push({ kind: "math", latex: part.latex, partIndex });
+      continue;
+    }
+    if (part.kind === "break") {
+      // Line breaks are separators, not words, so they never shift buzz word indices.
+      segments.push({ kind: "break" });
       continue;
     }
 
@@ -896,6 +903,7 @@ function needsLeadingSpaceBeforeRichParts(parts: RichTextPart[]): boolean {
   if (parts.length === 0) return false;
   const first = parts[0];
   if (first.kind === "math") return true;
+  if (first.kind === "break") return false;
   return !/^\s/.test(first.content);
 }
 
@@ -4959,6 +4967,10 @@ function ModeratorApp() {
                   );
                 }
 
+                if (seg.kind === "break") {
+                  return <br key={`q-br-${segIndex}`} />;
+                }
+
                 if (seg.kind === "sep") {
                   return (
                     <span key={`q-sep-${segIndex}`} aria-hidden="true">
@@ -5098,6 +5110,10 @@ function ModeratorApp() {
                             dangerouslySetInnerHTML={{ __html: html }}
                           />
                         );
+                      }
+
+                      if (seg.kind === "break") {
+                        return <br key={`o-${optionIndex}-br-${segIndex}`} />;
                       }
 
                       if (seg.kind === "sep") {

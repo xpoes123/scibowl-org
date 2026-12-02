@@ -29,3 +29,44 @@ describe("splitRichParts inline math", () => {
     expect(splitRichParts("a \\( b")).toEqual([{ kind: "text", content: "a \\( b" }]);
   });
 });
+
+describe("splitRichParts line breaks", () => {
+  it("turns a newline into a break and trims whitespace around it", () => {
+    expect(splitRichParts("Order these: \n1) Proxima \n2) Polaris")).toEqual([
+      { kind: "text", content: "Order these:" },
+      { kind: "break" },
+      { kind: "text", content: "1) Proxima" },
+      { kind: "break" },
+      { kind: "text", content: "2) Polaris" },
+    ]);
+  });
+
+  it("handles CRLF newlines", () => {
+    expect(splitRichParts("a\r\nb")).toEqual([
+      { kind: "text", content: "a" },
+      { kind: "break" },
+      { kind: "text", content: "b" },
+    ]);
+  });
+
+  it("keeps a blank line from two newlines", () => {
+    expect(splitRichParts("image:\n\n1) What")).toEqual([
+      { kind: "text", content: "image:" },
+      { kind: "break" },
+      { kind: "break" },
+      { kind: "text", content: "1) What" },
+    ]);
+  });
+
+  it("drops leading and trailing breaks", () => {
+    expect(splitRichParts("\n text \n")).toEqual([{ kind: "text", content: "text" }]);
+  });
+
+  it("puts breaks next to math", () => {
+    expect(splitRichParts("$x$\n$y$")).toEqual([
+      { kind: "math", latex: "x" },
+      { kind: "break" },
+      { kind: "math", latex: "y" },
+    ]);
+  });
+});

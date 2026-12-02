@@ -3,7 +3,8 @@ export type PacketTextFlavor = "plain" | "texlite";
 export type RichTextPart =
   | { kind: "text"; content: string }
   | { kind: "math"; latex: string }
-  | { kind: "bold"; content: string };
+  | { kind: "bold"; content: string }
+  | { kind: "break" };
 
 export type RenderPacketTextOptions = {
   flavor?: PacketTextFlavor;
@@ -94,7 +95,8 @@ function toSuperscript(text: string): string {
 }
 
 /**
- * Splits text into rich parts: plain text, inline math ($...$ or \(...\)), and bold (\textbf{...}).
+ * Splits text into rich parts: plain text, inline math ($...$ or \(...\)), bold (\textbf{...}),
+ * and line breaks (newlines).
  * Math content is passed as-is to KaTeX. Text content has TeX-lite scripts converted.
  */
 export function splitRichParts(rawText: string): RichTextPart[] {
@@ -136,6 +138,14 @@ export function splitRichParts(rawText: string): RichTextPart[] {
       }
     }
 
+    // Line break: \n or \r\n
+    if (rawText[i] === "\n" || (rawText[i] === "\r" && rawText[i + 1] === "\n")) {
+      flushText();
+      parts.push({ kind: "break" });
+      i += rawText[i] === "\r" ? 2 : 1;
+      continue;
+    }
+
     // \textbf{...}
     if (rawText.startsWith("\\textbf{", i)) {
       flushText();
@@ -158,7 +168,29 @@ export function splitRichParts(rawText: string): RichTextPart[] {
   }
 
   flushText();
-  return parts;
+  return normalizeBreaks(parts);
+}
+
+/**
+ * Trims whitespace that touches a line break (so "a \n b" doesn't leave stray
+ * spaces at line edges) and drops breaks at the very start or end of the text.
+ */
+function normalizeBreaks(parts: RichTextPart[]): RichTextPart[] {
+  const out: RichTextPart[] = [];
+  for (let idx = 0; idx < parts.length; idx += 1) {
+    const part = parts[idx];
+    if (part.kind !== "text") {
+      out.push(part);
+      continue;
+    }
+    let content = part.content;
+    if (out[out.length - 1]?.kind === "break") content = content.replace(/^\s+/, "");
+    if (parts[idx + 1]?.kind === "break") content = content.replace(/\s+$/, "");
+    if (content) out.push({ kind: "text", content });
+  }
+  while (out[0]?.kind === "break") out.shift();
+  while (out[out.length - 1]?.kind === "break") out.pop();
+  return out;
 }
 
 function renderTeXLiteScriptsToUnicode(text: string): string {
