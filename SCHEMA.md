@@ -75,10 +75,10 @@ An individual tossup or bonus question, belonging to a specific pair within a pa
 | `pair_id` | 1-based index of the tossup/bonus pair within the packet (both the tossup and bonus share the same `pair_id`). |
 | `question_text` | The full text of the question prompt. Supports line breaks and a LaTeX subset; see [Text formatting](apps/moss/frontend/src/assets/packet_json_spec.md#text-formatting). |
 | `category` | Subject category: `BIOLOGY`, `CHEMISTRY`, `PHYSICS`, `EARTH_SPACE`, `MATH`, `ENERGY`, or `OTHER`. |
-| `question_style` | Answer format: `MULTIPLE_CHOICE`, `SHORT_ANSWER`, `IDENTIFY_ALL`, or `RANK`. |
+| `question_style` | Answer format: `MULTIPLE_CHOICE`, `SHORT_ANSWER`, `IDENTIFY_ALL`, or `RANK`. Use `IDENTIFY_ALL` / `RANK` (not `SHORT_ANSWER` with the items typed into the text) for "Identify all…" and "Rank/Order…" questions; see [Question styles](apps/moss/frontend/src/assets/packet_json_spec.md#question-styles). |
 | `question_type` | Whether this is a `TOSSUP` or `BONUS` question. |
-| `options` | JSON array of answer-choice strings; empty for `SHORT_ANSWER` questions. |
-| `correct_answer` | JSON value whose type depends on `question_style`: a string label (e.g. `"W"`) for `MULTIPLE_CHOICE`/`SHORT_ANSWER`, or an array of 0-based option indices for `IDENTIFY_ALL` and `RANK`. |
+| `options` | JSON array of strings: the W/X/Y/Z choices for `MULTIPLE_CHOICE`, or the numbered items for `IDENTIFY_ALL` / `RANK`; empty for `SHORT_ANSWER`. |
+| `correct_answer` | JSON value whose type depends on `question_style`: a string label (e.g. `"W"`) for `MULTIPLE_CHOICE`/`SHORT_ANSWER`, or an array of **1-based** option numbers for `IDENTIFY_ALL` (the correct items; `[]` means none) and `RANK` (the items in the asked-for order). |
 | `explanation` | Optional explanation of the correct answer. |
 | `checksum` | SHA-256 of the canonicalized question content; used for deduplication. |
 | `created_at` | Timestamp set on creation. |
