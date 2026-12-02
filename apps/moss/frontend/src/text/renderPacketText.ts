@@ -96,7 +96,7 @@ function toSuperscript(text: string): string {
 
 /**
  * Splits text into rich parts: plain text, inline math ($...$ or \(...\)), bold (\textbf{...}),
- * and line breaks (newlines).
+ * and line breaks (newlines, or the LaTeX line break `\\` outside math).
  * Math content is passed as-is to KaTeX. Text content has TeX-lite scripts converted.
  */
 export function splitRichParts(rawText: string): RichTextPart[] {
@@ -143,6 +143,14 @@ export function splitRichParts(rawText: string): RichTextPart[] {
       flushText();
       parts.push({ kind: "break" });
       i += rawText[i] === "\r" ? 2 : 1;
+      continue;
+    }
+
+    // LaTeX line break: \\ (only outside math; math is consumed above)
+    if (rawText.startsWith("\\\\", i)) {
+      flushText();
+      parts.push({ kind: "break" });
+      i += 2;
       continue;
     }
 

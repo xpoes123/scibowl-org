@@ -70,3 +70,27 @@ describe("splitRichParts line breaks", () => {
     ]);
   });
 });
+
+describe("splitRichParts LaTeX \\\\ line breaks", () => {
+  it("treats \\\\ outside math as a break", () => {
+    expect(splitRichParts("zeroes? \\\\ W) All \\\\ X) Odd")).toEqual([
+      { kind: "text", content: "zeroes?" },
+      { kind: "break" },
+      { kind: "text", content: "W) All" },
+      { kind: "break" },
+      { kind: "text", content: "X) Odd" },
+    ]);
+  });
+
+  it("leaves \\\\ inside math for KaTeX", () => {
+    expect(splitRichParts("$a \\\\ b$")).toEqual([{ kind: "math", latex: "a \\\\ b" }]);
+  });
+
+  it("does not confuse \\\\( with a \\( math delimiter", () => {
+    expect(splitRichParts("a\\\\(b)")).toEqual([
+      { kind: "text", content: "a" },
+      { kind: "break" },
+      { kind: "text", content: "(b)" },
+    ]);
+  });
+});
