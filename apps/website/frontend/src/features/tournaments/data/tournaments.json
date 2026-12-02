@@ -1310,8 +1310,7 @@
         ],
         "registration": {
             "method": "WEBSITE",
-            "instructions": "See the tournament website for registration details.",
-            "url": "https://www.berkeleysb.org/",
+            "instructions": "Registration is closed.",
             "deadlines": []
         },
         "links": [
