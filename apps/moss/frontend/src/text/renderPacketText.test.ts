@@ -94,3 +94,38 @@ describe("splitRichParts LaTeX \\\\ line breaks", () => {
     ]);
   });
 });
+
+describe("splitRichParts break runs", () => {
+  it("caps a run of breaks at one blank line", () => {
+    expect(splitRichParts("image:\n\\\\ \\\\ 1) Which")).toEqual([
+      { kind: "text", content: "image:" },
+      { kind: "break" },
+      { kind: "break" },
+      { kind: "text", content: "1) Which" },
+    ]);
+    expect(splitRichParts("a\n\n\n\nb")).toEqual([
+      { kind: "text", content: "a" },
+      { kind: "break" },
+      { kind: "break" },
+      { kind: "text", content: "b" },
+    ]);
+  });
+
+  it("lays out a mixed-syntax multi-part bonus as intended", () => {
+    const text =
+      "about the image:\n\\\\ \\\\ 1) Which is true? \\\\ W) A \\\\ X) B\n\\\\\\\\ 2) Identify all";
+    expect(splitRichParts(text)).toEqual([
+      { kind: "text", content: "about the image:" },
+      { kind: "break" },
+      { kind: "break" },
+      { kind: "text", content: "1) Which is true?" },
+      { kind: "break" },
+      { kind: "text", content: "W) A" },
+      { kind: "break" },
+      { kind: "text", content: "X) B" },
+      { kind: "break" },
+      { kind: "break" },
+      { kind: "text", content: "2) Identify all" },
+    ]);
+  });
+});

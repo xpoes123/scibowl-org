@@ -181,12 +181,22 @@ export function splitRichParts(rawText: string): RichTextPart[] {
 
 /**
  * Trims whitespace that touches a line break (so "a \n b" doesn't leave stray
- * spaces at line edges) and drops breaks at the very start or end of the text.
+ * spaces at line edges), caps a run of breaks at two (one blank line), and drops
+ * breaks at the very start or end of the text.
+ *
+ * The cap matters because authors unsure which syntax works often combine them
+ * (e.g. "\n\\ \\"), which would otherwise stack up several blank lines.
  */
 function normalizeBreaks(parts: RichTextPart[]): RichTextPart[] {
   const out: RichTextPart[] = [];
   for (let idx = 0; idx < parts.length; idx += 1) {
     const part = parts[idx];
+    if (part.kind === "break") {
+      const n = out.length;
+      if (out[n - 1]?.kind === "break" && out[n - 2]?.kind === "break") continue;
+      out.push(part);
+      continue;
+    }
     if (part.kind !== "text") {
       out.push(part);
       continue;
