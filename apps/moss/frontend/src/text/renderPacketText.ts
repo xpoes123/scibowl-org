@@ -94,7 +94,7 @@ function toSuperscript(text: string): string {
 }
 
 /**
- * Splits text into rich parts: plain text, inline math ($...$), and bold (\textbf{...}).
+ * Splits text into rich parts: plain text, inline math ($...$ or \(...\)), and bold (\textbf{...}).
  * Math content is passed as-is to KaTeX. Text content has TeX-lite scripts converted.
  */
 export function splitRichParts(rawText: string): RichTextPart[] {
@@ -119,6 +119,19 @@ export function splitRichParts(rawText: string): RichTextPart[] {
         const latex = rawText.slice(start, end);
         if (latex) parts.push({ kind: "math", latex });
         i = end + 1;
+        continue;
+      }
+    }
+
+    // \(...\) inline math
+    if (rawText.startsWith("\\(", i)) {
+      const start = i + 2;
+      const end = rawText.indexOf("\\)", start);
+      if (end !== -1) {
+        flushText();
+        const latex = rawText.slice(start, end);
+        if (latex) parts.push({ kind: "math", latex });
+        i = end + 2;
         continue;
       }
     }
