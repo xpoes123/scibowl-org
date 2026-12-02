@@ -963,6 +963,8 @@ type AttemptEditor = {
   left: number;
   top: number;
   selection: Omit<Attempt, "result">;
+  // True once the moderator chose the player (key or click), as opposed to the popup's default.
+  playerPicked?: boolean;
 };
 
 type ScoresheetAttemptEditModalState = {
@@ -6008,6 +6010,20 @@ function ModeratorApp() {
                   return available?.id ?? currentPlayerId;
                 }
 
+                // A player the moderator already picked keeps their slot on the new team, so "3B" and "B3"
+                // both land on B's third player. Otherwise fall back to the default pick.
+                function selectionForTeam(teamId: string): { teamId: string; playerId?: string; playerPicked: boolean } {
+                  const team = teams.find((t) => t.id === teamId);
+                  if (team && currentAttemptEditor.playerPicked) {
+                    const slot = activePlayers.findIndex((p) => p.id === currentAttemptEditor.selection.playerId);
+                    const sameSlot = slot >= 0 ? activePlayersForTeamAtTossup(team, tossupNumber)[slot] : undefined;
+                    if (sameSlot && !attemptedPlayerIds.has(sameSlot.id)) {
+                      return { teamId, playerId: sameSlot.id, playerPicked: true };
+                    }
+                  }
+                  return { teamId, playerId: pickPlayerIdForTeam(teamId), playerPicked: false };
+                }
+
                 return (
                   <div className="attemptPopupSelectors">
                     {useTeamToggle ? (
@@ -6023,10 +6039,9 @@ function ModeratorApp() {
                               disabled={disabled}
                               onClick={() => {
                                 if (t.id === currentAttemptEditor.selection.teamId) return;
-                                const teamId = t.id;
-                                const playerId = pickPlayerIdForTeam(teamId);
+                                const { playerPicked, ...picked } = selectionForTeam(t.id);
                                 setAttemptEditor((prev) =>
-                                  prev ? { ...prev, selection: { ...prev.selection, teamId, playerId } } : prev
+                                  prev ? { ...prev, playerPicked, selection: { ...prev.selection, ...picked } } : prev
                                 );
                               }}
                               aria-label={`Select ${teamRoleLabelForIndex(idx)}`}
@@ -6044,10 +6059,9 @@ function ModeratorApp() {
                         className="selectInput"
                         value={currentAttemptEditor.selection.teamId}
                         onChange={(e) => {
-                          const teamId = e.target.value;
-                          const playerId = pickPlayerIdForTeam(teamId);
+                          const { playerPicked, ...picked } = selectionForTeam(e.target.value);
                           setAttemptEditor((prev) =>
-                            prev ? { ...prev, selection: { ...prev.selection, teamId, playerId } } : prev
+                            prev ? { ...prev, playerPicked, selection: { ...prev.selection, ...picked } } : prev
                           );
                         }}
                         aria-label="Select team"
@@ -6078,7 +6092,7 @@ function ModeratorApp() {
                               onClick={() => {
                                 const playerId = p.id;
                                 setAttemptEditor((prev) =>
-                                  prev ? { ...prev, selection: { ...prev.selection, playerId } } : prev
+                                  prev ? { ...prev, playerPicked: true, selection: { ...prev.selection, playerId } } : prev
                                 );
                               }}
                               role="option"
@@ -6099,7 +6113,7 @@ function ModeratorApp() {
                         onChange={(e) => {
                           const playerId = e.target.value;
                           setAttemptEditor((prev) =>
-                            prev ? { ...prev, selection: { ...prev.selection, playerId } } : prev
+                            prev ? { ...prev, playerPicked: true, selection: { ...prev.selection, playerId } } : prev
                           );
                         }}
                         aria-label="Select player"
