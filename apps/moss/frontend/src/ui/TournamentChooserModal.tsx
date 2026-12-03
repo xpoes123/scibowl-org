@@ -46,6 +46,27 @@ function getDateYmdInTimeZone(now: Date, timeZone: string): string | null {
   }
 }
 
+type TournamentStatus = "LIVE" | "UPCOMING" | "FINISHED";
+
+// Sort order: live, then upcoming (soonest first), then finished (most recent first).
+const STATUS_RANK: Record<TournamentStatus, number> = { LIVE: 0, UPCOMING: 1, FINISHED: 2 };
+
+function getTournamentStatus(t: MossTournament, now: Date): TournamentStatus {
+  const today = getDateYmdInTimeZone(now, t.timezone);
+  if (!today || today < t.dates.start) return "UPCOMING";
+  if (today <= t.dates.end) return "LIVE";
+  return "FINISHED";
+}
+
+function StatusBadge({ status }: { status: TournamentStatus }) {
+  return (
+    <span className={`chooserBadge chooserBadge${status}`}>
+      {status === "LIVE" && <span className="chooserLivePulse" aria-hidden="true" />}
+      {status}
+    </span>
+  );
+}
+
 export default function TournamentChooserModal({
   title,
   tournaments,
@@ -131,13 +152,8 @@ export default function TournamentChooserModal({
                   return ymd <= t.dates.end;
                 };
 
-                // 0 = in progress, 1 = upcoming, 2 = past. Unknown "today" counts as upcoming.
-                const getPhase = (t: MossTournament) => {
-                  const ymd = getDateYmdInTimeZone(now, t.timezone);
-                  if (!ymd || ymd < t.dates.start) return 1;
-                  if (ymd <= t.dates.end) return 0;
-                  return 2;
-                };
+                const statusBySlug = new Map(tournaments.map((t) => [t.slug, getTournamentStatus(t, now)]));
+                const getStatus = (t: MossTournament) => statusBySlug.get(t.slug) ?? "UPCOMING";
 
                 const base = showAll
                   ? [...tournaments]
@@ -163,13 +179,12 @@ export default function TournamentChooserModal({
                     if (aAvailable !== bAvailable) return aAvailable ? -1 : 1;
                   }
 
-                  // In progress first, then upcoming (soonest first), then past (most recent first).
-                  const aPhase = getPhase(a);
-                  const bPhase = getPhase(b);
-                  if (aPhase !== bPhase) return aPhase - bPhase;
+                  const aRank = STATUS_RANK[getStatus(a)];
+                  const bRank = STATUS_RANK[getStatus(b)];
+                  if (aRank !== bRank) return aRank - bRank;
 
                   const startCmp =
-                    aPhase === 2
+                    aRank === STATUS_RANK.FINISHED
                       ? b.dates.start.localeCompare(a.dates.start)
                       : a.dates.start.localeCompare(b.dates.start);
                   if (startCmp !== 0) return startCmp;
@@ -204,7 +219,10 @@ export default function TournamentChooserModal({
                     >
                       <div className="chooserOptionRow">
                         <div className="chooserOptionTitle chooserOptionTitleTruncate">{tournament.name}</div>
-                        <div className="chooserOptionDate">{dateLabel}</div>
+                        <div className="chooserOptionMeta">
+                          <StatusBadge status={getStatus(tournament)} />
+                          <div className="chooserOptionDate">{dateLabel}</div>
+                        </div>
                       </div>
                     </button>
                   );

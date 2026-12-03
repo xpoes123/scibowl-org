@@ -980,6 +980,87 @@ button.addTeamButton:hover .addIcon {
   white-space: nowrap;
 }
 
+.chooserOptionMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+/* Tournament status badges, matching the website's tournament list (sbBadge*). */
+.chooserBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #e6e7ee;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.chooserBadgeLIVE {
+  background: #e8f7ea;
+  border-color: #ccebd2;
+  color: #2b6b2b;
+  padding-left: 8px;
+}
+
+.chooserBadgeUPCOMING {
+  background: #eef5ff;
+  border-color: #cfe3ff;
+  color: #134a9c;
+}
+
+.chooserBadgeFINISHED {
+  background: #f7f7fb;
+  color: #444;
+}
+
+.chooserLivePulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #16a34a;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.chooserLivePulse::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  background: rgba(22, 163, 74, 0.18);
+  transform: scale(0.7);
+  opacity: 0.65;
+  animation: chooser-live-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes chooser-live-pulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chooserLivePulse::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 .chooserFooter {
   margin-top: 14px;
   display: flex;
