@@ -1220,7 +1220,7 @@
     {
         "slug": "bsb-scrimmage-2026",
         "name": "2026 BSB Scrimmage",
-        "status": "DRAFT",
+        "status": "PUBLISHED",
         "mode": "IN_PERSON",
         "timezone": "America/Los_Angeles",
         "dates": {
