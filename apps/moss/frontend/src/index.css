@@ -611,6 +611,9 @@ code {
   border: 1px solid var(--sb-control-border);
   border-radius: 10px;
   padding: 10px 12px;
+  /* Set explicitly: selects otherwise fall back to the browser's gray button background. */
+  background-color: white;
+  color: #111;
   font-size: 14px;
 }
 
