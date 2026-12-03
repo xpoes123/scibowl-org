@@ -1220,12 +1220,12 @@
     {
         "slug": "bsb-scrimmage-2026",
         "name": "2026 BSB Scrimmage",
-        "status": "DRAFT",
+        "status": "PUBLISHED",
         "mode": "IN_PERSON",
         "timezone": "America/Los_Angeles",
         "dates": {
-            "start": "2026-10-28",
-            "end": "2026-10-28"
+            "start": "2026-11-30",
+            "end": "2026-12-03"
         },
         "divisions": [
             "UG"

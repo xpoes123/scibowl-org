@@ -21,7 +21,6 @@ type Props = {
   onSearchQueryChange: (query: string) => void;
   defaultFilterHint: string;
   loadingText: string;
-  unavailableSuffix: string;
   // Listed first (when available) regardless of date, e.g. the tournament of the selected roster.
   pinnedSlug?: string | null;
   onSelect: (tournament: MossTournament) => void;
@@ -47,6 +46,40 @@ function getDateYmdInTimeZone(now: Date, timeZone: string): string | null {
   }
 }
 
+type TournamentStatus = "LIVE" | "UPCOMING" | "FINISHED";
+
+// Sort order: live, then upcoming (soonest first), then finished (most recent first).
+const STATUS_RANK: Record<TournamentStatus, number> = { LIVE: 0, UPCOMING: 1, FINISHED: 2 };
+
+function getTournamentStatus(t: MossTournament, now: Date): TournamentStatus {
+  const today = getDateYmdInTimeZone(now, t.timezone);
+  if (!today || today < t.dates.start) return "UPCOMING";
+  if (today <= t.dates.end) return "LIVE";
+  return "FINISHED";
+}
+
+// Same format as the website's tournament list, e.g. "Dec 5, 2026".
+const tournamentDateFormatter = new Intl.DateTimeFormat(undefined, {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+});
+
+function formatTournamentDate(ymd: string): string {
+  const [y, m, d] = ymd.split("-").map(Number);
+  if (!y || !m || !d) return ymd;
+  return tournamentDateFormatter.format(new Date(y, m - 1, d));
+}
+
+function StatusBadge({ status }: { status: TournamentStatus }) {
+  return (
+    <span className={`chooserBadge chooserBadge${status}`}>
+      {status === "LIVE" && <span className="chooserLivePulse" aria-hidden="true" />}
+      {status}
+    </span>
+  );
+}
+
 export default function TournamentChooserModal({
   title,
   tournaments,
@@ -61,7 +94,6 @@ export default function TournamentChooserModal({
   onSearchQueryChange,
   defaultFilterHint,
   loadingText,
-  unavailableSuffix,
   pinnedSlug = null,
   onSelect,
   onClose,
@@ -113,10 +145,9 @@ export default function TournamentChooserModal({
             style={{
               height: 380,
               overflowY: "auto",
-              paddingRight: 6,
             }}
           >
-            <div className="chooserList">
+            <div className="tournamentRows">
               {(() => {
                 const now = new Date();
 
@@ -127,27 +158,17 @@ export default function TournamentChooserModal({
                   return availableSlugs.has(slug) ? "HAS" : "NO";
                 };
 
-                const isUpcoming = (t: MossTournament) => {
-                  const ymd = getDateYmdInTimeZone(now, t.timezone);
-                  if (!ymd) return false;
-                  return ymd <= t.dates.end;
-                };
+                const statusBySlug = new Map(tournaments.map((t) => [t.slug, getTournamentStatus(t, now)]));
+                const getStatus = (t: MossTournament) => statusBySlug.get(t.slug) ?? "UPCOMING";
 
-                const getSortKey = (t: MossTournament) => {
-                  if (showAll) return t.dates.start;
-                  const ymd = getDateYmdInTimeZone(now, t.timezone);
-                  if (!ymd) return t.dates.start;
-                  if (ymd < t.dates.start) return t.dates.start;
-                  return ymd;
-                };
+                if (!showAll && !canCheckAvailability && !availabilityError) {
+                  return <div className="packetSubtext">{loadingText}</div>;
+                }
 
+                // Default view: live and upcoming tournaments, including ones without the resource (shown disabled).
                 const base = showAll
                   ? [...tournaments]
-                  : canCheckAvailability
-                    ? tournaments.filter(
-                        (t) => (isUpcoming(t) || t.slug === pinnedSlug) && getAvailability(t.slug) === "HAS"
-                      )
-                    : [];
+                  : tournaments.filter((t) => getStatus(t) !== "FINISHED" || t.slug === pinnedSlug);
 
                 const q = searchQuery.trim().toLowerCase();
                 const filtered = q
@@ -159,56 +180,48 @@ export default function TournamentChooserModal({
                     return a.slug === pinnedSlug ? -1 : 1;
                   }
 
-                  if (showAll && canCheckAvailability) {
+                  if (canCheckAvailability) {
                     const aAvailable = getAvailability(a.slug) === "HAS";
                     const bAvailable = getAvailability(b.slug) === "HAS";
                     if (aAvailable !== bAvailable) return aAvailable ? -1 : 1;
                   }
 
-                  const aKey = getSortKey(a);
-                  const bKey = getSortKey(b);
-                  const keyCmp = aKey.localeCompare(bKey);
-                  if (keyCmp !== 0) return keyCmp;
+                  const aRank = STATUS_RANK[getStatus(a)];
+                  const bRank = STATUS_RANK[getStatus(b)];
+                  if (aRank !== bRank) return aRank - bRank;
 
-                  const startCmp = a.dates.start.localeCompare(b.dates.start);
+                  const startCmp =
+                    aRank === STATUS_RANK.FINISHED
+                      ? b.dates.start.localeCompare(a.dates.start)
+                      : a.dates.start.localeCompare(b.dates.start);
                   if (startCmp !== 0) return startCmp;
 
                   return a.name.localeCompare(b.name);
                 });
 
                 if (!filtered.length) {
-                  if (!showAll && !canCheckAvailability && !availabilityError) {
-                    return <div className="packetSubtext">{loadingText}</div>;
-                  }
                   return <div className="packetSubtext">No results.</div>;
                 }
 
                 return filtered.map((tournament) => {
                   const availability = getAvailability(tournament.slug);
-                  const isAvailable = availability === "HAS" || availability === "UNKNOWN";
                   const disabled =
                     isSelecting ||
                     availabilityLoading ||
                     (canCheckAvailability && availability !== "HAS");
-                  const label = canCheckAvailability && !isAvailable
-                    ? `${tournament.name} ${unavailableSuffix}`
-                    : tournament.name;
-                  const dateLabel =
-                    tournament.dates.start === tournament.dates.end
-                      ? tournament.dates.start
-                      : `${tournament.dates.start} – ${tournament.dates.end}`;
                   return (
                     <button
                       key={tournament.slug}
                       type="button"
-                      className="chooserOption"
+                      className="tournamentRow"
                       disabled={disabled}
                       onClick={() => onSelect(tournament)}
                     >
-                      <div className="chooserOptionRow">
-                        <div className="chooserOptionTitle chooserOptionTitleTruncate">{label}</div>
-                        <div className="chooserOptionDate">{dateLabel}</div>
-                      </div>
+                      <span className="tournamentRowName">{tournament.name}</span>
+                      <span className="tournamentRowDate">{formatTournamentDate(tournament.dates.start)}</span>
+                      <span className="tournamentRowStatus">
+                        <StatusBadge status={getStatus(tournament)} />
+                      </span>
                     </button>
                   );
                 });

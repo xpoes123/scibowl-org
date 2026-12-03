@@ -5517,9 +5517,8 @@ function ModeratorApp() {
               onShowAllChange={setShowAllTournaments}
               searchQuery={tournamentSearchQuery}
               onSearchQueryChange={setTournamentSearchQuery}
-              defaultFilterHint="Default shows upcoming tournaments with rosters, sorted from closest to today to furthest."
+              defaultFilterHint="Grayed-out tournaments don't have a roster yet."
               loadingText="Loading roster list…"
-              unavailableSuffix="(No roster file found)"
               onSelect={(tournament) => void chooseTournamentRoster(tournament)}
               onClose={() => setIsTournamentRosterChooserOpen(false)}
             />
@@ -5581,9 +5580,8 @@ function ModeratorApp() {
               onShowAllChange={setPacketTournamentShowAll}
               searchQuery={packetTournamentSearchQuery}
               onSearchQueryChange={setPacketTournamentSearchQuery}
-              defaultFilterHint="Default shows upcoming tournaments with packets, sorted from closest to today to furthest. The selected roster's tournament is listed first."
+              defaultFilterHint="Grayed-out tournaments don't have packets yet. The selected roster's tournament is listed first."
               loadingText="Loading tournaments with packets…"
-              unavailableSuffix="(No packets uploaded)"
               pinnedSlug={rosterTournamentSlug}
               onSelect={choosePacketTournament}
               onClose={() => setIsPacketTournamentChooserOpen(false)}
