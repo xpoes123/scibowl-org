@@ -133,12 +133,12 @@ export default function TournamentChooserModal({
                   return ymd <= t.dates.end;
                 };
 
-                const getSortKey = (t: MossTournament) => {
-                  if (showAll) return t.dates.start;
+                // 0 = in progress, 1 = upcoming, 2 = past. Unknown "today" counts as upcoming.
+                const getPhase = (t: MossTournament) => {
                   const ymd = getDateYmdInTimeZone(now, t.timezone);
-                  if (!ymd) return t.dates.start;
-                  if (ymd < t.dates.start) return t.dates.start;
-                  return ymd;
+                  if (!ymd || ymd < t.dates.start) return 1;
+                  if (ymd <= t.dates.end) return 0;
+                  return 2;
                 };
 
                 const base = showAll
@@ -165,12 +165,15 @@ export default function TournamentChooserModal({
                     if (aAvailable !== bAvailable) return aAvailable ? -1 : 1;
                   }
 
-                  const aKey = getSortKey(a);
-                  const bKey = getSortKey(b);
-                  const keyCmp = aKey.localeCompare(bKey);
-                  if (keyCmp !== 0) return keyCmp;
+                  // In progress first, then upcoming (soonest first), then past (most recent first).
+                  const aPhase = getPhase(a);
+                  const bPhase = getPhase(b);
+                  if (aPhase !== bPhase) return aPhase - bPhase;
 
-                  const startCmp = a.dates.start.localeCompare(b.dates.start);
+                  const startCmp =
+                    aPhase === 2
+                      ? b.dates.start.localeCompare(a.dates.start)
+                      : a.dates.start.localeCompare(b.dates.start);
                   if (startCmp !== 0) return startCmp;
 
                   return a.name.localeCompare(b.name);

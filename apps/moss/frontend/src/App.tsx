@@ -5517,7 +5517,7 @@ function ModeratorApp() {
               onShowAllChange={setShowAllTournaments}
               searchQuery={tournamentSearchQuery}
               onSearchQueryChange={setTournamentSearchQuery}
-              defaultFilterHint="Default shows upcoming tournaments with rosters, sorted from closest to today to furthest."
+              defaultFilterHint="Default shows current and upcoming tournaments with rosters."
               loadingText="Loading roster list…"
               unavailableSuffix="(No roster file found)"
               onSelect={(tournament) => void chooseTournamentRoster(tournament)}
@@ -5581,7 +5581,7 @@ function ModeratorApp() {
               onShowAllChange={setPacketTournamentShowAll}
               searchQuery={packetTournamentSearchQuery}
               onSearchQueryChange={setPacketTournamentSearchQuery}
-              defaultFilterHint="Default shows upcoming tournaments with packets, sorted from closest to today to furthest. The selected roster's tournament is listed first."
+              defaultFilterHint="Default shows current and upcoming tournaments with packets. The selected roster's tournament is listed first."
               loadingText="Loading tournaments with packets…"
               unavailableSuffix="(No packets uploaded)"
               pinnedSlug={rosterTournamentSlug}
