@@ -159,22 +159,17 @@ export default function TournamentChooserModal({
                   return availableSlugs.has(slug) ? "HAS" : "NO";
                 };
 
-                const isUpcoming = (t: MossTournament) => {
-                  const ymd = getDateYmdInTimeZone(now, t.timezone);
-                  if (!ymd) return false;
-                  return ymd <= t.dates.end;
-                };
-
                 const statusBySlug = new Map(tournaments.map((t) => [t.slug, getTournamentStatus(t, now)]));
                 const getStatus = (t: MossTournament) => statusBySlug.get(t.slug) ?? "UPCOMING";
 
+                if (!showAll && !canCheckAvailability && !availabilityError) {
+                  return <div className="packetSubtext">{loadingText}</div>;
+                }
+
+                // Default view: live and upcoming tournaments, including ones without the resource (shown disabled).
                 const base = showAll
                   ? [...tournaments]
-                  : canCheckAvailability
-                    ? tournaments.filter(
-                        (t) => (isUpcoming(t) || t.slug === pinnedSlug) && getAvailability(t.slug) === "HAS"
-                      )
-                    : [];
+                  : tournaments.filter((t) => getStatus(t) !== "FINISHED" || t.slug === pinnedSlug);
 
                 const q = searchQuery.trim().toLowerCase();
                 const filtered = q
@@ -186,7 +181,7 @@ export default function TournamentChooserModal({
                     return a.slug === pinnedSlug ? -1 : 1;
                   }
 
-                  if (showAll && canCheckAvailability) {
+                  if (canCheckAvailability) {
                     const aAvailable = getAvailability(a.slug) === "HAS";
                     const bAvailable = getAvailability(b.slug) === "HAS";
                     if (aAvailable !== bAvailable) return aAvailable ? -1 : 1;
@@ -206,9 +201,6 @@ export default function TournamentChooserModal({
                 });
 
                 if (!filtered.length) {
-                  if (!showAll && !canCheckAvailability && !availabilityError) {
-                    return <div className="packetSubtext">{loadingText}</div>;
-                  }
                   return <div className="packetSubtext">No results.</div>;
                 }
 

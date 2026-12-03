@@ -5517,7 +5517,7 @@ function ModeratorApp() {
               onShowAllChange={setShowAllTournaments}
               searchQuery={tournamentSearchQuery}
               onSearchQueryChange={setTournamentSearchQuery}
-              defaultFilterHint="Default shows current and upcoming tournaments with rosters."
+              defaultFilterHint="Default shows current and upcoming tournaments."
               loadingText="Loading roster list…"
               onSelect={(tournament) => void chooseTournamentRoster(tournament)}
               onClose={() => setIsTournamentRosterChooserOpen(false)}
@@ -5580,7 +5580,7 @@ function ModeratorApp() {
               onShowAllChange={setPacketTournamentShowAll}
               searchQuery={packetTournamentSearchQuery}
               onSearchQueryChange={setPacketTournamentSearchQuery}
-              defaultFilterHint="Default shows current and upcoming tournaments with packets. The selected roster's tournament is listed first."
+              defaultFilterHint="Default shows current and upcoming tournaments. The selected roster's tournament is listed first."
               loadingText="Loading tournaments with packets…"
               pinnedSlug={rosterTournamentSlug}
               onSelect={choosePacketTournament}
