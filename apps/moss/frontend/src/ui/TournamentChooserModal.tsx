@@ -58,6 +58,19 @@ function getTournamentStatus(t: MossTournament, now: Date): TournamentStatus {
   return "FINISHED";
 }
 
+// Same format as the website's tournament list, e.g. "Dec 5, 2026".
+const tournamentDateFormatter = new Intl.DateTimeFormat(undefined, {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+});
+
+function formatTournamentDate(ymd: string): string {
+  const [y, m, d] = ymd.split("-").map(Number);
+  if (!y || !m || !d) return ymd;
+  return tournamentDateFormatter.format(new Date(y, m - 1, d));
+}
+
 function StatusBadge({ status }: { status: TournamentStatus }) {
   return (
     <span className={`chooserBadge chooserBadge${status}`}>
@@ -135,7 +148,7 @@ export default function TournamentChooserModal({
               paddingRight: 6,
             }}
           >
-            <div className="chooserList">
+            <div className="tournamentRows">
               {(() => {
                 const now = new Date();
 
@@ -205,25 +218,19 @@ export default function TournamentChooserModal({
                     isSelecting ||
                     availabilityLoading ||
                     (canCheckAvailability && availability !== "HAS");
-                  const dateLabel =
-                    tournament.dates.start === tournament.dates.end
-                      ? tournament.dates.start
-                      : `${tournament.dates.start} – ${tournament.dates.end}`;
                   return (
                     <button
                       key={tournament.slug}
                       type="button"
-                      className="chooserOption"
+                      className="tournamentRow"
                       disabled={disabled}
                       onClick={() => onSelect(tournament)}
                     >
-                      <div className="chooserOptionRow">
-                        <div className="chooserOptionTitle chooserOptionTitleTruncate">{tournament.name}</div>
-                        <div className="chooserOptionMeta">
-                          <StatusBadge status={getStatus(tournament)} />
-                          <div className="chooserOptionDate">{dateLabel}</div>
-                        </div>
-                      </div>
+                      <span className="tournamentRowName">{tournament.name}</span>
+                      <span className="tournamentRowDate">{formatTournamentDate(tournament.dates.start)}</span>
+                      <span className="tournamentRowStatus">
+                        <StatusBadge status={getStatus(tournament)} />
+                      </span>
                     </button>
                   );
                 });
