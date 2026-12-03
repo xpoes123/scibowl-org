@@ -145,7 +145,6 @@ export default function TournamentChooserModal({
             style={{
               height: 380,
               overflowY: "auto",
-              paddingRight: 6,
             }}
           >
             <div className="tournamentRows">
