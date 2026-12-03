@@ -21,7 +21,6 @@ type Props = {
   onSearchQueryChange: (query: string) => void;
   defaultFilterHint: string;
   loadingText: string;
-  unavailableSuffix: string;
   // Listed first (when available) regardless of date, e.g. the tournament of the selected roster.
   pinnedSlug?: string | null;
   onSelect: (tournament: MossTournament) => void;
@@ -61,7 +60,6 @@ export default function TournamentChooserModal({
   onSearchQueryChange,
   defaultFilterHint,
   loadingText,
-  unavailableSuffix,
   pinnedSlug = null,
   onSelect,
   onClose,
@@ -188,14 +186,10 @@ export default function TournamentChooserModal({
 
                 return filtered.map((tournament) => {
                   const availability = getAvailability(tournament.slug);
-                  const isAvailable = availability === "HAS" || availability === "UNKNOWN";
                   const disabled =
                     isSelecting ||
                     availabilityLoading ||
                     (canCheckAvailability && availability !== "HAS");
-                  const label = canCheckAvailability && !isAvailable
-                    ? `${tournament.name} ${unavailableSuffix}`
-                    : tournament.name;
                   const dateLabel =
                     tournament.dates.start === tournament.dates.end
                       ? tournament.dates.start
@@ -209,7 +203,7 @@ export default function TournamentChooserModal({
                       onClick={() => onSelect(tournament)}
                     >
                       <div className="chooserOptionRow">
-                        <div className="chooserOptionTitle chooserOptionTitleTruncate">{label}</div>
+                        <div className="chooserOptionTitle chooserOptionTitleTruncate">{tournament.name}</div>
                         <div className="chooserOptionDate">{dateLabel}</div>
                       </div>
                     </button>
