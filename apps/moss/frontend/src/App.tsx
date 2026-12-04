@@ -32,7 +32,6 @@ import {
   buildScoresheetEvent,
   encodeLocationForEvent,
   type ScoresheetEvent,
-  type ScoresheetEventType,
 } from "./domain/scoresheetEvents";
 import {
   initialScoresheetState,
@@ -91,6 +90,11 @@ function getDisplayModeFromLocation(): DisplayMode {
   const raw = params.get("display");
   return raw === "scoreboard" ? "scoreboard" : null;
 }
+
+// Wait after a scoring change before uploading a snapshot, so a burst of edits becomes one upload.
+const AUTOSNAPSHOT_DELAY_MS = 3_000;
+// Moving between tossups only changes where the room is, which the live status page shows, so it waits longer.
+const AUTOSNAPSHOT_CURSOR_DELAY_MS = 15_000;
 
 const END_TOKEN = "END" as const;
 const SCORESHEET_EXPORT_FORMAT = "moss_scoresheet" as const;
@@ -2320,17 +2324,17 @@ function ModeratorApp() {
     return derived;
   }
 
-  function shouldTriggerAutosnapshot(eventType: ScoresheetEventType): boolean {
-    return eventType !== "cursor.pair_index_set";
-  }
-
-  function scheduleAutosnapshot() {
+  function scheduleAutosnapshot(delayMs: number = AUTOSNAPSHOT_DELAY_MS) {
     snapshotPendingRef.current = true;
-    if (snapshotTimerRef.current) window.clearTimeout(snapshotTimerRef.current);
+    if (snapshotTimerRef.current) {
+      // Moving between tossups never pushes back an upload that is already scheduled.
+      if (delayMs > AUTOSNAPSHOT_DELAY_MS) return;
+      window.clearTimeout(snapshotTimerRef.current);
+    }
     snapshotTimerRef.current = window.setTimeout(() => {
       snapshotTimerRef.current = null;
       void maybeUploadSnapshotRef.current();
-    }, 3000);
+    }, delayMs);
   }
 
   async function buildExportObject(meta: SnapshotMeta, exportedAtIso: string): Promise<Record<string, unknown>> {
@@ -2643,9 +2647,8 @@ function ModeratorApp() {
       })();
     }
 
-    if (newEvents.some((e) => shouldTriggerAutosnapshot(e.type))) {
-      scheduleAutosnapshot();
-    }
+    const onlyCursorMoves = newEvents.every((e) => e.type === "cursor.pair_index_set");
+    scheduleAutosnapshot(onlyCursorMoves ? AUTOSNAPSHOT_CURSOR_DELAY_MS : AUTOSNAPSHOT_DELAY_MS);
 
     setScoresheetEvents((prev) => {
       const lastSeq = prev.length ? prev[prev.length - 1].seq ?? prev.length : 0;
