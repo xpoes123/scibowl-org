@@ -1,5 +1,5 @@
 import { s3ConfigFromEnv, s3Fetch, type S3Config } from "./_lib/s3.js";
-import { gameCreatedAt, safeFilenamePart, SNAPSHOTS_S3_ENV } from "./_lib/snapshots.js";
+import { gameCreatedAt, safeFilenamePart, SNAPSHOTS_S3_ENV, type LiveGame } from "./_lib/snapshots.js";
 
 // Live status of a tournament's games, for the MoSS live status page.
 //
@@ -19,20 +19,6 @@ type VercelResponse = {
   statusCode: number;
   setHeader: (name: string, value: string) => void;
   end: (body?: string) => void;
-};
-
-export type LiveGame = {
-  packet_year: number;
-  packet_name: string;
-  game_instance_id: string;
-  started_at: string | null;
-  updated_at: string;
-  teams: { name: string; score: number }[];
-  current_tossup: number;
-  total_tossups: number;
-  ended_early: boolean;
-  finished: boolean;
-  closed: boolean;
 };
 
 class HttpError extends Error {

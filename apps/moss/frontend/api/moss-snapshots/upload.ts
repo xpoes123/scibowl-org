@@ -1,5 +1,5 @@
 import { s3ConfigFromEnv, s3Fetch, type S3Config } from "../_lib/s3.js";
-import { gameCreatedAt, safeFilenamePart, SNAPSHOTS_S3_ENV } from "../_lib/snapshots.js";
+import { gameCreatedAt, safeFilenamePart, SNAPSHOTS_S3_ENV, type GameStatus } from "../_lib/snapshots.js";
 
 type VercelRequest = {
   method?: string;
@@ -27,26 +27,6 @@ type UploadBody = {
   snapshot_meta: SnapshotMeta;
   export_obj: Record<string, unknown> | undefined;
   status: unknown;
-};
-
-// Saved next to each snapshot as status.json and read by /api/moss-status. It is built field by field from
-// numbers, booleans and team names so that it can never carry packet text.
-export type GameStatus = {
-  format: "moss_game_status";
-  version: 1;
-  tournament_slug: string | null;
-  packet_year: number;
-  packet_name: string;
-  game_instance_id: string;
-  started_at: string | null;
-  updated_at: string;
-  teams: { name: string; score: number }[];
-  current_tossup: number;
-  total_tossups: number;
-  ended_early: boolean;
-  finished: boolean;
-  // MoSS was closed without the end-of-game export.
-  closed: boolean;
 };
 
 const MAX_TEAM_NAME_LENGTH = 80;

@@ -1,19 +1,8 @@
 // Data for the live status page (?status=<slug>), from /api/moss-status (api/moss-status.ts).
 
-export type LiveGame = {
-  packet_year: number;
-  packet_name: string;
-  game_instance_id: string;
-  started_at: string | null;
-  updated_at: string;
-  teams: { name: string; score: number }[];
-  current_tossup: number;
-  total_tossups: number;
-  ended_early: boolean;
-  finished: boolean;
-  // MoSS was closed without the end-of-game export.
-  closed: boolean;
-};
+import type { LiveGame } from "../../api/_lib/snapshots";
+
+export type { LiveGame };
 
 export type LiveStatusResponse = {
   format: "moss_live_status";
