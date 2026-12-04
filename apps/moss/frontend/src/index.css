@@ -2812,7 +2812,8 @@ button.word.wordBold {
   background: #9ca3af;
 }
 
-/* Live status page (?status=<slug>): game tiles, styled like the chooser's option tiles (.chooserOption). */
+/* Live status page (?status=<slug>): game tiles, styled like the chooser's option tiles (.chooserOption).
+   Status pills are the chooser's chooserBadge*. */
 .liveGameGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -2825,10 +2826,6 @@ button.word.wordBold {
   border: 1px solid var(--sb-control-border);
   border-radius: 14px;
   background: white;
-}
-
-.liveGameTileIdle {
-  opacity: 0.55;
 }
 
 .liveGameTeam {
@@ -2860,7 +2857,11 @@ button.word.wordBold {
   font-size: 13px;
 }
 
-.liveGameUpdated {
+.liveGameMeta + .liveGameMeta {
+  margin-top: 8px;
+}
+
+.liveGameBadges {
   display: inline-flex;
   align-items: center;
   gap: 6px;

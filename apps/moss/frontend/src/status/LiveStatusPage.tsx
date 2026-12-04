@@ -6,6 +6,7 @@ import {
   groupGamesByPacket,
   normalizeTeamName,
   type GameCard,
+  type GameState,
   type LiveGame,
   type LiveStatusResponse,
   type PacketSection,
@@ -98,6 +99,13 @@ function useLiveGames(slug: string, timeZone: string | null, enabled: boolean) {
   return { data: state, failed };
 }
 
+// The tournament chooser's status badges (chooserBadge*), with IDLE in the plain badge.
+const STATE_BADGE_CLASS: Record<GameState, string> = {
+  live: "chooserBadge chooserBadgeLIVE",
+  idle: "chooserBadge",
+  finished: "chooserBadge chooserBadgeFINISHED",
+};
+
 function LiveGameCard({ card, nowMs, timeFormatter }: { card: GameCard; nowMs: number; timeFormatter: Intl.DateTimeFormat }) {
   const { game, state, trackers } = card;
   const topScore = Math.max(...game.teams.map((t) => t.score));
@@ -105,7 +113,7 @@ function LiveGameCard({ card, nowMs, timeFormatter }: { card: GameCard; nowMs: n
   const startedMs = game.started_at ? Date.parse(game.started_at) : NaN;
 
   return (
-    <div className={state === "idle" ? "liveGameTile liveGameTileIdle" : "liveGameTile"}>
+    <div className="liveGameTile">
       {game.teams.map((team, i) => (
         <div key={i} className={!isTied && team.score === topScore ? "liveGameTeam liveGameLeader" : "liveGameTeam"}>
           <span className="liveGameTeamName">{team.name}</span>
@@ -113,15 +121,18 @@ function LiveGameCard({ card, nowMs, timeFormatter }: { card: GameCard; nowMs: n
         </div>
       ))}
       <div className="liveGameMeta">
-        <span>{state === "finished" ? "Final" : `TU ${game.current_tossup}/${game.total_tossups}`}</span>
+        <span>{`TU ${game.current_tossup}/${game.total_tossups}`}</span>
         {Number.isFinite(startedMs) && <span>Started {timeFormatter.format(startedMs)}</span>}
       </div>
       <div className="liveGameMeta">
-        <span className="liveGameUpdated">
-          <span className={state === "live" ? "sbStatusDot sbStatusDotLive" : "sbStatusDot sbStatusDotFinished"} aria-hidden="true" />
-          {formatAgo(Date.parse(game.updated_at), nowMs)}
+        <span className="liveGameBadges">
+          <span className={STATE_BADGE_CLASS[state]}>
+            {state === "live" && <span className="chooserLivePulse" aria-hidden="true" />}
+            {state.toUpperCase()}
+          </span>
+          {trackers > 1 && <span className="chooserBadge">{trackers} trackers</span>}
         </span>
-        {trackers > 1 && <span className="chooserBadge">{trackers} trackers</span>}
+        <span>{formatAgo(Date.parse(game.updated_at), nowMs)}</span>
       </div>
     </div>
   );
