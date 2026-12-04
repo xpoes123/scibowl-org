@@ -1,5 +1,5 @@
 import { s3ConfigFromEnv, s3Fetch, type S3Config } from "./_lib/s3.js";
-import { gameCreatedAt, safeFilenamePart, SNAPSHOTS_S3_ENV, type LiveGame } from "./_lib/snapshots.js";
+import { gameCreatedAt, safeFilenamePart, SNAPSHOTS_S3_ENV, type GameStatus, type LiveGame } from "./_lib/snapshots.js";
 
 // Live status of a tournament's games, for the MoSS live status page.
 //
@@ -76,47 +76,23 @@ export function gameCreatedAtFromStatusKey(key: string): Date | null {
   return gameCreatedAt(parts[3]);
 }
 
-function isInteger(value: unknown): value is number {
-  return typeof value === "number" && Number.isInteger(value);
-}
-
-function isString(value: unknown): value is string {
-  return typeof value === "string";
-}
-
-// Picks the fields the page shows; anything else in the file is dropped. Returns null for a malformed file.
+// Picks the fields the page shows; anything else in the file is dropped. Only upload.ts writes status.json and it
+// checks every field, so only the format is checked here. Returns null for any other file.
 export function pickLiveGame(value: unknown): LiveGame | null {
-  if (!value || typeof value !== "object") return null;
-  const rec = value as Record<string, unknown>;
-  if (rec.format !== "moss_game_status" || rec.version !== 1) return null;
-  if (!Array.isArray(rec.teams) || rec.teams.length !== 2) return null;
-
-  const teams: LiveGame["teams"] = [];
-  for (const team of rec.teams as unknown[]) {
-    const t = (team ?? {}) as Record<string, unknown>;
-    if (!isString(t.name) || !isInteger(t.score)) return null;
-    teams.push({ name: t.name.slice(0, 80), score: t.score });
-  }
-
-  if (!isInteger(rec.packet_year) || !isString(rec.packet_name) || !isString(rec.game_instance_id)) return null;
-  if (!isString(rec.updated_at) || !(rec.started_at === null || isString(rec.started_at))) return null;
-  if (!isInteger(rec.current_tossup) || !isInteger(rec.total_tossups)) return null;
-  if (typeof rec.ended_early !== "boolean" || typeof rec.finished !== "boolean") return null;
-  // Files written before `closed` existed do not have it.
-  if (rec.closed !== undefined && typeof rec.closed !== "boolean") return null;
-
+  const status = value as GameStatus | null;
+  if (status?.format !== "moss_game_status" || status.version !== 1) return null;
   return {
-    packet_year: rec.packet_year,
-    packet_name: rec.packet_name.slice(0, 200),
-    game_instance_id: rec.game_instance_id.slice(0, 80),
-    started_at: rec.started_at,
-    updated_at: rec.updated_at,
-    teams,
-    current_tossup: rec.current_tossup,
-    total_tossups: rec.total_tossups,
-    ended_early: rec.ended_early,
-    finished: rec.finished,
-    closed: rec.closed === true,
+    packet_year: status.packet_year,
+    packet_name: status.packet_name,
+    game_instance_id: status.game_instance_id,
+    started_at: status.started_at,
+    updated_at: status.updated_at,
+    teams: status.teams.map(({ name, score }) => ({ name, score })),
+    current_tossup: status.current_tossup,
+    total_tossups: status.total_tossups,
+    ended_early: status.ended_early,
+    finished: status.finished,
+    closed: status.closed,
   };
 }
 
