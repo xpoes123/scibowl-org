@@ -226,6 +226,8 @@ export interface TournamentFieldResponse {
   format: "moss_field_roster";
   version: 1;
   tournament?: { slug?: string; name?: string };
+  /** When true, the website lists team names only and never shows player names. */
+  hide_players?: boolean;
   teams: TournamentFieldTeam[];
 }
 

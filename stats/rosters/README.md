@@ -35,3 +35,4 @@ Notes:
 
 - `teams[].players` order matters: MoSS will default the first four players to Active and the rest to Bench when autofilling a team.
 - Uploading a roster file in MoSS expects the same `field.json` schema.
+- Optional `"hide_players": true` makes the website list team names only (no expandable player list). MoSS still reads the players. The names stay in the public file, so this hides them from casual browsing only.

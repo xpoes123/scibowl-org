@@ -13,6 +13,7 @@ export function FieldTab({ slug }: FieldTabProps) {
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
 
   const teams = data?.teams ?? [];
+  const hidePlayers = data?.hide_players === true;
   const fieldLabel = `${teams.length} team${teams.length === 1 ? "" : "s"}`;
 
   const filteredTeams = useMemo(() => {
@@ -82,7 +83,7 @@ export function FieldTab({ slug }: FieldTabProps) {
             </div>
           ) : (
             filteredTeams.map((team: TournamentFieldTeam, idx: number) => {
-              const hasRoster = (team.players?.length ?? 0) > 0;
+              const hasRoster = !hidePlayers && (team.players?.length ?? 0) > 0;
               const teamKey = `${idx}:${team.name}`;
               const isExpanded = expanded.has(teamKey);
               const panelId = `team-roster-${idx}`;
