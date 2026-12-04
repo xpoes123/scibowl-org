@@ -1,3 +1,5 @@
+import { getDateYmdInTimeZone } from "../domain/tournamentDates";
+
 export type MossTournament = {
   slug: string;
   name: string;
@@ -26,25 +28,6 @@ type Props = {
   onSelect: (tournament: MossTournament) => void;
   onClose: () => void;
 };
-
-function getDateYmdInTimeZone(now: Date, timeZone: string): string | null {
-  try {
-    const parts = new Intl.DateTimeFormat("en-US", {
-      timeZone,
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).formatToParts(now);
-
-    const year = parts.find((p) => p.type === "year")?.value;
-    const month = parts.find((p) => p.type === "month")?.value;
-    const day = parts.find((p) => p.type === "day")?.value;
-    if (!year || !month || !day) return null;
-    return `${year}-${month}-${day}`;
-  } catch {
-    return null;
-  }
-}
 
 type TournamentStatus = "LIVE" | "UPCOMING" | "FINISHED";
 
