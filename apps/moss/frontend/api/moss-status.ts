@@ -112,7 +112,11 @@ async function s3Get(config: S3Config, key: string, query: Record<string, string
     },
   });
   if (response.status === 404) return null;
-  if (!response.ok) throw new HttpError(502, `S3 request failed (${response.status})`);
+  if (!response.ok) {
+    // S3's error code (e.g. AccessDenied vs SignatureDoesNotMatch) tells a permissions problem from a signing one.
+    const code = /<Code>([A-Za-z]{1,64})<\/Code>/.exec(await response.text().catch(() => ""))?.[1];
+    throw new HttpError(502, `S3 request failed (${response.status}${code ? ` ${code}` : ""})`);
+  }
   return await response.text();
 }
 

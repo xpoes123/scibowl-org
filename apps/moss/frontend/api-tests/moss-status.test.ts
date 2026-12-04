@@ -144,6 +144,16 @@ describe("handler", () => {
     expect(res.headers["cache-control"]).toContain("s-maxage=10");
   });
 
+  it("reports S3's error code when S3 refuses", async () => {
+    vi.stubGlobal("fetch", async () =>
+      new Response("<Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>", { status: 403 })
+    );
+    const res = await get({ slug: "example-invitational" });
+    expect(res.statusCode).toBe(502);
+    expect(JSON.parse(res.body).detail).toBe("S3 request failed (403 AccessDenied)");
+    expect(res.headers["cache-control"]).toBe("no-store");
+  });
+
   it("rejects a bad slug", async () => {
     const res = await get({ slug: "../etc" });
     expect(res.statusCode).toBe(400);
