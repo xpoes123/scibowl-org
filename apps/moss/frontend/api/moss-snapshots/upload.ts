@@ -1,4 +1,5 @@
-import crypto from "node:crypto";
+import { s3ConfigFromEnv, s3Fetch, type S3Config } from "../_lib/s3.js";
+import { gameCreatedAt, safeFilenamePart, SNAPSHOTS_S3_ENV, type GameStatus } from "../_lib/snapshots.js";
 
 type VercelRequest = {
   method?: string;
@@ -21,18 +22,16 @@ type SnapshotMeta = {
   game_instance_id: string;
 };
 
+// Without export_obj, the request only updates status.json (MoSS sends this when its tab is closed).
 type UploadBody = {
   snapshot_meta: SnapshotMeta;
-  export_obj: unknown;
+  export_obj: Record<string, unknown> | undefined;
+  status: unknown;
 };
 
-function safeFilenamePart(value: string): string {
-  return value
-    .trim()
-    .replace(/[^a-z0-9]+/gi, "_")
-    .replace(/^_+|_+$/g, "")
-    .slice(0, 80) || "export";
-}
+const MAX_TEAM_NAME_LENGTH = 80;
+const MAX_ABS_SCORE = 10_000;
+const MAX_TOSSUPS = 200;
 
 function requireString(value: unknown, name: string): string {
   if (typeof value !== "string") throw new Error(`${name} must be a string`);
@@ -84,129 +83,72 @@ function parseUploadBody(body: unknown): UploadBody {
   const rec = body as Record<string, unknown>;
   const snapshot_meta = requireSnapshotMeta(rec.snapshot_meta);
   const export_obj = rec.export_obj;
+  if (export_obj === undefined && rec.status !== undefined) return { snapshot_meta, export_obj, status: rec.status };
   if (!export_obj || typeof export_obj !== "object") throw new Error("export_obj must be an object");
-  return { snapshot_meta, export_obj };
+  return { snapshot_meta, export_obj: export_obj as Record<string, unknown>, status: rec.status };
 }
 
-function sha256Hex(payload: string): string {
-  return crypto.createHash("sha256").update(payload, "utf8").digest("hex");
+function requireInteger(value: unknown, name: string, min: number, max: number): number {
+  if (typeof value !== "number" || !Number.isInteger(value) || value < min || value > max) {
+    throw new Error(`${name} must be an integer from ${min} to ${max}`);
+  }
+  return value;
 }
 
-function hmac(key: crypto.BinaryLike, data: string): Buffer {
-  return crypto.createHmac("sha256", key).update(data, "utf8").digest();
+function requireBoolean(value: unknown, name: string): boolean {
+  if (typeof value !== "boolean") throw new Error(`${name} must be a boolean`);
+  return value;
 }
 
-function toAmzDate(now: Date): string {
-  // YYYYMMDDTHHMMSSZ
-  const yyyy = String(now.getUTCFullYear());
-  const mm = String(now.getUTCMonth() + 1).padStart(2, "0");
-  const dd = String(now.getUTCDate()).padStart(2, "0");
-  const hh = String(now.getUTCHours()).padStart(2, "0");
-  const mi = String(now.getUTCMinutes()).padStart(2, "0");
-  const ss = String(now.getUTCSeconds()).padStart(2, "0");
-  return `${yyyy}${mm}${dd}T${hh}${mi}${ss}Z`;
+export function buildGameStatus(meta: SnapshotMeta, value: unknown, now: Date): GameStatus {
+  if (!value || typeof value !== "object") throw new Error("status must be an object");
+  const rec = value as Record<string, unknown>;
+
+  if (!Array.isArray(rec.teams) || rec.teams.length !== 2) throw new Error("status.teams must list two teams");
+  const teams = rec.teams.map((team, i) => {
+    if (!team || typeof team !== "object") throw new Error(`status.teams[${i}] must be an object`);
+    const teamRec = team as Record<string, unknown>;
+    const name = requireString(teamRec.name, `status.teams[${i}].name`);
+    if (name.length > MAX_TEAM_NAME_LENGTH) throw new Error(`status.teams[${i}].name is too long`);
+    const score = requireInteger(teamRec.score, `status.teams[${i}].score`, -MAX_ABS_SCORE, MAX_ABS_SCORE);
+    return { name, score };
+  });
+
+  const total_tossups = requireInteger(rec.total_tossups, "status.total_tossups", 1, MAX_TOSSUPS);
+  const current_tossup = requireInteger(rec.current_tossup, "status.current_tossup", 1, total_tossups);
+
+  return {
+    format: "moss_game_status",
+    version: 1,
+    tournament_slug: meta.tournament_slug ?? null,
+    packet_year: meta.packet_year,
+    packet_name: meta.packet_name,
+    game_instance_id: meta.game_instance_id,
+    started_at: gameCreatedAt(meta.game_instance_id)?.toISOString() ?? null,
+    updated_at: now.toISOString(),
+    teams,
+    current_tossup,
+    total_tossups,
+    ended_early: requireBoolean(rec.ended_early, "status.ended_early"),
+    finished: requireBoolean(rec.finished, "status.finished"),
+    closed: rec.closed === undefined ? false : requireBoolean(rec.closed, "status.closed"),
+  };
 }
 
-function toDateStamp(amzDate: string): string {
-  return amzDate.slice(0, 8);
-}
-
-function encodeRfc3986(value: string): string {
-  return encodeURIComponent(value).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
-}
-
-function buildS3Path(bucket: string, key: string): string {
-  const encodedBucket = encodeRfc3986(bucket);
-  const encodedKey = key
-    .split("/")
-    .map((seg) => encodeRfc3986(seg))
-    .join("/");
-  return `/${encodedBucket}/${encodedKey}`;
-}
-
-function buildSnapshotKey(meta: SnapshotMeta): string {
+function buildGameDirKey(meta: SnapshotMeta): string {
   const tournamentPart = safeFilenamePart(meta.tournament_slug ?? "custom");
   const packetPart = safeFilenamePart(`${meta.packet_year}_${meta.packet_name}`);
   const teamParts = [safeFilenamePart(meta.team_a), safeFilenamePart(meta.team_b)].sort((a, b) => a.localeCompare(b));
   const teamsPart = teamParts.join("__");
   const gameInstanceId = meta.game_instance_id;
-  return `${tournamentPart}/${packetPart}/${teamsPart}/${gameInstanceId}/latest.json`;
+  return `${tournamentPart}/${packetPart}/${teamsPart}/${gameInstanceId}`;
 }
 
-function buildSigV4Headers(args: {
-  method: string;
-  host: string;
-  path: string;
-  region: string;
-  service: string;
-  amzDate: string;
-  payloadHash: string;
-  accessKeyId: string;
-  secretAccessKey: string;
-  extraHeaders?: Record<string, string>;
-}): Record<string, string> {
-  const {
-    method,
-    host,
-    path,
-    region,
-    service,
-    amzDate,
-    payloadHash,
-    accessKeyId,
-    secretAccessKey,
-    extraHeaders = {},
-  } = args;
-
-  const canonicalQueryString = "";
-  const headers: Record<string, string> = {
-    host,
-    "x-amz-content-sha256": payloadHash,
-    "x-amz-date": amzDate,
-    ...Object.fromEntries(Object.entries(extraHeaders).map(([k, v]) => [k.toLowerCase(), v])),
-  };
-
-  const signedHeaderNames = Object.keys(headers)
-    .map((h) => h.toLowerCase())
-    .sort((a, b) => a.localeCompare(b));
-
-  const canonicalHeaders = signedHeaderNames
-    .map((name) => `${name}:${String(headers[name]).trim().replace(/\s+/g, " ")}`)
-    .join("\n") + "\n";
-
-  const signedHeaders = signedHeaderNames.join(";");
-
-  const canonicalRequest = [
-    method.toUpperCase(),
-    path,
-    canonicalQueryString,
-    canonicalHeaders,
-    signedHeaders,
-    payloadHash,
-  ].join("\n");
-
-  const algorithm = "AWS4-HMAC-SHA256";
-  const dateStamp = toDateStamp(amzDate);
-  const credentialScope = `${dateStamp}/${region}/${service}/aws4_request`;
-  const stringToSign = [
-    algorithm,
-    amzDate,
-    credentialScope,
-    sha256Hex(canonicalRequest),
-  ].join("\n");
-
-  const kDate = hmac(`AWS4${secretAccessKey}`, dateStamp);
-  const kRegion = hmac(kDate, region);
-  const kService = hmac(kRegion, service);
-  const kSigning = hmac(kService, "aws4_request");
-  const signature = crypto.createHmac("sha256", kSigning).update(stringToSign, "utf8").digest("hex");
-
-  const authorization = `${algorithm} Credential=${accessKeyId}/${credentialScope}, SignedHeaders=${signedHeaders}, Signature=${signature}`;
-
-  return {
-    ...Object.fromEntries(Object.entries(headers).map(([k, v]) => [k, v])),
-    authorization,
-  };
+// Returns null on success, or the failed response's status and body.
+async function s3PutJson(config: S3Config, key: string, payload: string): Promise<{ status: number; body: string } | null> {
+  const putRes = await s3Fetch(config, "PUT", key, { body: payload, contentType: "application/json" });
+  if (putRes.ok) return null;
+  return { status: putRes.status, body: await putRes.text().catch(() => "") };
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -219,12 +161,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return;
     }
 
-    const bucket = process.env.MOSS_SNAPSHOTS_BUCKET || "";
-    const region = process.env.AWS_REGION || "";
-    const accessKeyId = process.env.AWS_ACCESS_KEY_ID || "";
-    const secretAccessKey = process.env.AWS_SECRET_ACCESS_KEY || "";
-
-    if (!bucket || !region || !accessKeyId || !secretAccessKey) {
+    const s3 = s3ConfigFromEnv(SNAPSHOTS_S3_ENV);
+    if (!s3) {
       res.statusCode = 500;
       res.setHeader("Content-Type", "application/json; charset=utf-8");
       res.end(JSON.stringify({ detail: "Missing required server configuration (S3 env vars)." }));
@@ -244,57 +182,49 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
-    const { snapshot_meta, export_obj } = parseUploadBody(body);
-
-    const key = buildSnapshotKey(snapshot_meta);
-    const payloadObj = export_obj as Record<string, unknown>;
-    payloadObj.snapshot_meta = snapshot_meta;
-    const payload = JSON.stringify(payloadObj, null, 2) + "\n";
+    const { snapshot_meta, export_obj, status } = parseUploadBody(body);
 
     const now = new Date();
-    const amzDate = toAmzDate(now);
-    const payloadHash = sha256Hex(payload);
+    const gameDirKey = buildGameDirKey(snapshot_meta);
+    const statusKey = `${gameDirKey}/status.json`;
+    const objects: { key: string; payload: string }[] = [];
+    let statusError: string | null = null;
 
-    const host = `s3.${region}.amazonaws.com`;
-    const path = buildS3Path(bucket, key);
-    const url = `https://${host}${path}`;
+    if (!export_obj) {
+      // Status-only update: there is no snapshot to protect, so a bad status is a bad request.
+      objects.push({ key: statusKey, payload: JSON.stringify(buildGameStatus(snapshot_meta, status, now)) + "\n" });
+    } else {
+      export_obj.snapshot_meta = snapshot_meta;
+      objects.push({ key: `${gameDirKey}/latest.json`, payload: JSON.stringify(export_obj, null, 2) + "\n" });
+    }
 
-    const headers = buildSigV4Headers({
-      method: "PUT",
-      host,
-      path,
-      region,
-      service: "s3",
-      amzDate,
-      payloadHash,
-      accessKeyId,
-      secretAccessKey,
-      extraHeaders: {
-        "content-type": "application/json",
-      },
-    });
+    // A bad status must not cost the snapshot, which is the game's backup: skip status.json and say why.
+    if (export_obj && status !== undefined) {
+      try {
+        const gameStatus = buildGameStatus(snapshot_meta, status, now);
+        objects.push({ key: statusKey, payload: JSON.stringify(gameStatus) + "\n" });
+      } catch (err) {
+        statusError = err instanceof Error ? err.message : "Invalid status";
+      }
+    }
 
-    const putRes = await fetch(url, {
-      method: "PUT",
-      headers,
-      body: payload,
-    });
-
-    if (!putRes.ok) {
-      const text = await putRes.text().catch(() => "");
+    const failures = (await Promise.all(objects.map((o) => s3PutJson(s3, o.key, o.payload)))).filter(
+      (r): r is { status: number; body: string } => r !== null
+    );
+    if (failures.length) {
       res.statusCode = 502;
       res.setHeader("Content-Type", "application/json; charset=utf-8");
       res.end(JSON.stringify({
         detail: "S3 putObject failed",
-        status: putRes.status,
-        body: text.slice(0, 2000),
+        status: failures[0].status,
+        body: failures[0].body.slice(0, 2000),
       }));
       return;
     }
 
     res.statusCode = 200;
     res.setHeader("Content-Type", "application/json; charset=utf-8");
-    res.end(JSON.stringify({ ok: true, key }));
+    res.end(JSON.stringify({ ok: true, key: objects[0].key, ...(statusError ? { status_error: statusError } : {}) }));
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Unknown error";
     res.statusCode = 400;

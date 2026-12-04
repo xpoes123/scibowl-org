@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import path from "node:path";
 import { stat } from "node:fs/promises";
 import { createReadStream } from "node:fs";
+import { serveApiFunctions } from "./dev/localApi";
 
 function serveRepoStats(): Plugin {
     const repoRoot = path.resolve(__dirname, "..", "..", "..");
@@ -49,7 +50,7 @@ function serveRepoStats(): Plugin {
 }
 
 export default defineConfig({
-    plugins: [serveRepoStats(), react()],
+    plugins: [serveRepoStats(), serveApiFunctions(__dirname), react()],
     server: {
         // File change events don't propagate through Docker bind mounts on Windows, so poll instead.
         watch: { usePolling: true },

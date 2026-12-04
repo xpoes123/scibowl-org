@@ -1,4 +1,6 @@
 import {
+  lazy,
+  Suspense,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -32,7 +34,6 @@ import {
   buildScoresheetEvent,
   encodeLocationForEvent,
   type ScoresheetEvent,
-  type ScoresheetEventType,
 } from "./domain/scoresheetEvents";
 import {
   initialScoresheetState,
@@ -91,6 +92,11 @@ function getDisplayModeFromLocation(): DisplayMode {
   const raw = params.get("display");
   return raw === "scoreboard" ? "scoreboard" : null;
 }
+
+// Wait after a scoring change before uploading a snapshot, so a burst of edits becomes one upload.
+const AUTOSNAPSHOT_DELAY_MS = 3_000;
+// Moving between tossups only changes where the room is, which the live status page shows, so it waits longer.
+const AUTOSNAPSHOT_CURSOR_DELAY_MS = 15_000;
 
 const END_TOKEN = "END" as const;
 const SCORESHEET_EXPORT_FORMAT = "moss_scoresheet" as const;
@@ -2166,6 +2172,9 @@ function ModeratorApp() {
   const snapshotPendingRef = useRef(false);
   const lastSnapshotUploadedSeqRef = useRef(0);
   const snapshotSessionRef = useRef(0);
+  // The autosnapshot timer fires after later renders, so it must call the latest upload function, not the one
+  // from the render that scheduled it (whose state does not yet include the event that triggered it).
+  const maybeUploadSnapshotRef = useRef<() => Promise<void>>(async () => {});
   const [lastExport, setLastExport] = useState<{ atEnd: boolean; lastSeq: number; exportedAtIso: string } | null>(null);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [isNewGameOpen, setIsNewGameOpen] = useState(false);
@@ -2317,17 +2326,17 @@ function ModeratorApp() {
     return derived;
   }
 
-  function shouldTriggerAutosnapshot(eventType: ScoresheetEventType): boolean {
-    return eventType !== "cursor.pair_index_set";
-  }
-
-  function scheduleAutosnapshot() {
+  function scheduleAutosnapshot(delayMs: number = AUTOSNAPSHOT_DELAY_MS) {
     snapshotPendingRef.current = true;
-    if (snapshotTimerRef.current) window.clearTimeout(snapshotTimerRef.current);
+    if (snapshotTimerRef.current) {
+      // Moving between tossups never pushes back an upload that is already scheduled.
+      if (delayMs > AUTOSNAPSHOT_DELAY_MS) return;
+      window.clearTimeout(snapshotTimerRef.current);
+    }
     snapshotTimerRef.current = window.setTimeout(() => {
       snapshotTimerRef.current = null;
-      void maybeUploadSnapshot();
-    }, 3000);
+      void maybeUploadSnapshotRef.current();
+    }, delayMs);
   }
 
   async function buildExportObject(meta: SnapshotMeta, exportedAtIso: string): Promise<Record<string, unknown>> {
@@ -2458,11 +2467,7 @@ function ModeratorApp() {
     try {
       const exportedAtIso = new Date().toISOString();
       const exportObj = await buildExportObject(meta, exportedAtIso);
-      const response = await fetch("/api/moss-snapshots/upload", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ snapshot_meta: meta, export_obj: exportObj }),
-      });
+      const response = await postSnapshot(meta, exportObj, lastExport?.atEnd ?? false);
       if (!response.ok) {
         const text = await response.text().catch(() => "");
         console.warn("Autosnapshot upload failed", response.status, text.slice(0, 500));
@@ -2480,6 +2485,10 @@ function ModeratorApp() {
       }
     }
   }
+
+  useLayoutEffect(() => {
+    maybeUploadSnapshotRef.current = maybeUploadSnapshot;
+  });
 
   useEffect(() => {
     if (!lastExport) return;
@@ -2636,9 +2645,8 @@ function ModeratorApp() {
       })();
     }
 
-    if (newEvents.some((e) => shouldTriggerAutosnapshot(e.type))) {
-      scheduleAutosnapshot();
-    }
+    const onlyCursorMoves = newEvents.every((e) => e.type === "cursor.pair_index_set");
+    scheduleAutosnapshot(onlyCursorMoves ? AUTOSNAPSHOT_CURSOR_DELAY_MS : AUTOSNAPSHOT_DELAY_MS);
 
     setScoresheetEvents((prev) => {
       const lastSeq = prev.length ? prev[prev.length - 1].seq ?? prev.length : 0;
@@ -3368,6 +3376,59 @@ function ModeratorApp() {
     return { rows, totals };
   }, [attempts, endBoundary, pairRows, teams]);
 
+  // The live status page's view of this game: scores and position only, never packet text.
+  // The upload function rebuilds it field by field into status.json (api/moss-snapshots/upload.ts).
+  function buildSnapshotStatus(finished: boolean): Record<string, unknown> | undefined {
+    if (!pairRows.length) return undefined;
+    return {
+      teams: teams.map((t) => ({
+        name: t.name,
+        score: scoredPairs.totals.find((total) => total.teamId === t.id)?.total ?? 0,
+      })),
+      current_tossup: Math.min(pairIdx, lastHeardPairIdx) + 1,
+      total_tossups: pairRows.length,
+      ended_early: endBoundary !== null,
+      finished,
+    };
+  }
+
+  async function postSnapshot(meta: SnapshotMeta, exportObj: Record<string, unknown>, finished: boolean) {
+    const response = await fetch("/api/moss-snapshots/upload", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ snapshot_meta: meta, export_obj: exportObj, status: buildSnapshotStatus(finished) }),
+    });
+    if (response.ok) {
+      const result = (await response.json().catch(() => null)) as { status_error?: unknown } | null;
+      if (result?.status_error) console.warn("Snapshot status was not saved", result.status_error);
+    }
+    return response;
+  }
+
+  // Closing the tab without the end-of-game export marks the game CLOSED on the live status page. Only a beacon
+  // survives the page going away, and the snapshot is too big for one, so this updates just the game's status.
+  function sendClosedBeacon() {
+    if (!game || !snapshotMeta || lastExport?.atEnd) return;
+    // Games that never uploaded have no card to update.
+    if (lastSnapshotUploadedSeqRef.current === 0) return;
+    const status = buildSnapshotStatus(false);
+    if (!status || !navigator.sendBeacon) return;
+    const body = JSON.stringify({ snapshot_meta: snapshotMeta, status: { ...status, closed: true } });
+    navigator.sendBeacon("/api/moss-snapshots/upload", new Blob([body], { type: "application/json" }));
+  }
+
+  const sendClosedBeaconRef = useRef(sendClosedBeacon);
+  useLayoutEffect(() => {
+    sendClosedBeaconRef.current = sendClosedBeacon;
+  });
+
+  useEffect(() => {
+    // pagehide fires only once the moderator has confirmed leaving past the export warning.
+    const onPageHide = () => sendClosedBeaconRef.current();
+    window.addEventListener("pagehide", onPageHide);
+    return () => window.removeEventListener("pagehide", onPageHide);
+  }, []);
+
   async function exportScoresheet() {
     if (!game) return;
 
@@ -3393,11 +3454,7 @@ function ModeratorApp() {
         snapshotTimerRef.current = null;
         snapshotPendingRef.current = false;
 
-        const response = await fetch("/api/moss-snapshots/upload", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ snapshot_meta: metaToUse, export_obj: exportObj }),
-        });
+        const response = await postSnapshot(metaToUse, exportObj, exportedAtEnd);
         if (!response.ok) {
           const text = await response.text().catch(() => "");
           console.warn("Export snapshot upload failed", response.status, text.slice(0, 500));
@@ -3835,7 +3892,13 @@ function ModeratorApp() {
       const names = draftTeams.map((t) => t.name.trim()).filter(Boolean).slice(0, 2);
       const [team_a, team_b] = [...names].sort((x, y) => x.localeCompare(y));
       return {
-        tournament_slug: draftRosterChoice.kind === "tournament" ? draftRosterChoice.tournamentSlug : null,
+        // A hand-typed roster with a tournament packet still belongs to that tournament.
+        tournament_slug:
+          draftRosterChoice.kind === "tournament"
+            ? draftRosterChoice.tournamentSlug
+            : draftPacketChoice.kind === "tournament"
+              ? draftPacketChoice.tournamentSlug
+              : null,
         packet_year: draftPacketChoice.packet.year,
         packet_name: draftPacketChoice.packet.packet,
         team_a: team_a ?? "TeamA",
@@ -6666,7 +6729,30 @@ function ModeratorApp() {
   );
 }
 
+const LiveStatusPage = lazy(() => import("./status/LiveStatusPage"));
+
+// ?status=<tournament slug>: the tournament's games today, for TDs.
+function LiveStatusApp({ slug }: { slug: string }) {
+  const tournament = /^[a-z0-9][a-z0-9-]{0,79}$/.test(slug)
+    ? (tournamentsJson as MossTournamentIndex).tournaments.find((t) => t.slug === slug) ?? null
+    : null;
+  return (
+    <>
+      <MossTopNav />
+      <Suspense fallback={null}>
+        <LiveStatusPage
+          slug={slug}
+          tournament={tournament}
+          rosterUrl={buildStatsUrl(`stats/${encodeURIComponent(slug)}/field.json`)}
+        />
+      </Suspense>
+    </>
+  );
+}
+
 export default function App() {
+  const statusSlug = new URLSearchParams(window.location.search).get("status");
+  if (statusSlug) return <LiveStatusApp slug={statusSlug} />;
   const displayMode = getDisplayModeFromLocation();
   if (displayMode === "scoreboard") return <ScoreboardDisplayApp />;
   return <ModeratorApp />;

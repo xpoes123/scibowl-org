@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { s3ConfigFromEnv, s3Fetch, type S3Config } from "./_lib/s3.js";
 
 // Password-protected tournament packets, uploaded by scripts/upload_tournament_packets.py.
 //
@@ -16,13 +17,6 @@ type VercelResponse = {
   statusCode: number;
   setHeader: (name: string, value: string) => void;
   end: (body?: string) => void;
-};
-
-type S3Config = {
-  bucket: string;
-  region: string;
-  accessKeyId: string;
-  secretAccessKey: string;
 };
 
 type PasswordRecord = {
@@ -70,67 +64,9 @@ function normalizePassword(password: string): string {
   return password.trim();
 }
 
-function sha256Hex(payload: string): string {
-  return crypto.createHash("sha256").update(payload, "utf8").digest("hex");
-}
-
-function hmac(key: crypto.BinaryLike, data: string): Buffer {
-  return crypto.createHmac("sha256", key).update(data, "utf8").digest();
-}
-
-function toAmzDate(now: Date): string {
-  return now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-}
-
-function encodeRfc3986(value: string): string {
-  return encodeURIComponent(value).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
-}
-
-function buildS3Path(bucket: string, key: string): string {
-  const encodedKey = key
-    .split("/")
-    .map((seg) => encodeRfc3986(seg))
-    .join("/");
-  return `/${encodeRfc3986(bucket)}/${encodedKey}`;
-}
-
-function buildSigV4GetHeaders(config: S3Config, host: string, path: string, now: Date): Record<string, string> {
-  const amzDate = toAmzDate(now);
-  const dateStamp = amzDate.slice(0, 8);
-  const payloadHash = sha256Hex("");
-  const headers: Record<string, string> = {
-    host,
-    "x-amz-content-sha256": payloadHash,
-    "x-amz-date": amzDate,
-  };
-  const signedHeaderNames = Object.keys(headers).sort((a, b) => a.localeCompare(b));
-  const canonicalHeaders = signedHeaderNames.map((name) => `${name}:${headers[name]}`).join("\n") + "\n";
-  const signedHeaders = signedHeaderNames.join(";");
-  const canonicalRequest = ["GET", path, "", canonicalHeaders, signedHeaders, payloadHash].join("\n");
-
-  const credentialScope = `${dateStamp}/${config.region}/s3/aws4_request`;
-  const stringToSign = ["AWS4-HMAC-SHA256", amzDate, credentialScope, sha256Hex(canonicalRequest)].join("\n");
-
-  const kDate = hmac(`AWS4${config.secretAccessKey}`, dateStamp);
-  const kRegion = hmac(kDate, config.region);
-  const kService = hmac(kRegion, "s3");
-  const kSigning = hmac(kService, "aws4_request");
-  const signature = crypto.createHmac("sha256", kSigning).update(stringToSign, "utf8").digest("hex");
-
-  return {
-    ...headers,
-    authorization: `AWS4-HMAC-SHA256 Credential=${config.accessKeyId}/${credentialScope}, SignedHeaders=${signedHeaders}, Signature=${signature}`,
-  };
-}
-
 // Returns the raw object bytes, or null if the key does not exist.
 async function s3GetBytes(config: S3Config, key: string): Promise<Buffer | null> {
-  const host = `s3.${config.region}.amazonaws.com`;
-  const path = buildS3Path(config.bucket, key);
-  const response = await fetch(`https://${host}${path}`, {
-    method: "GET",
-    headers: buildSigV4GetHeaders(config, host, path, new Date()),
-  });
+  const response = await s3Fetch(config, "GET", key);
   if (response.status === 404) return null;
   if (!response.ok) {
     throw new HttpError(502, `S3 getObject failed (${response.status})`);
@@ -145,15 +81,13 @@ async function s3GetText(config: S3Config, key: string): Promise<string | null> 
 }
 
 function readS3Config(): S3Config {
-  const config = {
-    bucket: process.env.MOSS_PACKETS_BUCKET || "",
-    region: process.env.MOSS_PACKETS_AWS_REGION || "",
-    accessKeyId: process.env.MOSS_PACKETS_AWS_ACCESS_KEY_ID || "",
-    secretAccessKey: process.env.MOSS_PACKETS_AWS_SECRET_ACCESS_KEY || "",
-  };
-  if (!config.bucket || !config.region || !config.accessKeyId || !config.secretAccessKey) {
-    throw new HttpError(500, "Missing required server configuration (packet S3 env vars).");
-  }
+  const config = s3ConfigFromEnv({
+    bucket: "MOSS_PACKETS_BUCKET",
+    region: "MOSS_PACKETS_AWS_REGION",
+    accessKeyId: "MOSS_PACKETS_AWS_ACCESS_KEY_ID",
+    secretAccessKey: "MOSS_PACKETS_AWS_SECRET_ACCESS_KEY",
+  });
+  if (!config) throw new HttpError(500, "Missing required server configuration (packet S3 env vars).");
   return config;
 }
 
