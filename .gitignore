@@ -100,6 +100,7 @@ apps/moss/frontend/public/stats/
 
 # Generated tournament index derived from website tournaments.json
 apps/moss/frontend/src/assets/tournaments.json
+apps/moss/frontend/.moss-dev-s3/
 
 # Question data caches
 questions.json

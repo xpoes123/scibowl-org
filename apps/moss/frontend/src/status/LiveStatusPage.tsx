@@ -138,7 +138,11 @@ export default function LiveStatusPage({ slug, tournament, rosterUrl }: Props) {
     document.title = `${tournament?.name ?? slug} - MoSS`;
   }, [slug, tournament]);
 
-  const onTournamentDay = tournament ? isTournamentDay(tournament.dates, tournament.timezone, new Date(nowMs)) : false;
+  // Dev only: &anyday shows today's games even when the tournament is not on today.
+  const ignoreDates = import.meta.env.DEV && new URLSearchParams(window.location.search).has("anyday");
+  const onTournamentDay = tournament
+    ? ignoreDates || isTournamentDay(tournament.dates, tournament.timezone, new Date(nowMs))
+    : false;
   const rosterTeamNames = useRosterTeamNames(rosterUrl);
   const { data, failed } = useLiveGames(slug, tournament?.timezone ?? null, onTournamentDay);
 
