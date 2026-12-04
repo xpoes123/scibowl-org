@@ -1,0 +1,147 @@
+{
+  "format": "moss_field_roster",
+  "version": 1,
+  "tournament": {
+    "slug": "rice-science-bowl-2026",
+    "name": "Rice x Berkeley Science Bowl Invitational 2026"
+  },
+  "teams": [
+    {
+      "name": "BASIS Pflugerville",
+      "players": [
+        "Lalitha Pachigolla",
+        "Anagha Krishnaraj",
+        "Abhiram Kommuri",
+        "Aahana Hampapur",
+        "Tanush Chittem"
+      ]
+    },
+    {
+      "name": "Clements A",
+      "players": [
+        "Eric Zang",
+        "Shreyas Chittoor",
+        "Annabelle Xue",
+        "Alexander Sun",
+        "Matthew Chen"
+      ]
+    },
+    {
+      "name": "Clements B",
+      "players": [
+        "Stephen Teng",
+        "Matthew Fernandez",
+        "Ronit Chheda",
+        "Andrew Chen"
+      ]
+    },
+    {
+      "name": "Clements C",
+      "players": [
+        "Ethan Zheng",
+        "Augusta Varma",
+        "Ammar Ashary",
+        "Rian Shankar"
+      ]
+    },
+    {
+      "name": "College Park",
+      "players": [
+        "Shubam Vennu",
+        "Saketh Komaragiri",
+        "Andrew Zhang",
+        "Shaan Patel",
+        "Varun Venkataraman"
+      ]
+    },
+    {
+      "name": "Dulles A",
+      "players": [
+        "Ronuk Gadamsetty",
+        "Aastik Bhattacharjee",
+        "Arnav Doshi",
+        "Shruthi Ramkumar",
+        "Shivansh Shukla"
+      ]
+    },
+    {
+      "name": "Dulles B",
+      "players": [
+        "Veeraj Sirivolu",
+        "Neel Singal",
+        "Akshita Cheraku",
+        "Soham Mittal",
+        "Svar Koka"
+      ]
+    },
+    {
+      "name": "Elkins",
+      "players": [
+        "Varrun Athis Rajh",
+        "Eashan Shetty",
+        "Anirudh Mohan",
+        "Abhinav Nambi",
+        "Krithik Manoharan"
+      ]
+    },
+    {
+      "name": "Lexington",
+      "players": [
+        "Simon Zhang",
+        "Aarin Mugundu",
+        "Akshay Rao",
+        "Ayaan Iyer",
+        "Adam Ge"
+      ]
+    },
+    {
+      "name": "Lubbock A",
+      "players": [
+        "Lishan Prado",
+        "Raaghav Nandana",
+        "Seonho Choi",
+        "Hansong Zuo",
+        "Aaron He"
+      ]
+    },
+    {
+      "name": "Lubbock B",
+      "players": [
+        "Aditya Ramkumar",
+        "Eric Chen",
+        "Ryan Phisitkul",
+        "Nathan Herrera",
+        "Leo Kim"
+      ]
+    },
+    {
+      "name": "Miller",
+      "players": [
+        "Marianne Nguyen",
+        "Arthur Stoecker",
+        "Elainne Sun",
+        "Ronald Zheng",
+        "Yizhou Huang"
+      ]
+    },
+    {
+      "name": "Strake Jesuit",
+      "players": [
+        "Sean Boyle",
+        "Jeffrey Liu",
+        "Logan Wang",
+        "Andrew Smith",
+        "Sebastian Leyton"
+      ]
+    },
+    {
+      "name": "Tompkins",
+      "players": [
+        "Nithin Narendra Kumar",
+        "Aadi Dhagat",
+        "Hemachandra Myneni",
+        "Harry Liu"
+      ]
+    }
+  ]
+}
