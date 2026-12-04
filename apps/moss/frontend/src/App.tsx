@@ -1,4 +1,6 @@
 import {
+  lazy,
+  Suspense,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -6703,7 +6705,30 @@ function ModeratorApp() {
   );
 }
 
+const LiveStatusPage = lazy(() => import("./status/LiveStatusPage"));
+
+// ?status=<tournament slug>: the tournament's games today, for TDs.
+function LiveStatusApp({ slug }: { slug: string }) {
+  const tournament = /^[a-z0-9][a-z0-9-]{0,79}$/.test(slug)
+    ? (tournamentsJson as MossTournamentIndex).tournaments.find((t) => t.slug === slug) ?? null
+    : null;
+  return (
+    <>
+      <MossTopNav />
+      <Suspense fallback={null}>
+        <LiveStatusPage
+          slug={slug}
+          tournament={tournament}
+          rosterUrl={buildStatsUrl(`stats/${encodeURIComponent(slug)}/field.json`)}
+        />
+      </Suspense>
+    </>
+  );
+}
+
 export default function App() {
+  const statusSlug = new URLSearchParams(window.location.search).get("status");
+  if (statusSlug) return <LiveStatusApp slug={statusSlug} />;
   const displayMode = getDisplayModeFromLocation();
   if (displayMode === "scoreboard") return <ScoreboardDisplayApp />;
   return <ModeratorApp />;

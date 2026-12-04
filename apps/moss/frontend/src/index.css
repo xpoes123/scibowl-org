@@ -2747,3 +2747,169 @@ button.word.wordBold {
   border-color: #f2caca;
   color: #8f1d1d;
 }
+
+/* Live status page (?status=<slug>) */
+.liveStatusPage {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.liveStatusHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 20px;
+}
+
+.liveStatusTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.liveStatusHeaderMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--sb-muted);
+  font-size: 13px;
+}
+
+.liveStatusFailed {
+  color: #b42318;
+}
+
+.liveStatusEmpty {
+  color: var(--sb-muted);
+}
+
+.liveSection {
+  margin-bottom: 20px;
+}
+
+.liveSectionHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 0;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--sb-border);
+  cursor: pointer;
+  list-style: none;
+}
+
+.liveSectionHeader::-webkit-details-marker {
+  display: none;
+}
+
+.liveSectionHeader::before {
+  content: "▸";
+  color: var(--sb-muted);
+  font-size: 12px;
+  transition: transform 0.15s ease;
+}
+
+.liveSection[open] > .liveSectionHeader::before {
+  transform: rotate(90deg);
+}
+
+.liveSectionTitle {
+  font-weight: 600;
+}
+
+.liveSectionCount {
+  color: var(--sb-muted);
+  font-size: 13px;
+}
+
+.liveCardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.liveCard {
+  background: var(--sb-card);
+  border: 1px solid var(--sb-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: var(--sb-shadow);
+  display: grid;
+  gap: 4px;
+}
+
+.liveCard-idle {
+  opacity: 0.6;
+}
+
+.liveCard-finished {
+  box-shadow: none;
+  background: transparent;
+}
+
+.liveCardTeam {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.liveCardTeamName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.liveCardScore {
+  font-variant-numeric: tabular-nums;
+}
+
+.liveCardLeader .liveCardScore {
+  font-weight: 700;
+}
+
+.liveCardMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--sb-muted);
+  font-size: 12px;
+}
+
+.liveCardTeam + .liveCardMeta {
+  margin-top: 4px;
+}
+
+.liveCardUpdated {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #16a34a;
+}
+
+.liveDot-idle {
+  background: #a3a3a3;
+}
+
+.liveDot-finished {
+  background: #4b5563;
+}
+
+.liveCardBadge {
+  border: 1px solid var(--sb-border);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: var(--sb-muted);
+  white-space: nowrap;
+}

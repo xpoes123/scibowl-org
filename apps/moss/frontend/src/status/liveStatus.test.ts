@@ -1,0 +1,87 @@
+import { describe, expect, it } from "vitest";
+import { filterToRoster, gameState, groupGamesByPacket, normalizeTeamName, type LiveGame } from "./liveStatus";
+
+const NOW = Date.parse("2026-12-05T20:00:00.000Z");
+
+function game(overrides: Partial<LiveGame> & { teamNames?: [string, string] } = {}): LiveGame {
+  const { teamNames = ["Lowell A", "Monta Vista B"], ...rest } = overrides;
+  return {
+    packet_year: 2026,
+    packet_name: "Round 3",
+    game_instance_id: `20261205T183045Z_${Math.random().toString(36).slice(2, 9)}`,
+    started_at: "2026-12-05T18:30:45.000Z",
+    updated_at: "2026-12-05T19:59:30.000Z",
+    teams: teamNames.map((name) => ({ name, score: 0 })),
+    current_tossup: 5,
+    total_tossups: 25,
+    ended_early: false,
+    finished: false,
+    ...rest,
+  };
+}
+
+describe("filterToRoster", () => {
+  const roster = new Set(["Lowell A", "Monta Vista B"].map(normalizeTeamName));
+
+  it("keeps games between two roster teams, ignoring case and extra spaces", () => {
+    expect(filterToRoster([game({ teamNames: ["lowell  a", " Monta Vista B"] })], roster)).toHaveLength(1);
+  });
+
+  it("drops games with a team that is not on the roster", () => {
+    expect(filterToRoster([game({ teamNames: ["Lowell A", "Not A Team"] })], roster)).toHaveLength(0);
+  });
+
+  it("keeps everything when the tournament has no roster", () => {
+    expect(filterToRoster([game({ teamNames: ["Anything", "Else"] })], null)).toHaveLength(1);
+  });
+});
+
+describe("gameState", () => {
+  it("is finished once the end-of-game export happened", () => {
+    expect(gameState(game({ finished: true }), NOW)).toBe("finished");
+  });
+
+  it("is finished once the moderator ended the game early", () => {
+    expect(gameState(game({ ended_early: true }), NOW)).toBe("finished");
+  });
+
+  it("is idle after ten minutes without an update", () => {
+    expect(gameState(game({ updated_at: "2026-12-05T19:49:00.000Z" }), NOW)).toBe("idle");
+    expect(gameState(game({ updated_at: "2026-12-05T19:51:00.000Z" }), NOW)).toBe("live");
+  });
+});
+
+describe("groupGamesByPacket", () => {
+  it("puts rounds with live games first, then the most recently started", () => {
+    const sections = groupGamesByPacket(
+      [
+        game({ packet_name: "Round 1", started_at: "2026-12-05T16:00:00.000Z", finished: true }),
+        game({ packet_name: "Round 2", started_at: "2026-12-05T17:00:00.000Z", finished: true }),
+        game({ packet_name: "Round 3" }),
+      ],
+      NOW
+    );
+    expect(sections.map((s) => s.packetName)).toEqual(["Round 3", "Round 2", "Round 1"]);
+    expect(sections.map((s) => s.allFinished)).toEqual([false, true, true]);
+  });
+
+  it("orders cards live, idle, finished", () => {
+    const [section] = groupGamesByPacket(
+      [
+        game({ teamNames: ["A", "B"], finished: true }),
+        game({ teamNames: ["C", "D"], updated_at: "2026-12-05T19:00:00.000Z" }),
+        game({ teamNames: ["E", "F"] }),
+      ],
+      NOW
+    );
+    expect(section.cards.map((c) => c.state)).toEqual(["live", "idle", "finished"]);
+  });
+
+  it("counts several moderators tracking the same match", () => {
+    const [section] = groupGamesByPacket(
+      [game({ teamNames: ["Lowell A", "Monta Vista B"] }), game({ teamNames: ["monta vista b", "Lowell A"] }), game({ teamNames: ["C", "D"] })],
+      NOW
+    );
+    expect(section.cards.map((c) => c.trackers).sort()).toEqual([1, 2, 2]);
+  });
+});
