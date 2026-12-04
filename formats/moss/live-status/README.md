@@ -28,7 +28,8 @@ A malformed `status` is skipped (the response says why in `status_error`); the s
   "current_tossup": 17,
   "total_tossups": 25,
   "ended_early": false,
-  "finished": false
+  "finished": false,
+  "closed": false
 }
 ```
 
@@ -36,8 +37,15 @@ A malformed `status` is skipped (the response says why in `status_error`); the s
 - `updated_at`: when the upload function wrote the file.
 - `current_tossup`: the pair the moderator is on (1-based), capped at the last pair heard.
 - `finished`: the moderator has done the end-of-game export.
+- `closed`: MoSS was closed without the end-of-game export. Files written before this field existed omit it
+  (read as `false`).
 
 MoSS uploads 3s after a scoring change and 15s after moving between tossups.
+
+When the moderator closes the tab (on `pagehide`, after the export warning) without the end-of-game export, MoSS
+sends a beacon to the same upload endpoint with no `export_obj` and a `status` with `closed: true`. An upload
+without `export_obj` updates only `status.json`; a bad status there is a 400 and writes nothing. Crashes, sleep
+and lost connections send nothing, so those games show as idle instead.
 
 ## Endpoint: `GET /api/moss-status?slug=<slug>&since=<ISO time>`
 
@@ -54,8 +62,9 @@ Needs `s3:ListBucket` and `s3:GetObject` on the snapshots bucket (same env vars 
   page on scibowl.live. Shows games started since local midnight.
 - Only games between two teams on the tournament's roster (`stats/<slug>/field.json`) are shown, since anyone
   can upload a snapshot. Without a roster, every game is shown.
-- One section per packet name, in name order. Each game shows LIVE, IDLE (no update for 5 minutes) or FINISHED
-  (end-of-game export done, or ended early); several moderators on the same match are flagged and shown side by side.
+- One section per packet name, in name order. Each game shows LIVE, CLOSED, IDLE (no update for 5 minutes) or
+  FINISHED (end-of-game export done, or ended early), sorted in that order. Several moderators on the same match
+  are flagged and shown side by side; a closed tracker is dropped once a newer tracker of the match exists.
 
 ## Local testing
 
