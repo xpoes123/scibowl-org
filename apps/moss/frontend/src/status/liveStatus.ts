@@ -71,31 +71,40 @@ function matchKey(game: LiveGame): string {
   return `${packetKey(game)}\u0000${teams.join("\u0000")}`;
 }
 
-function teamsLabel(game: LiveGame): string {
-  return game.teams.map((t) => t.name).join(" ");
+// Teams in alphabetical order, so every card for the same match reads the same way.
+function withTeamsInNameOrder(game: LiveGame): LiveGame {
+  const teams = [...game.teams].sort((a, b) => normalizeTeamName(a.name).localeCompare(normalizeTeamName(b.name)));
+  return { ...game, teams };
 }
 
-// Sections with a live game come first, then by the most recently started game. Within a section: live, then
-// idle, then finished, then by team names.
+// Sections with a live game come first, then by the most recently started game. Within a section, matches are
+// ordered live, then idle, then finished, then by team names; several trackers of one match stay side by side,
+// placed by the most active of them.
 export function groupGamesByPacket(games: LiveGame[], nowMs: number): PacketSection[] {
-  const trackersByMatch = new Map<string, number>();
-  for (const g of games) trackersByMatch.set(matchKey(g), (trackersByMatch.get(matchKey(g)) ?? 0) + 1);
-
-  const byPacket = new Map<string, GameCard[]>();
+  const gamesByMatch = new Map<string, LiveGame[]>();
   for (const game of games) {
-    const cards = byPacket.get(packetKey(game)) ?? [];
-    cards.push({ game, state: gameState(game, nowMs), trackers: trackersByMatch.get(matchKey(game)) ?? 1 });
-    byPacket.set(packetKey(game), cards);
+    const key = matchKey(game);
+    gamesByMatch.set(key, [...(gamesByMatch.get(key) ?? []), game]);
   }
 
-  const sections = [...byPacket.entries()].map(([key, cards]) => {
-    cards.sort((a, b) => STATE_RANK[a.state] - STATE_RANK[b.state] || teamsLabel(a.game).localeCompare(teamsLabel(b.game)));
+  const matchesByPacket = new Map<string, { key: string; cards: GameCard[] }[]>();
+  for (const [key, matchGames] of gamesByMatch) {
+    const cards = matchGames
+      .map((game) => ({ game: withTeamsInNameOrder(game), state: gameState(game, nowMs), trackers: matchGames.length }))
+      .sort((a, b) => STATE_RANK[a.state] - STATE_RANK[b.state] || a.game.game_instance_id.localeCompare(b.game.game_instance_id));
+    const packet = packetKey(matchGames[0]);
+    matchesByPacket.set(packet, [...(matchesByPacket.get(packet) ?? []), { key, cards }]);
+  }
+
+  const sections = [...matchesByPacket.entries()].map(([key, matches]) => {
+    matches.sort((a, b) => STATE_RANK[a.cards[0].state] - STATE_RANK[b.cards[0].state] || a.key.localeCompare(b.key));
+    const cards = matches.flatMap((m) => m.cards);
     return {
       key,
       packetName: cards[0].game.packet_name,
       cards,
       allFinished: cards.every((c) => c.state === "finished"),
-      bestRank: Math.min(...cards.map((c) => STATE_RANK[c.state])),
+      bestRank: STATE_RANK[cards[0].state],
       latestStart: Math.max(...cards.map((c) => Date.parse(c.game.started_at ?? "") || 0)),
     };
   });

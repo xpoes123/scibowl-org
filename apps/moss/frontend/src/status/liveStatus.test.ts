@@ -84,4 +84,36 @@ describe("groupGamesByPacket", () => {
     );
     expect(section.cards.map((c) => c.trackers).sort()).toEqual([1, 2, 2]);
   });
+
+  it("keeps a match's trackers side by side, with the teams in the same order on each card", () => {
+    const [section] = groupGamesByPacket(
+      [
+        game({ teamNames: ["Archbishop Mitty B", "BASIS Silicon Valley"], game_instance_id: "20261205T183000Z_aaaaaaa" }),
+        game({ teamNames: ["Albany", "Beckman"] }),
+        game({ teamNames: ["BASIS Silicon Valley", "Archbishop Mitty B"], game_instance_id: "20261205T183000Z_bbbbbbb" }),
+      ],
+      NOW
+    );
+    expect(section.cards.map((c) => c.game.teams.map((t) => t.name).join(" / "))).toEqual([
+      "Albany / Beckman",
+      "Archbishop Mitty B / BASIS Silicon Valley",
+      "Archbishop Mitty B / BASIS Silicon Valley",
+    ]);
+  });
+
+  it("places a match by its most active tracker", () => {
+    const [section] = groupGamesByPacket(
+      [
+        game({ teamNames: ["C", "D"] }),
+        game({ teamNames: ["A", "B"], updated_at: "2026-12-05T19:00:00.000Z" }),
+        game({ teamNames: ["B", "A"] }),
+      ],
+      NOW
+    );
+    expect(section.cards.map((c) => `${c.game.teams[0].name}${c.game.teams[1].name} ${c.state}`)).toEqual([
+      "AB live",
+      "AB idle",
+      "CD live",
+    ]);
+  });
 });
