@@ -21,9 +21,10 @@ type SnapshotMeta = {
   game_instance_id: string;
 };
 
+// Without export_obj, the request only updates status.json (MoSS sends this when its tab is closed).
 type UploadBody = {
   snapshot_meta: SnapshotMeta;
-  export_obj: unknown;
+  export_obj: Record<string, unknown> | undefined;
   status: unknown;
 };
 
@@ -43,6 +44,8 @@ export type GameStatus = {
   total_tossups: number;
   ended_early: boolean;
   finished: boolean;
+  // MoSS was closed without the end-of-game export.
+  closed: boolean;
 };
 
 const MAX_TEAM_NAME_LENGTH = 80;
@@ -107,8 +110,9 @@ function parseUploadBody(body: unknown): UploadBody {
   const rec = body as Record<string, unknown>;
   const snapshot_meta = requireSnapshotMeta(rec.snapshot_meta);
   const export_obj = rec.export_obj;
+  if (export_obj === undefined && rec.status !== undefined) return { snapshot_meta, export_obj, status: rec.status };
   if (!export_obj || typeof export_obj !== "object") throw new Error("export_obj must be an object");
-  return { snapshot_meta, export_obj, status: rec.status };
+  return { snapshot_meta, export_obj: export_obj as Record<string, unknown>, status: rec.status };
 }
 
 function requireInteger(value: unknown, name: string, min: number, max: number): number {
@@ -162,6 +166,7 @@ export function buildGameStatus(meta: SnapshotMeta, value: unknown, now: Date): 
     total_tossups,
     ended_early: requireBoolean(rec.ended_early, "status.ended_early"),
     finished: requireBoolean(rec.finished, "status.finished"),
+    closed: rec.closed === undefined ? false : requireBoolean(rec.closed, "status.closed"),
   };
 }
 
@@ -356,17 +361,23 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const now = new Date();
     const gameDirKey = buildGameDirKey(snapshot_meta);
-    const key = `${gameDirKey}/latest.json`;
-    const payloadObj = export_obj as Record<string, unknown>;
-    payloadObj.snapshot_meta = snapshot_meta;
-    const objects = [{ key, payload: JSON.stringify(payloadObj, null, 2) + "\n" }];
+    const statusKey = `${gameDirKey}/status.json`;
+    const objects: { key: string; payload: string }[] = [];
+    let statusError: string | null = null;
+
+    if (!export_obj) {
+      // Status-only update: there is no snapshot to protect, so a bad status is a bad request.
+      objects.push({ key: statusKey, payload: JSON.stringify(buildGameStatus(snapshot_meta, status, now)) + "\n" });
+    } else {
+      export_obj.snapshot_meta = snapshot_meta;
+      objects.push({ key: `${gameDirKey}/latest.json`, payload: JSON.stringify(export_obj, null, 2) + "\n" });
+    }
 
     // A bad status must not cost the snapshot, which is the game's backup: skip status.json and say why.
-    let statusError: string | null = null;
-    if (status !== undefined) {
+    if (export_obj && status !== undefined) {
       try {
         const gameStatus = buildGameStatus(snapshot_meta, status, now);
-        objects.push({ key: `${gameDirKey}/status.json`, payload: JSON.stringify(gameStatus) + "\n" });
+        objects.push({ key: statusKey, payload: JSON.stringify(gameStatus) + "\n" });
       } catch (err) {
         statusError = err instanceof Error ? err.message : "Invalid status";
       }
@@ -389,7 +400,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     res.statusCode = 200;
     res.setHeader("Content-Type", "application/json; charset=utf-8");
-    res.end(JSON.stringify({ ok: true, key, ...(statusError ? { status_error: statusError } : {}) }));
+    res.end(JSON.stringify({ ok: true, key: objects[0].key, ...(statusError ? { status_error: statusError } : {}) }));
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Unknown error";
     res.statusCode = 400;

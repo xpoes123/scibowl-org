@@ -33,6 +33,12 @@ describe("pickLiveGame", () => {
     ]);
   });
 
+  it("passes the closed flag through, reading files without it as not closed", () => {
+    expect(pickLiveGame(statusFile({ closed: true }))?.closed).toBe(true);
+    expect(pickLiveGame(statusFile())?.closed).toBe(false);
+    expect(pickLiveGame(statusFile({ closed: "yes" }))).toBeNull();
+  });
+
   it("rejects files that are not game statuses", () => {
     expect(pickLiveGame({ format: "moss_scoresheet", version: 3 })).toBeNull();
     expect(pickLiveGame(statusFile({ teams: [{ name: "Lowell A", score: "112" }, { name: "B", score: 0 }] }))).toBeNull();

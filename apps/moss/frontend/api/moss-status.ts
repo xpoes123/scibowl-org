@@ -38,6 +38,7 @@ export type LiveGame = {
   total_tossups: number;
   ended_early: boolean;
   finished: boolean;
+  closed: boolean;
 };
 
 class HttpError extends Error {
@@ -175,6 +176,8 @@ export function pickLiveGame(value: unknown): LiveGame | null {
   if (!isString(rec.updated_at) || !(rec.started_at === null || isString(rec.started_at))) return null;
   if (!isInteger(rec.current_tossup) || !isInteger(rec.total_tossups)) return null;
   if (typeof rec.ended_early !== "boolean" || typeof rec.finished !== "boolean") return null;
+  // Files written before `closed` existed do not have it.
+  if (rec.closed !== undefined && typeof rec.closed !== "boolean") return null;
 
   return {
     packet_year: rec.packet_year,
@@ -187,6 +190,7 @@ export function pickLiveGame(value: unknown): LiveGame | null {
     total_tossups: rec.total_tossups,
     ended_early: rec.ended_early,
     finished: rec.finished,
+    closed: rec.closed === true,
   };
 }
 
