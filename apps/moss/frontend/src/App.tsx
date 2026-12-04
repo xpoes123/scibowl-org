@@ -3835,7 +3835,13 @@ function ModeratorApp() {
       const names = draftTeams.map((t) => t.name.trim()).filter(Boolean).slice(0, 2);
       const [team_a, team_b] = [...names].sort((x, y) => x.localeCompare(y));
       return {
-        tournament_slug: draftRosterChoice.kind === "tournament" ? draftRosterChoice.tournamentSlug : null,
+        // A hand-typed roster with a tournament packet still belongs to that tournament.
+        tournament_slug:
+          draftRosterChoice.kind === "tournament"
+            ? draftRosterChoice.tournamentSlug
+            : draftPacketChoice.kind === "tournament"
+              ? draftPacketChoice.tournamentSlug
+              : null,
         packet_year: draftPacketChoice.packet.year,
         packet_name: draftPacketChoice.packet.packet,
         team_a: team_a ?? "TeamA",
