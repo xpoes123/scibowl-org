@@ -2465,11 +2465,7 @@ function ModeratorApp() {
     try {
       const exportedAtIso = new Date().toISOString();
       const exportObj = await buildExportObject(meta, exportedAtIso);
-      const response = await fetch("/api/moss-snapshots/upload", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ snapshot_meta: meta, export_obj: exportObj }),
-      });
+      const response = await postSnapshot(meta, exportObj, lastExport?.atEnd ?? false);
       if (!response.ok) {
         const text = await response.text().catch(() => "");
         console.warn("Autosnapshot upload failed", response.status, text.slice(0, 500));
@@ -3378,6 +3374,35 @@ function ModeratorApp() {
     return { rows, totals };
   }, [attempts, endBoundary, pairRows, teams]);
 
+  // The live status page's view of this game: scores and position only, never packet text.
+  // The upload function rebuilds it field by field into status.json (api/moss-snapshots/upload.ts).
+  function buildSnapshotStatus(finished: boolean): Record<string, unknown> | undefined {
+    if (!pairRows.length) return undefined;
+    return {
+      teams: teams.map((t) => ({
+        name: t.name,
+        score: scoredPairs.totals.find((total) => total.teamId === t.id)?.total ?? 0,
+      })),
+      current_tossup: Math.min(pairIdx, lastHeardPairIdx) + 1,
+      total_tossups: pairRows.length,
+      ended_early: endBoundary !== null,
+      finished,
+    };
+  }
+
+  async function postSnapshot(meta: SnapshotMeta, exportObj: Record<string, unknown>, finished: boolean) {
+    const response = await fetch("/api/moss-snapshots/upload", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ snapshot_meta: meta, export_obj: exportObj, status: buildSnapshotStatus(finished) }),
+    });
+    if (response.ok) {
+      const result = (await response.json().catch(() => null)) as { status_error?: unknown } | null;
+      if (result?.status_error) console.warn("Snapshot status was not saved", result.status_error);
+    }
+    return response;
+  }
+
   async function exportScoresheet() {
     if (!game) return;
 
@@ -3403,11 +3428,7 @@ function ModeratorApp() {
         snapshotTimerRef.current = null;
         snapshotPendingRef.current = false;
 
-        const response = await fetch("/api/moss-snapshots/upload", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ snapshot_meta: metaToUse, export_obj: exportObj }),
-        });
+        const response = await postSnapshot(metaToUse, exportObj, exportedAtEnd);
         if (!response.ok) {
           const text = await response.text().catch(() => "");
           console.warn("Export snapshot upload failed", response.status, text.slice(0, 500));
