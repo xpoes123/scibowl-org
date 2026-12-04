@@ -3405,6 +3405,30 @@ function ModeratorApp() {
     return response;
   }
 
+  // Closing the tab without the end-of-game export marks the game CLOSED on the live status page. Only a beacon
+  // survives the page going away, and the snapshot is too big for one, so this updates just the game's status.
+  function sendClosedBeacon() {
+    if (!game || !snapshotMeta || lastExport?.atEnd) return;
+    // Games that never uploaded have no card to update.
+    if (lastSnapshotUploadedSeqRef.current === 0) return;
+    const status = buildSnapshotStatus(false);
+    if (!status || !navigator.sendBeacon) return;
+    const body = JSON.stringify({ snapshot_meta: snapshotMeta, status: { ...status, closed: true } });
+    navigator.sendBeacon("/api/moss-snapshots/upload", new Blob([body], { type: "application/json" }));
+  }
+
+  const sendClosedBeaconRef = useRef(sendClosedBeacon);
+  useLayoutEffect(() => {
+    sendClosedBeaconRef.current = sendClosedBeacon;
+  });
+
+  useEffect(() => {
+    // pagehide fires only once the moderator has confirmed leaving past the export warning.
+    const onPageHide = () => sendClosedBeaconRef.current();
+    window.addEventListener("pagehide", onPageHide);
+    return () => window.removeEventListener("pagehide", onPageHide);
+  }, []);
+
   async function exportScoresheet() {
     if (!game) return;
 
