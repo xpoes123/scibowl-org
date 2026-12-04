@@ -33,7 +33,6 @@ class HttpError extends Error {
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
 const MAX_WINDOW_HOURS = 36;
 const MAX_GAMES = 400;
-const FETCH_CONCURRENCY = 16;
 
 async function s3Get(config: S3Config, key: string, query: Record<string, string> = {}): Promise<string | null> {
   const response = await s3Fetch(config, "GET", key, { query });
@@ -104,19 +103,6 @@ export function resolveSince(raw: string | undefined, now: Date): Date {
   return parsed > now ? now : parsed;
 }
 
-async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
-  const results: R[] = new Array(items.length);
-  let next = 0;
-  async function worker() {
-    while (next < items.length) {
-      const i = next++;
-      results[i] = await fn(items[i]);
-    }
-  }
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
-  return results;
-}
-
 function readS3Config(): S3Config {
   const config = s3ConfigFromEnv(SNAPSHOTS_S3_ENV);
   if (!config) throw new HttpError(500, "Missing required server configuration (S3 env vars).");
@@ -150,7 +136,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .slice(-MAX_GAMES);
 
     const games = (
-      await mapWithConcurrency(statusKeys, FETCH_CONCURRENCY, async (key) => {
+      await Promise.all(statusKeys.map(async (key) => {
         const text = await s3Get(config, key);
         if (text === null) return null;
         try {
@@ -158,7 +144,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         } catch {
           return null;
         }
-      })
+      }))
     ).filter((g): g is LiveGame => g !== null);
 
     // Shared by every viewer for a few seconds, so many open pages cost one S3 read per interval.
