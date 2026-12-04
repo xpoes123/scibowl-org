@@ -2748,168 +2748,120 @@ button.word.wordBold {
   color: #8f1d1d;
 }
 
-/* Live status page (?status=<slug>) */
-.liveStatusPage {
-  width: min(1200px, 100%);
-  margin: 0 auto;
-  padding: 24px;
+/* Accordion sections and status dots, copied from the website (apps/website/frontend/src/index.css). */
+.sbAccordion {
+  padding: 0;
+  overflow: hidden;
 }
 
-.liveStatusHeader {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin-bottom: 20px;
-}
-
-.liveStatusTitle {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 600;
-}
-
-.liveStatusHeaderMeta {
+.sbAccordionHeader {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--sb-muted);
-  font-size: 13px;
-}
-
-.liveStatusFailed {
-  color: #b42318;
-}
-
-.liveStatusEmpty {
-  color: var(--sb-muted);
-}
-
-.liveSection {
-  margin-bottom: 20px;
-}
-
-.liveSectionHeader {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 6px 0;
-  margin-bottom: 8px;
+  padding: 14px 16px;
+  border: 0;
   border-bottom: 1px solid var(--sb-border);
+  background: transparent;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
-  list-style: none;
+  text-align: left;
 }
 
-.liveSectionHeader::-webkit-details-marker {
-  display: none;
+.sbAccordionHeader:hover {
+  background: #f0f2ff;
 }
 
-.liveSectionHeader::before {
-  content: "▸";
+.sbAccordionHeader:focus-visible {
+  outline: 2px solid var(--sb-focus);
+  outline-offset: -2px;
+}
+
+.sbAccordionTitle {
+  font-size: 16px;
+  font-weight: 650;
+  min-width: 0;
+}
+
+.sbAccordionChevron {
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
   color: var(--sb-muted);
-  font-size: 12px;
-  transition: transform 0.15s ease;
+  transition: transform 160ms ease, color 160ms ease;
 }
 
-.liveSection[open] > .liveSectionHeader::before {
-  transform: rotate(90deg);
+.sbAccordionChevronOpen {
+  transform: rotate(180deg);
+  color: var(--sb-text);
 }
 
-.liveSectionTitle {
-  font-weight: 600;
+.sbStatusDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex: 0 0 auto;
 }
 
-.liveSectionCount {
-  color: var(--sb-muted);
-  font-size: 13px;
+.sbStatusDotLive {
+  background: #16a34a;
 }
 
-.liveCardGrid {
+.sbStatusDotFinished {
+  background: #9ca3af;
+}
+
+/* Live status page (?status=<slug>): game tiles, styled like the chooser's option tiles (.chooserOption). */
+.liveGameGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 12px;
+  gap: 10px;
+  padding: 14px 16px;
 }
 
-.liveCard {
-  background: var(--sb-card);
-  border: 1px solid var(--sb-border);
-  border-radius: 12px;
+.liveGameTile {
   padding: 12px 14px;
-  box-shadow: var(--sb-shadow);
-  display: grid;
-  gap: 4px;
+  border: 1px solid var(--sb-control-border);
+  border-radius: 14px;
+  background: white;
 }
 
-.liveCard-idle {
-  opacity: 0.6;
+.liveGameTileIdle {
+  opacity: 0.55;
 }
 
-.liveCard-finished {
-  box-shadow: none;
-  background: transparent;
-}
-
-.liveCardTeam {
+.liveGameTeam {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 15px;
-}
-
-.liveCardTeamName {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.liveCardScore {
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-.liveCardLeader .liveCardScore {
-  font-weight: 700;
+.liveGameTeamName {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
-.liveCardMeta {
+.liveGameLeader > :last-child {
+  font-weight: 800;
+}
+
+.liveGameMeta {
+  margin-top: 3px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  color: var(--sb-muted);
-  font-size: 12px;
+  color: #666;
+  font-size: 13px;
 }
 
-.liveCardTeam + .liveCardMeta {
-  margin-top: 4px;
-}
-
-.liveCardUpdated {
+.liveGameUpdated {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-}
-
-.liveDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: #16a34a;
-}
-
-.liveDot-idle {
-  background: #a3a3a3;
-}
-
-.liveDot-finished {
-  background: #4b5563;
-}
-
-.liveCardBadge {
-  border: 1px solid var(--sb-border);
-  border-radius: 999px;
-  padding: 2px 8px;
-  font-size: 12px;
-  color: var(--sb-muted);
-  white-space: nowrap;
 }

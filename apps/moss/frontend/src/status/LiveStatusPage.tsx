@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { isTournamentDay, startOfDayInTimeZone } from "../domain/tournamentDates";
 import type { MossTournament } from "../ui/TournamentChooserModal";
 import {
@@ -8,6 +8,7 @@ import {
   type GameCard,
   type LiveGame,
   type LiveStatusResponse,
+  type PacketSection,
 } from "./liveStatus";
 
 const POLL_MS = 15_000;
@@ -102,27 +103,74 @@ function LiveGameCard({ card, nowMs, timeFormatter }: { card: GameCard; nowMs: n
   const topScore = Math.max(...game.teams.map((t) => t.score));
   const isTied = game.teams.every((t) => t.score === topScore);
   const startedMs = game.started_at ? Date.parse(game.started_at) : NaN;
-  const isOver = state === "finished";
 
   return (
-    <div className={`liveCard liveCard-${state}`}>
+    <div className={state === "idle" ? "liveGameTile liveGameTileIdle" : "liveGameTile"}>
       {game.teams.map((team, i) => (
-        <div key={i} className={`liveCardTeam${!isTied && team.score === topScore ? " liveCardLeader" : ""}`}>
-          <span className="liveCardTeamName">{team.name}</span>
-          <span className="liveCardScore">{team.score}</span>
+        <div key={i} className={!isTied && team.score === topScore ? "liveGameTeam liveGameLeader" : "liveGameTeam"}>
+          <span className="liveGameTeamName">{team.name}</span>
+          <span>{team.score}</span>
         </div>
       ))}
-      <div className="liveCardMeta">
-        <span>{isOver ? "Final" : `TU ${game.current_tossup}/${game.total_tossups}`}</span>
+      <div className="liveGameMeta">
+        <span>{state === "finished" ? "Final" : `TU ${game.current_tossup}/${game.total_tossups}`}</span>
         {Number.isFinite(startedMs) && <span>Started {timeFormatter.format(startedMs)}</span>}
       </div>
-      <div className="liveCardMeta">
-        <span className="liveCardUpdated">
-          <span className={`liveDot liveDot-${state}`} aria-hidden="true" />
+      <div className="liveGameMeta">
+        <span className="liveGameUpdated">
+          <span className={state === "live" ? "sbStatusDot sbStatusDotLive" : "sbStatusDot sbStatusDotFinished"} aria-hidden="true" />
           {formatAgo(Date.parse(game.updated_at), nowMs)}
         </span>
-        {trackers > 1 && <span className="liveCardBadge">{trackers} trackers</span>}
+        {trackers > 1 && <span className="chooserBadge">{trackers} trackers</span>}
       </div>
+    </div>
+  );
+}
+
+// Same accordion as the website's tournament sections (TournamentSection.tsx): open unless every game is final.
+function PacketAccordion({ section, children }: { section: PacketSection; children: ReactNode }) {
+  const [open, setOpen] = useState(!section.allFinished);
+  const contentId = useId();
+  const hasLiveGame = section.cards.some((c) => c.state === "live");
+
+  return (
+    <section className="card sbAccordion">
+      <button
+        type="button"
+        className="sbAccordionHeader"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-expanded={open}
+        aria-controls={contentId}
+      >
+        <span className={hasLiveGame ? "sbStatusDot sbStatusDotLive" : "sbStatusDot sbStatusDotFinished"} aria-hidden="true" />
+        <span className="sbAccordionTitle">
+          {section.packetName} <span className="sbMuted">({section.cards.length})</span>
+        </span>
+        <svg
+          className={open ? "sbAccordionChevron sbAccordionChevronOpen" : "sbAccordionChevron"}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.5}
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+        </svg>
+      </button>
+      {open && (
+        <div id={contentId} className="liveGameGrid">
+          {children}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Notice({ children }: { children: ReactNode }) {
+  return (
+    <div className="card sbCenter">
+      <p className="sbMuted">{children}</p>
     </div>
   );
 }
@@ -156,44 +204,33 @@ export default function LiveStatusPage({ slug, tournament, rosterUrl }: Props) {
   );
 
   return (
-    <main className="liveStatusPage">
-      <header className="liveStatusHeader">
-        <h1 className="liveStatusTitle">{tournament?.name ?? slug}</h1>
-        {onTournamentDay && (
-          <div className="liveStatusHeaderMeta">
-            <span className="liveCardBadge">Unofficial</span>
-            {data && <span className={failed ? "liveStatusFailed" : undefined}>Updated {formatAgo(data.fetchedAtMs, nowMs)}</span>}
-          </div>
-        )}
-      </header>
+    <div className="shell">
+      <div className="card">
+        <div className="header">
+          <h1 className="sbTitle">{tournament?.name ?? slug}</h1>
+          {onTournamentDay && data && <p className="sbMuted">Unofficial · Updated {formatAgo(data.fetchedAtMs, nowMs)}</p>}
+        </div>
+      </div>
 
       {!tournament ? (
-        <p className="liveStatusEmpty">Unknown tournament.</p>
+        <Notice>Unknown tournament.</Notice>
       ) : !onTournamentDay ? (
-        <p className="liveStatusEmpty">
+        <Notice>
           No live games today. <a href={`https://scibowl.live/tournaments/${encodeURIComponent(slug)}`}>Tournament page</a>
-        </p>
+        </Notice>
       ) : !sections ? (
-        <p className="liveStatusEmpty">{failed ? "Couldn't load games." : "Loading…"}</p>
+        <Notice>{failed ? "Couldn't load games." : "Loading…"}</Notice>
       ) : !sections.length ? (
-        <p className="liveStatusEmpty">No games yet today.</p>
+        <Notice>No games yet today.</Notice>
       ) : (
         sections.map((section) => (
-          <details key={section.key} className="liveSection" open={!section.allFinished}>
-            <summary className="liveSectionHeader">
-              <span className="liveSectionTitle">{section.packetName}</span>
-              <span className="liveSectionCount">
-                {section.cards.length} {section.cards.length === 1 ? "game" : "games"}
-              </span>
-            </summary>
-            <div className="liveCardGrid">
-              {section.cards.map((card) => (
-                <LiveGameCard key={card.game.game_instance_id} card={card} nowMs={nowMs} timeFormatter={timeFormatter} />
-              ))}
-            </div>
-          </details>
+          <PacketAccordion key={section.key} section={section}>
+            {section.cards.map((card) => (
+              <LiveGameCard key={card.game.game_instance_id} card={card} nowMs={nowMs} timeFormatter={timeFormatter} />
+            ))}
+          </PacketAccordion>
         ))
       )}
-    </main>
+    </div>
   );
 }
