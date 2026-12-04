@@ -54,7 +54,8 @@ Needs `s3:ListBucket` and `s3:GetObject` on the snapshots bucket (same env vars 
   page on scibowl.live. Shows games started since local midnight.
 - Only games between two teams on the tournament's roster (`stats/<slug>/field.json`) are shown, since anyone
   can upload a snapshot. Without a roster, every game is shown.
-- Grouped by packet; idle after 10 minutes without an update; several moderators on the same match are flagged.
+- One section per packet name, in name order. Each game shows LIVE, IDLE (no update for 5 minutes) or FINISHED
+  (end-of-game export done, or ended early); several moderators on the same match are flagged and shown side by side.
 
 ## Local testing
 

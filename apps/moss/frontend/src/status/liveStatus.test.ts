@@ -45,9 +45,9 @@ describe("gameState", () => {
     expect(gameState(game({ ended_early: true }), NOW)).toBe("finished");
   });
 
-  it("is idle after ten minutes without an update", () => {
-    expect(gameState(game({ updated_at: "2026-12-05T19:49:00.000Z" }), NOW)).toBe("idle");
-    expect(gameState(game({ updated_at: "2026-12-05T19:51:00.000Z" }), NOW)).toBe("live");
+  it("is idle after five minutes without an update", () => {
+    expect(gameState(game({ updated_at: "2026-12-05T19:54:00.000Z" }), NOW)).toBe("idle");
+    expect(gameState(game({ updated_at: "2026-12-05T19:56:00.000Z" }), NOW)).toBe("live");
   });
 });
 

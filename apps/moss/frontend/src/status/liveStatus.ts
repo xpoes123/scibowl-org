@@ -40,7 +40,7 @@ export type PacketSection = {
 };
 
 // A game with no upload for this long is shown as idle.
-export const IDLE_AFTER_MS = 10 * 60_000;
+export const IDLE_AFTER_MS = 5 * 60_000;
 
 const STATE_RANK: Record<GameState, number> = { live: 0, idle: 1, finished: 2 };
 
