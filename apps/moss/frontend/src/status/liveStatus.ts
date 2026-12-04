@@ -62,8 +62,9 @@ export function gameState(game: LiveGame, nowMs: number): GameState {
   return Number.isFinite(updatedMs) && nowMs - updatedMs > IDLE_AFTER_MS ? "idle" : "live";
 }
 
+// One section per packet name: the year is not part of it, so packets that share a name are shown together.
 function packetKey(game: LiveGame): string {
-  return `${game.packet_year}\u0000${game.packet_name}`;
+  return game.packet_name.trim();
 }
 
 function matchKey(game: LiveGame): string {

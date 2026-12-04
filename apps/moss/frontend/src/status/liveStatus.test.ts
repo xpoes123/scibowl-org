@@ -65,6 +65,14 @@ describe("groupGamesByPacket", () => {
     expect(sections.map((s) => s.allFinished)).toEqual([false, true, true]);
   });
 
+  it("makes one section per packet name, whatever the packet year", () => {
+    const sections = groupGamesByPacket(
+      [game({ packet_year: 2025, teamNames: ["A", "B"] }), game({ packet_year: 2026, teamNames: ["C", "D"] })],
+      NOW
+    );
+    expect(sections.map((s) => [s.packetName, s.cards.length])).toEqual([["Round 3", 2]]);
+  });
+
   it("orders cards live, idle, finished", () => {
     const [section] = groupGamesByPacket(
       [
