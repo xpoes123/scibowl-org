@@ -2166,6 +2166,9 @@ function ModeratorApp() {
   const snapshotPendingRef = useRef(false);
   const lastSnapshotUploadedSeqRef = useRef(0);
   const snapshotSessionRef = useRef(0);
+  // The autosnapshot timer fires after later renders, so it must call the latest upload function, not the one
+  // from the render that scheduled it (whose state does not yet include the event that triggered it).
+  const maybeUploadSnapshotRef = useRef<() => Promise<void>>(async () => {});
   const [lastExport, setLastExport] = useState<{ atEnd: boolean; lastSeq: number; exportedAtIso: string } | null>(null);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [isNewGameOpen, setIsNewGameOpen] = useState(false);
@@ -2326,7 +2329,7 @@ function ModeratorApp() {
     if (snapshotTimerRef.current) window.clearTimeout(snapshotTimerRef.current);
     snapshotTimerRef.current = window.setTimeout(() => {
       snapshotTimerRef.current = null;
-      void maybeUploadSnapshot();
+      void maybeUploadSnapshotRef.current();
     }, 3000);
   }
 
@@ -2480,6 +2483,10 @@ function ModeratorApp() {
       }
     }
   }
+
+  useLayoutEffect(() => {
+    maybeUploadSnapshotRef.current = maybeUploadSnapshot;
+  });
 
   useEffect(() => {
     if (!lastExport) return;
