@@ -16,6 +16,7 @@ function game(overrides: Partial<LiveGame> & { teamNames?: [string, string] } = 
     total_tossups: 25,
     ended_early: false,
     finished: false,
+    closed: false,
     ...rest,
   };
 }
@@ -43,6 +44,14 @@ describe("gameState", () => {
 
   it("is finished once the moderator ended the game early", () => {
     expect(gameState(game({ ended_early: true }), NOW)).toBe("finished");
+  });
+
+  it("is closed when MoSS was closed without the end-of-game export", () => {
+    expect(gameState(game({ closed: true }), NOW)).toBe("closed");
+  });
+
+  it("is finished rather than closed when the game had ended", () => {
+    expect(gameState(game({ closed: true, ended_early: true }), NOW)).toBe("finished");
   });
 
   it("is idle after five minutes without an update", () => {
@@ -73,16 +82,53 @@ describe("groupGamesByPacket", () => {
     expect(sections.map((s) => [s.packetName, s.cards.length])).toEqual([["Round 3", 2]]);
   });
 
-  it("orders cards live, idle, finished", () => {
+  it("orders cards live, closed, idle, finished", () => {
     const [section] = groupGamesByPacket(
       [
         game({ teamNames: ["A", "B"], finished: true }),
         game({ teamNames: ["C", "D"], updated_at: "2026-12-05T19:00:00.000Z" }),
         game({ teamNames: ["E", "F"] }),
+        game({ teamNames: ["G", "H"], closed: true }),
       ],
       NOW
     );
-    expect(section.cards.map((c) => c.state)).toEqual(["live", "idle", "finished"]);
+    expect(section.cards.map((c) => c.state)).toEqual(["live", "closed", "idle", "finished"]);
+  });
+
+  it("drops a closed tracker once the match was started again", () => {
+    const [section] = groupGamesByPacket(
+      [
+        game({ teamNames: ["A", "B"], game_instance_id: "20261205T183000Z_old0001", closed: true }),
+        game({ teamNames: ["B", "A"], game_instance_id: "20261205T190000Z_new0001" }),
+      ],
+      NOW
+    );
+    expect(section.cards.map((c) => [c.game.game_instance_id, c.trackers])).toEqual([["20261205T190000Z_new0001", 1]]);
+  });
+
+  it("keeps an idle tracker next to a newer one", () => {
+    const [section] = groupGamesByPacket(
+      [
+        game({ teamNames: ["A", "B"], game_instance_id: "20261205T183000Z_old0001", updated_at: "2026-12-05T19:00:00.000Z" }),
+        game({ teamNames: ["A", "B"], game_instance_id: "20261205T190000Z_new0001" }),
+      ],
+      NOW
+    );
+    expect(section.cards.map((c) => [c.state, c.trackers])).toEqual([
+      ["live", 2],
+      ["idle", 2],
+    ]);
+  });
+
+  it("keeps a closed tracker that is the newest of its match", () => {
+    const [section] = groupGamesByPacket(
+      [
+        game({ teamNames: ["A", "B"], game_instance_id: "20261205T183000Z_old0001" }),
+        game({ teamNames: ["A", "B"], game_instance_id: "20261205T190000Z_new0001", closed: true }),
+      ],
+      NOW
+    );
+    expect(section.cards.map((c) => c.state)).toEqual(["live", "closed"]);
   });
 
   it("counts several moderators tracking the same match", () => {

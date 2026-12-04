@@ -100,8 +100,10 @@ function useLiveGames(slug: string, timeZone: string | null, enabled: boolean) {
 }
 
 // The tournament chooser's status badges (chooserBadge*), with IDLE in the plain badge.
+// CLOSED uses the website's cancelled badge colors.
 const STATE_BADGE_CLASS: Record<GameState, string> = {
   live: "chooserBadge chooserBadgeLIVE",
+  closed: "chooserBadge chooserBadgeCLOSED",
   idle: "chooserBadge",
   finished: "chooserBadge chooserBadgeFINISHED",
 };

@@ -1059,6 +1059,13 @@ button.addTeamButton:hover .addIcon {
   color: #444;
 }
 
+/* The website's sbBadgeCancelled colors; used for CLOSED games on the live status page. */
+.chooserBadgeCLOSED {
+  background: #fdeaea;
+  border-color: #f3c4c4;
+  color: #7a1b1b;
+}
+
 .chooserLivePulse {
   width: 8px;
   height: 8px;
