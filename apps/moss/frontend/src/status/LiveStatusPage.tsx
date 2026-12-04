@@ -199,8 +199,10 @@ export default function LiveStatusPage({ slug, tournament, rosterUrl }: Props) {
     document.title = `${tournament?.name ?? slug} - MoSS`;
   }, [slug, tournament]);
 
-  // Dev only: &anyday shows today's games even when the tournament is not on today.
-  const ignoreDates = import.meta.env.DEV && new URLSearchParams(window.location.search).has("anyday");
+  // Dev server and Vercel preview deploys only (Vercel sets VITE_VERCEL_ENV for Vite builds): &anyday shows
+  // today's games even when the tournament is not on today.
+  const canIgnoreDates = import.meta.env.DEV || import.meta.env.VITE_VERCEL_ENV === "preview";
+  const ignoreDates = canIgnoreDates && new URLSearchParams(window.location.search).has("anyday");
   const onTournamentDay = tournament
     ? ignoreDates || isTournamentDay(tournament.dates, tournament.timezone, new Date(nowMs))
     : false;

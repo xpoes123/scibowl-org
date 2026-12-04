@@ -69,4 +69,4 @@ Needs `s3:ListBucket` and `s3:GetObject` on the snapshots bucket (same env vars 
 ## Local testing
 
 `npm run dev` in `apps/moss/frontend` runs the `api/` functions with S3 replaced by the gitignored folder
-`apps/moss/frontend/.moss-dev-s3/`. Add `&anyday` to the page URL to skip the tournament-date check.
+`apps/moss/frontend/.moss-dev-s3/`. Add `&anyday` to the page URL to skip the tournament-date check (also works on Vercel preview deploys, not production).
