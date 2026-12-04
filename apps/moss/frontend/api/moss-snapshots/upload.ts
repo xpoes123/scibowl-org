@@ -24,7 +24,30 @@ type SnapshotMeta = {
 type UploadBody = {
   snapshot_meta: SnapshotMeta;
   export_obj: unknown;
+  status: unknown;
 };
+
+// Saved next to each snapshot as status.json and read by /api/moss-status. It is built field by field from
+// numbers, booleans and team names so that it can never carry packet text.
+export type GameStatus = {
+  format: "moss_game_status";
+  version: 1;
+  tournament_slug: string | null;
+  packet_year: number;
+  packet_name: string;
+  game_instance_id: string;
+  started_at: string | null;
+  updated_at: string;
+  teams: { name: string; score: number }[];
+  current_tossup: number;
+  total_tossups: number;
+  ended_early: boolean;
+  finished: boolean;
+};
+
+const MAX_TEAM_NAME_LENGTH = 80;
+const MAX_ABS_SCORE = 10_000;
+const MAX_TOSSUPS = 200;
 
 function safeFilenamePart(value: string): string {
   return value
@@ -85,7 +108,61 @@ function parseUploadBody(body: unknown): UploadBody {
   const snapshot_meta = requireSnapshotMeta(rec.snapshot_meta);
   const export_obj = rec.export_obj;
   if (!export_obj || typeof export_obj !== "object") throw new Error("export_obj must be an object");
-  return { snapshot_meta, export_obj };
+  return { snapshot_meta, export_obj, status: rec.status };
+}
+
+function requireInteger(value: unknown, name: string, min: number, max: number): number {
+  if (typeof value !== "number" || !Number.isInteger(value) || value < min || value > max) {
+    throw new Error(`${name} must be an integer from ${min} to ${max}`);
+  }
+  return value;
+}
+
+function requireBoolean(value: unknown, name: string): boolean {
+  if (typeof value !== "boolean") throw new Error(`${name} must be a boolean`);
+  return value;
+}
+
+// game_instance_id starts with the UTC time the game was created, e.g. 20260222T193045Z_0a1b2c3.
+export function startedAtFromGameInstanceId(gameInstanceId: string): string | null {
+  const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z_/.exec(gameInstanceId);
+  if (!m) return null;
+  const date = new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}Z`);
+  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+}
+
+export function buildGameStatus(meta: SnapshotMeta, value: unknown, now: Date): GameStatus {
+  if (!value || typeof value !== "object") throw new Error("status must be an object");
+  const rec = value as Record<string, unknown>;
+
+  if (!Array.isArray(rec.teams) || rec.teams.length !== 2) throw new Error("status.teams must list two teams");
+  const teams = rec.teams.map((team, i) => {
+    if (!team || typeof team !== "object") throw new Error(`status.teams[${i}] must be an object`);
+    const teamRec = team as Record<string, unknown>;
+    const name = requireString(teamRec.name, `status.teams[${i}].name`);
+    if (name.length > MAX_TEAM_NAME_LENGTH) throw new Error(`status.teams[${i}].name is too long`);
+    const score = requireInteger(teamRec.score, `status.teams[${i}].score`, -MAX_ABS_SCORE, MAX_ABS_SCORE);
+    return { name, score };
+  });
+
+  const total_tossups = requireInteger(rec.total_tossups, "status.total_tossups", 1, MAX_TOSSUPS);
+  const current_tossup = requireInteger(rec.current_tossup, "status.current_tossup", 1, total_tossups);
+
+  return {
+    format: "moss_game_status",
+    version: 1,
+    tournament_slug: meta.tournament_slug ?? null,
+    packet_year: meta.packet_year,
+    packet_name: meta.packet_name,
+    game_instance_id: meta.game_instance_id,
+    started_at: startedAtFromGameInstanceId(meta.game_instance_id),
+    updated_at: now.toISOString(),
+    teams,
+    current_tossup,
+    total_tossups,
+    ended_early: requireBoolean(rec.ended_early, "status.ended_early"),
+    finished: requireBoolean(rec.finished, "status.finished"),
+  };
 }
 
 function sha256Hex(payload: string): string {
@@ -124,13 +201,13 @@ function buildS3Path(bucket: string, key: string): string {
   return `/${encodedBucket}/${encodedKey}`;
 }
 
-function buildSnapshotKey(meta: SnapshotMeta): string {
+function buildGameDirKey(meta: SnapshotMeta): string {
   const tournamentPart = safeFilenamePart(meta.tournament_slug ?? "custom");
   const packetPart = safeFilenamePart(`${meta.packet_year}_${meta.packet_name}`);
   const teamParts = [safeFilenamePart(meta.team_a), safeFilenamePart(meta.team_b)].sort((a, b) => a.localeCompare(b));
   const teamsPart = teamParts.join("__");
   const gameInstanceId = meta.game_instance_id;
-  return `${tournamentPart}/${packetPart}/${teamsPart}/${gameInstanceId}/latest.json`;
+  return `${tournamentPart}/${packetPart}/${teamsPart}/${gameInstanceId}`;
 }
 
 function buildSigV4Headers(args: {
@@ -209,6 +286,37 @@ function buildSigV4Headers(args: {
   };
 }
 
+type S3Config = { bucket: string; region: string; accessKeyId: string; secretAccessKey: string };
+
+// Returns null on success, or the failed response's status and body.
+async function s3PutJson(
+  config: S3Config,
+  key: string,
+  payload: string,
+  now: Date
+): Promise<{ status: number; body: string } | null> {
+  const host = `s3.${config.region}.amazonaws.com`;
+  const path = buildS3Path(config.bucket, key);
+  const headers = buildSigV4Headers({
+    method: "PUT",
+    host,
+    path,
+    region: config.region,
+    service: "s3",
+    amzDate: toAmzDate(now),
+    payloadHash: sha256Hex(payload),
+    accessKeyId: config.accessKeyId,
+    secretAccessKey: config.secretAccessKey,
+    extraHeaders: {
+      "content-type": "application/json",
+    },
+  });
+
+  const putRes = await fetch(`https://${host}${path}`, { method: "PUT", headers, body: payload });
+  if (putRes.ok) return null;
+  return { status: putRes.status, body: await putRes.text().catch(() => "") };
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     if (req.method !== "POST") {
@@ -244,57 +352,44 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
-    const { snapshot_meta, export_obj } = parseUploadBody(body);
-
-    const key = buildSnapshotKey(snapshot_meta);
-    const payloadObj = export_obj as Record<string, unknown>;
-    payloadObj.snapshot_meta = snapshot_meta;
-    const payload = JSON.stringify(payloadObj, null, 2) + "\n";
+    const { snapshot_meta, export_obj, status } = parseUploadBody(body);
 
     const now = new Date();
-    const amzDate = toAmzDate(now);
-    const payloadHash = sha256Hex(payload);
+    const gameDirKey = buildGameDirKey(snapshot_meta);
+    const key = `${gameDirKey}/latest.json`;
+    const payloadObj = export_obj as Record<string, unknown>;
+    payloadObj.snapshot_meta = snapshot_meta;
+    const objects = [{ key, payload: JSON.stringify(payloadObj, null, 2) + "\n" }];
 
-    const host = `s3.${region}.amazonaws.com`;
-    const path = buildS3Path(bucket, key);
-    const url = `https://${host}${path}`;
+    // A bad status must not cost the snapshot, which is the game's backup: skip status.json and say why.
+    let statusError: string | null = null;
+    if (status !== undefined) {
+      try {
+        const gameStatus = buildGameStatus(snapshot_meta, status, now);
+        objects.push({ key: `${gameDirKey}/status.json`, payload: JSON.stringify(gameStatus) + "\n" });
+      } catch (err) {
+        statusError = err instanceof Error ? err.message : "Invalid status";
+      }
+    }
 
-    const headers = buildSigV4Headers({
-      method: "PUT",
-      host,
-      path,
-      region,
-      service: "s3",
-      amzDate,
-      payloadHash,
-      accessKeyId,
-      secretAccessKey,
-      extraHeaders: {
-        "content-type": "application/json",
-      },
-    });
-
-    const putRes = await fetch(url, {
-      method: "PUT",
-      headers,
-      body: payload,
-    });
-
-    if (!putRes.ok) {
-      const text = await putRes.text().catch(() => "");
+    const s3 = { bucket, region, accessKeyId, secretAccessKey };
+    const failures = (await Promise.all(objects.map((o) => s3PutJson(s3, o.key, o.payload, now)))).filter(
+      (r): r is { status: number; body: string } => r !== null
+    );
+    if (failures.length) {
       res.statusCode = 502;
       res.setHeader("Content-Type", "application/json; charset=utf-8");
       res.end(JSON.stringify({
         detail: "S3 putObject failed",
-        status: putRes.status,
-        body: text.slice(0, 2000),
+        status: failures[0].status,
+        body: failures[0].body.slice(0, 2000),
       }));
       return;
     }
 
     res.statusCode = 200;
     res.setHeader("Content-Type", "application/json; charset=utf-8");
-    res.end(JSON.stringify({ ok: true, key }));
+    res.end(JSON.stringify({ ok: true, key, ...(statusError ? { status_error: statusError } : {}) }));
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Unknown error";
     res.statusCode = 400;
