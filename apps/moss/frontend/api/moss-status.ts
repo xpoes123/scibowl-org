@@ -1,4 +1,4 @@
-import crypto from "node:crypto";
+import { s3ConfigFromEnv, s3Fetch, type S3Config } from "./_lib/s3.js";
 
 // Live status of a tournament's games, for the MoSS live status page.
 //
@@ -18,13 +18,6 @@ type VercelResponse = {
   statusCode: number;
   setHeader: (name: string, value: string) => void;
   end: (body?: string) => void;
-};
-
-type S3Config = {
-  bucket: string;
-  region: string;
-  accessKeyId: string;
-  secretAccessKey: string;
 };
 
 export type LiveGame = {
@@ -55,22 +48,6 @@ const MAX_WINDOW_HOURS = 36;
 const MAX_GAMES = 400;
 const FETCH_CONCURRENCY = 16;
 
-function sha256Hex(payload: string): string {
-  return crypto.createHash("sha256").update(payload, "utf8").digest("hex");
-}
-
-function hmac(key: crypto.BinaryLike, data: string): Buffer {
-  return crypto.createHmac("sha256", key).update(data, "utf8").digest();
-}
-
-function toAmzDate(now: Date): string {
-  return now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-}
-
-function encodeRfc3986(value: string): string {
-  return encodeURIComponent(value).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
-}
-
 // Must match safeFilenamePart in api/moss-snapshots/upload.ts, which names each tournament's folder.
 function safeFilenamePart(value: string): string {
   return value
@@ -81,36 +58,7 @@ function safeFilenamePart(value: string): string {
 }
 
 async function s3Get(config: S3Config, key: string, query: Record<string, string> = {}): Promise<string | null> {
-  const host = `s3.${config.region}.amazonaws.com`;
-  const encodedKey = key
-    .split("/")
-    .map((seg) => encodeRfc3986(seg))
-    .join("/");
-  const path = `/${encodeRfc3986(config.bucket)}${key ? `/${encodedKey}` : ""}`;
-  const canonicalQuery = Object.keys(query)
-    .sort()
-    .map((k) => `${encodeRfc3986(k)}=${encodeRfc3986(query[k])}`)
-    .join("&");
-
-  const amzDate = toAmzDate(new Date());
-  const dateStamp = amzDate.slice(0, 8);
-  const payloadHash = sha256Hex("");
-  const headers: Record<string, string> = { host, "x-amz-content-sha256": payloadHash, "x-amz-date": amzDate };
-  const signedHeaderNames = Object.keys(headers).sort();
-  const canonicalHeaders = signedHeaderNames.map((name) => `${name}:${headers[name]}`).join("\n") + "\n";
-  const signedHeaders = signedHeaderNames.join(";");
-  const canonicalRequest = ["GET", path, canonicalQuery, canonicalHeaders, signedHeaders, payloadHash].join("\n");
-  const credentialScope = `${dateStamp}/${config.region}/s3/aws4_request`;
-  const stringToSign = ["AWS4-HMAC-SHA256", amzDate, credentialScope, sha256Hex(canonicalRequest)].join("\n");
-  const kSigning = hmac(hmac(hmac(hmac(`AWS4${config.secretAccessKey}`, dateStamp), config.region), "s3"), "aws4_request");
-  const signature = crypto.createHmac("sha256", kSigning).update(stringToSign, "utf8").digest("hex");
-
-  const response = await fetch(`https://${host}${path}${canonicalQuery ? `?${canonicalQuery}` : ""}`, {
-    headers: {
-      ...headers,
-      authorization: `AWS4-HMAC-SHA256 Credential=${config.accessKeyId}/${credentialScope}, SignedHeaders=${signedHeaders}, Signature=${signature}`,
-    },
-  });
+  const response = await s3Fetch(config, "GET", key, { query });
   if (response.status === 404) return null;
   if (!response.ok) {
     // S3's error code (e.g. AccessDenied vs SignatureDoesNotMatch) tells a permissions problem from a signing one.
@@ -220,15 +168,13 @@ async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T)
 }
 
 function readS3Config(): S3Config {
-  const config = {
-    bucket: process.env.MOSS_SNAPSHOTS_BUCKET || "",
-    region: process.env.AWS_REGION || "",
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID || "",
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY || "",
-  };
-  if (!config.bucket || !config.region || !config.accessKeyId || !config.secretAccessKey) {
-    throw new HttpError(500, "Missing required server configuration (S3 env vars).");
-  }
+  const config = s3ConfigFromEnv({
+    bucket: "MOSS_SNAPSHOTS_BUCKET",
+    region: "AWS_REGION",
+    accessKeyId: "AWS_ACCESS_KEY_ID",
+    secretAccessKey: "AWS_SECRET_ACCESS_KEY",
+  });
+  if (!config) throw new HttpError(500, "Missing required server configuration (S3 env vars).");
   return config;
 }
 

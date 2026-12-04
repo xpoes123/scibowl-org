@@ -1,4 +1,4 @@
-import crypto from "node:crypto";
+import { s3ConfigFromEnv, s3Fetch, type S3Config } from "../_lib/s3.js";
 
 type VercelRequest = {
   method?: string;
@@ -170,42 +170,6 @@ export function buildGameStatus(meta: SnapshotMeta, value: unknown, now: Date): 
   };
 }
 
-function sha256Hex(payload: string): string {
-  return crypto.createHash("sha256").update(payload, "utf8").digest("hex");
-}
-
-function hmac(key: crypto.BinaryLike, data: string): Buffer {
-  return crypto.createHmac("sha256", key).update(data, "utf8").digest();
-}
-
-function toAmzDate(now: Date): string {
-  // YYYYMMDDTHHMMSSZ
-  const yyyy = String(now.getUTCFullYear());
-  const mm = String(now.getUTCMonth() + 1).padStart(2, "0");
-  const dd = String(now.getUTCDate()).padStart(2, "0");
-  const hh = String(now.getUTCHours()).padStart(2, "0");
-  const mi = String(now.getUTCMinutes()).padStart(2, "0");
-  const ss = String(now.getUTCSeconds()).padStart(2, "0");
-  return `${yyyy}${mm}${dd}T${hh}${mi}${ss}Z`;
-}
-
-function toDateStamp(amzDate: string): string {
-  return amzDate.slice(0, 8);
-}
-
-function encodeRfc3986(value: string): string {
-  return encodeURIComponent(value).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
-}
-
-function buildS3Path(bucket: string, key: string): string {
-  const encodedBucket = encodeRfc3986(bucket);
-  const encodedKey = key
-    .split("/")
-    .map((seg) => encodeRfc3986(seg))
-    .join("/");
-  return `/${encodedBucket}/${encodedKey}`;
-}
-
 function buildGameDirKey(meta: SnapshotMeta): string {
   const tournamentPart = safeFilenamePart(meta.tournament_slug ?? "custom");
   const packetPart = safeFilenamePart(`${meta.packet_year}_${meta.packet_name}`);
@@ -215,109 +179,9 @@ function buildGameDirKey(meta: SnapshotMeta): string {
   return `${tournamentPart}/${packetPart}/${teamsPart}/${gameInstanceId}`;
 }
 
-function buildSigV4Headers(args: {
-  method: string;
-  host: string;
-  path: string;
-  region: string;
-  service: string;
-  amzDate: string;
-  payloadHash: string;
-  accessKeyId: string;
-  secretAccessKey: string;
-  extraHeaders?: Record<string, string>;
-}): Record<string, string> {
-  const {
-    method,
-    host,
-    path,
-    region,
-    service,
-    amzDate,
-    payloadHash,
-    accessKeyId,
-    secretAccessKey,
-    extraHeaders = {},
-  } = args;
-
-  const canonicalQueryString = "";
-  const headers: Record<string, string> = {
-    host,
-    "x-amz-content-sha256": payloadHash,
-    "x-amz-date": amzDate,
-    ...Object.fromEntries(Object.entries(extraHeaders).map(([k, v]) => [k.toLowerCase(), v])),
-  };
-
-  const signedHeaderNames = Object.keys(headers)
-    .map((h) => h.toLowerCase())
-    .sort((a, b) => a.localeCompare(b));
-
-  const canonicalHeaders = signedHeaderNames
-    .map((name) => `${name}:${String(headers[name]).trim().replace(/\s+/g, " ")}`)
-    .join("\n") + "\n";
-
-  const signedHeaders = signedHeaderNames.join(";");
-
-  const canonicalRequest = [
-    method.toUpperCase(),
-    path,
-    canonicalQueryString,
-    canonicalHeaders,
-    signedHeaders,
-    payloadHash,
-  ].join("\n");
-
-  const algorithm = "AWS4-HMAC-SHA256";
-  const dateStamp = toDateStamp(amzDate);
-  const credentialScope = `${dateStamp}/${region}/${service}/aws4_request`;
-  const stringToSign = [
-    algorithm,
-    amzDate,
-    credentialScope,
-    sha256Hex(canonicalRequest),
-  ].join("\n");
-
-  const kDate = hmac(`AWS4${secretAccessKey}`, dateStamp);
-  const kRegion = hmac(kDate, region);
-  const kService = hmac(kRegion, service);
-  const kSigning = hmac(kService, "aws4_request");
-  const signature = crypto.createHmac("sha256", kSigning).update(stringToSign, "utf8").digest("hex");
-
-  const authorization = `${algorithm} Credential=${accessKeyId}/${credentialScope}, SignedHeaders=${signedHeaders}, Signature=${signature}`;
-
-  return {
-    ...Object.fromEntries(Object.entries(headers).map(([k, v]) => [k, v])),
-    authorization,
-  };
-}
-
-type S3Config = { bucket: string; region: string; accessKeyId: string; secretAccessKey: string };
-
 // Returns null on success, or the failed response's status and body.
-async function s3PutJson(
-  config: S3Config,
-  key: string,
-  payload: string,
-  now: Date
-): Promise<{ status: number; body: string } | null> {
-  const host = `s3.${config.region}.amazonaws.com`;
-  const path = buildS3Path(config.bucket, key);
-  const headers = buildSigV4Headers({
-    method: "PUT",
-    host,
-    path,
-    region: config.region,
-    service: "s3",
-    amzDate: toAmzDate(now),
-    payloadHash: sha256Hex(payload),
-    accessKeyId: config.accessKeyId,
-    secretAccessKey: config.secretAccessKey,
-    extraHeaders: {
-      "content-type": "application/json",
-    },
-  });
-
-  const putRes = await fetch(`https://${host}${path}`, { method: "PUT", headers, body: payload });
+async function s3PutJson(config: S3Config, key: string, payload: string): Promise<{ status: number; body: string } | null> {
+  const putRes = await s3Fetch(config, "PUT", key, { body: payload, contentType: "application/json" });
   if (putRes.ok) return null;
   return { status: putRes.status, body: await putRes.text().catch(() => "") };
 }
@@ -332,12 +196,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return;
     }
 
-    const bucket = process.env.MOSS_SNAPSHOTS_BUCKET || "";
-    const region = process.env.AWS_REGION || "";
-    const accessKeyId = process.env.AWS_ACCESS_KEY_ID || "";
-    const secretAccessKey = process.env.AWS_SECRET_ACCESS_KEY || "";
-
-    if (!bucket || !region || !accessKeyId || !secretAccessKey) {
+    const s3 = s3ConfigFromEnv({
+      bucket: "MOSS_SNAPSHOTS_BUCKET",
+      region: "AWS_REGION",
+      accessKeyId: "AWS_ACCESS_KEY_ID",
+      secretAccessKey: "AWS_SECRET_ACCESS_KEY",
+    });
+    if (!s3) {
       res.statusCode = 500;
       res.setHeader("Content-Type", "application/json; charset=utf-8");
       res.end(JSON.stringify({ detail: "Missing required server configuration (S3 env vars)." }));
@@ -383,8 +248,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
     }
 
-    const s3 = { bucket, region, accessKeyId, secretAccessKey };
-    const failures = (await Promise.all(objects.map((o) => s3PutJson(s3, o.key, o.payload, now)))).filter(
+    const failures = (await Promise.all(objects.map((o) => s3PutJson(s3, o.key, o.payload)))).filter(
       (r): r is { status: number; body: string } => r !== null
     );
     if (failures.length) {
