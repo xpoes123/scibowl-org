@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import handler, { buildGameStatus, startedAtFromGameInstanceId } from "../api/moss-snapshots/upload";
+import { gameCreatedAt } from "../api/_lib/snapshots";
+import handler, { buildGameStatus } from "../api/moss-snapshots/upload";
 
 const meta = {
   tournament_slug: "example-invitational",
@@ -76,13 +77,13 @@ describe("buildGameStatus", () => {
   });
 });
 
-describe("startedAtFromGameInstanceId", () => {
+describe("gameCreatedAt", () => {
   it("reads the UTC time at the start of the id", () => {
-    expect(startedAtFromGameInstanceId("20260222T193045Z_abc1234")).toBe("2026-02-22T19:30:45.000Z");
+    expect(gameCreatedAt("20260222T193045Z_abc1234")?.toISOString()).toBe("2026-02-22T19:30:45.000Z");
   });
 
   it("returns null for ids without a timestamp", () => {
-    expect(startedAtFromGameInstanceId("custom_game_id")).toBeNull();
+    expect(gameCreatedAt("custom_game_id")).toBeNull();
   });
 });
 

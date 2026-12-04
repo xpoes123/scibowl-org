@@ -1,4 +1,5 @@
 import { s3ConfigFromEnv, s3Fetch, type S3Config } from "../_lib/s3.js";
+import { gameCreatedAt, safeFilenamePart, SNAPSHOTS_S3_ENV } from "../_lib/snapshots.js";
 
 type VercelRequest = {
   method?: string;
@@ -51,14 +52,6 @@ export type GameStatus = {
 const MAX_TEAM_NAME_LENGTH = 80;
 const MAX_ABS_SCORE = 10_000;
 const MAX_TOSSUPS = 200;
-
-function safeFilenamePart(value: string): string {
-  return value
-    .trim()
-    .replace(/[^a-z0-9]+/gi, "_")
-    .replace(/^_+|_+$/g, "")
-    .slice(0, 80) || "export";
-}
 
 function requireString(value: unknown, name: string): string {
   if (typeof value !== "string") throw new Error(`${name} must be a string`);
@@ -127,14 +120,6 @@ function requireBoolean(value: unknown, name: string): boolean {
   return value;
 }
 
-// game_instance_id starts with the UTC time the game was created, e.g. 20260222T193045Z_0a1b2c3.
-export function startedAtFromGameInstanceId(gameInstanceId: string): string | null {
-  const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z_/.exec(gameInstanceId);
-  if (!m) return null;
-  const date = new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}Z`);
-  return Number.isNaN(date.getTime()) ? null : date.toISOString();
-}
-
 export function buildGameStatus(meta: SnapshotMeta, value: unknown, now: Date): GameStatus {
   if (!value || typeof value !== "object") throw new Error("status must be an object");
   const rec = value as Record<string, unknown>;
@@ -159,7 +144,7 @@ export function buildGameStatus(meta: SnapshotMeta, value: unknown, now: Date): 
     packet_year: meta.packet_year,
     packet_name: meta.packet_name,
     game_instance_id: meta.game_instance_id,
-    started_at: startedAtFromGameInstanceId(meta.game_instance_id),
+    started_at: gameCreatedAt(meta.game_instance_id)?.toISOString() ?? null,
     updated_at: now.toISOString(),
     teams,
     current_tossup,
@@ -196,12 +181,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return;
     }
 
-    const s3 = s3ConfigFromEnv({
-      bucket: "MOSS_SNAPSHOTS_BUCKET",
-      region: "AWS_REGION",
-      accessKeyId: "AWS_ACCESS_KEY_ID",
-      secretAccessKey: "AWS_SECRET_ACCESS_KEY",
-    });
+    const s3 = s3ConfigFromEnv(SNAPSHOTS_S3_ENV);
     if (!s3) {
       res.statusCode = 500;
       res.setHeader("Content-Type", "application/json; charset=utf-8");

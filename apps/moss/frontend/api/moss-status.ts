@@ -1,4 +1,5 @@
 import { s3ConfigFromEnv, s3Fetch, type S3Config } from "./_lib/s3.js";
+import { gameCreatedAt, safeFilenamePart, SNAPSHOTS_S3_ENV } from "./_lib/snapshots.js";
 
 // Live status of a tournament's games, for the MoSS live status page.
 //
@@ -48,15 +49,6 @@ const MAX_WINDOW_HOURS = 36;
 const MAX_GAMES = 400;
 const FETCH_CONCURRENCY = 16;
 
-// Must match safeFilenamePart in api/moss-snapshots/upload.ts, which names each tournament's folder.
-function safeFilenamePart(value: string): string {
-  return value
-    .trim()
-    .replace(/[^a-z0-9]+/gi, "_")
-    .replace(/^_+|_+$/g, "")
-    .slice(0, 80) || "export";
-}
-
 async function s3Get(config: S3Config, key: string, query: Record<string, string> = {}): Promise<string | null> {
   const response = await s3Fetch(config, "GET", key, { query });
   if (response.status === 404) return null;
@@ -91,15 +83,11 @@ async function listKeys(config: S3Config, prefix: string): Promise<string[]> {
   return keys;
 }
 
-// Keys look like <tournament>/<packet>/<teams>/<game_instance_id>/status.json, and the game id starts with the
-// UTC time the game was created (20261205T183045Z_0a1b2c3).
+// When the game whose status.json this is was created, or null for any other key (such as a snapshot).
 export function gameCreatedAtFromStatusKey(key: string): Date | null {
   const parts = key.split("/");
   if (parts.length !== 5 || parts[4] !== "status.json") return null;
-  const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z_/.exec(parts[3]);
-  if (!m) return null;
-  const date = new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}Z`);
-  return Number.isNaN(date.getTime()) ? null : date;
+  return gameCreatedAt(parts[3]);
 }
 
 function isInteger(value: unknown): value is number {
@@ -168,12 +156,7 @@ async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T)
 }
 
 function readS3Config(): S3Config {
-  const config = s3ConfigFromEnv({
-    bucket: "MOSS_SNAPSHOTS_BUCKET",
-    region: "AWS_REGION",
-    accessKeyId: "AWS_ACCESS_KEY_ID",
-    secretAccessKey: "AWS_SECRET_ACCESS_KEY",
-  });
+  const config = s3ConfigFromEnv(SNAPSHOTS_S3_ENV);
   if (!config) throw new HttpError(500, "Missing required server configuration (S3 env vars).");
   return config;
 }
