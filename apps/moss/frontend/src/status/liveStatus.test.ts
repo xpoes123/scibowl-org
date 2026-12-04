@@ -52,17 +52,17 @@ describe("gameState", () => {
 });
 
 describe("groupGamesByPacket", () => {
-  it("puts rounds with live games first, then the most recently started", () => {
+  it("orders sections by packet name, numbers in numeric order, whatever their games' states", () => {
     const sections = groupGamesByPacket(
       [
-        game({ packet_name: "Round 1", started_at: "2026-12-05T16:00:00.000Z", finished: true }),
-        game({ packet_name: "Round 2", started_at: "2026-12-05T17:00:00.000Z", finished: true }),
-        game({ packet_name: "Round 3" }),
+        game({ packet_name: "Round 10" }),
+        game({ packet_name: "Round 2", finished: true }),
+        game({ packet_name: "Round 1", finished: true }),
       ],
       NOW
     );
-    expect(sections.map((s) => s.packetName)).toEqual(["Round 3", "Round 2", "Round 1"]);
-    expect(sections.map((s) => s.allFinished)).toEqual([false, true, true]);
+    expect(sections.map((s) => s.packetName)).toEqual(["Round 1", "Round 2", "Round 10"]);
+    expect(sections.map((s) => s.allFinished)).toEqual([true, true, false]);
   });
 
   it("makes one section per packet name, whatever the packet year", () => {

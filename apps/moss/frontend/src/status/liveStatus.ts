@@ -78,9 +78,9 @@ function withTeamsInNameOrder(game: LiveGame): LiveGame {
   return { ...game, teams };
 }
 
-// Sections with a live game come first, then by the most recently started game. Within a section, matches are
-// ordered live, then idle, then finished, then by team names; several trackers of one match stay side by side,
-// placed by the most active of them.
+// Sections in packet name order ("Round 2" before "Round 10"), so they never move while the page is open.
+// Within a section, matches are ordered live, then idle, then finished, then by team names; several trackers of
+// one match stay side by side, placed by the most active of them.
 export function groupGamesByPacket(games: LiveGame[], nowMs: number): PacketSection[] {
   const gamesByMatch = new Map<string, LiveGame[]>();
   for (const game of games) {
@@ -100,15 +100,7 @@ export function groupGamesByPacket(games: LiveGame[], nowMs: number): PacketSect
   const sections = [...matchesByPacket.entries()].map(([key, matches]) => {
     matches.sort((a, b) => STATE_RANK[a.cards[0].state] - STATE_RANK[b.cards[0].state] || a.key.localeCompare(b.key));
     const cards = matches.flatMap((m) => m.cards);
-    return {
-      key,
-      packetName: cards[0].game.packet_name,
-      cards,
-      allFinished: cards.every((c) => c.state === "finished"),
-      bestRank: STATE_RANK[cards[0].state],
-      latestStart: Math.max(...cards.map((c) => Date.parse(c.game.started_at ?? "") || 0)),
-    };
+    return { key, packetName: cards[0].game.packet_name, cards, allFinished: cards.every((c) => c.state === "finished") };
   });
-  sections.sort((a, b) => a.bestRank - b.bestRank || b.latestStart - a.latestStart);
-  return sections.map(({ key, packetName, cards, allFinished }) => ({ key, packetName, cards, allFinished }));
+  return sections.sort((a, b) => a.key.localeCompare(b.key, undefined, { numeric: true, sensitivity: "base" }));
 }
