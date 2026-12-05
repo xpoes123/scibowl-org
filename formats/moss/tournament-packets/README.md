@@ -120,6 +120,8 @@ Requires `pip install boto3` and AWS credentials for the upload user (e.g. `aws 
    ```
 
    `name` is optional and defaults to the packet's `"packet"` field. Row order is the MoSS display order. Every `.json` file in the folder must be listed.
+
+   To generate one, run `python scripts/generate_packet_passwords.py --prefix <word> path/to/packets/ -o passwords.csv`. It gives each packet `<prefix>-<word>-<word>` from the EFF Short Wordlist #1 (`--words 3` for three words), never repeats a word, and lists files in natural order. Use a different prefix per tournament (e.g. `berkeley`, `rice`) so passwords never collide across tournaments.
 3. Validate without uploading:
 
    ```bash
