@@ -335,3 +335,87 @@ game_id,slot,team_id,team_name,category,tossup_points,bonus_points,tossups_corre
 28,2,12,Miller,ENERGY,0,0,1,1,0,0,1,1,2
 28,2,12,Miller,MATH,4,10,1,0,2,1,0,2,3
 28,2,12,Miller,PHYSICS,8,20,2,0,1,2,0,1,3
+29,1,1,BASIS Pflugerville,BIOLOGY,0,0,0,0,4,0,0,4,4
+29,1,1,BASIS Pflugerville,CHEMISTRY,0,0,0,0,4,0,0,4,4
+29,1,1,BASIS Pflugerville,EARTH_SPACE,4,0,1,0,2,0,1,2,3
+29,1,1,BASIS Pflugerville,ENERGY,0,0,0,0,2,0,0,2,2
+29,1,1,BASIS Pflugerville,MATH,0,0,0,0,3,0,0,3,3
+29,1,1,BASIS Pflugerville,PHYSICS,0,0,0,0,3,0,0,3,3
+29,2,10,Lubbock A,BIOLOGY,4,10,2,1,1,1,1,2,4
+29,2,10,Lubbock A,CHEMISTRY,0,20,2,2,0,2,0,2,4
+29,2,10,Lubbock A,EARTH_SPACE,4,0,1,0,2,0,1,2,3
+29,2,10,Lubbock A,ENERGY,8,10,2,0,0,1,1,0,2
+29,2,10,Lubbock A,MATH,12,20,3,0,0,2,1,0,3
+29,2,10,Lubbock A,PHYSICS,12,0,3,0,0,0,3,0,3
+30,1,2,Clements A,BIOLOGY,8,20,2,0,2,2,0,2,4
+30,1,2,Clements A,CHEMISTRY,0,10,1,1,2,1,0,3,4
+30,1,2,Clements A,EARTH_SPACE,0,0,0,0,3,0,0,3,3
+30,1,2,Clements A,ENERGY,8,10,2,0,1,1,1,1,3
+30,1,2,Clements A,MATH,8,10,2,0,1,1,1,1,3
+30,1,2,Clements A,PHYSICS,4,0,2,1,1,0,2,2,4
+30,2,9,Lexington,BIOLOGY,8,20,2,0,2,2,0,2,4
+30,2,9,Lexington,CHEMISTRY,8,10,2,0,2,1,1,2,4
+30,2,9,Lexington,EARTH_SPACE,4,0,2,1,0,0,2,1,3
+30,2,9,Lexington,ENERGY,4,10,1,0,2,1,0,2,3
+30,2,9,Lexington,MATH,4,10,1,0,2,1,0,2,3
+30,2,9,Lexington,PHYSICS,4,0,1,0,3,0,1,3,4
+31,1,3,Clements B,BIOLOGY,0,10,1,1,1,1,0,2,3
+31,1,3,Clements B,CHEMISTRY,0,0,0,0,3,0,0,3,3
+31,1,3,Clements B,EARTH_SPACE,0,0,0,0,3,0,0,3,3
+31,1,3,Clements B,ENERGY,8,20,2,0,0,2,0,0,2
+31,1,3,Clements B,MATH,4,0,1,0,2,0,1,2,3
+31,1,3,Clements B,PHYSICS,12,0,3,0,0,0,3,0,3
+31,2,12,Miller,BIOLOGY,8,20,2,0,1,2,0,1,3
+31,2,12,Miller,CHEMISTRY,4,0,1,0,2,0,1,2,3
+31,2,12,Miller,EARTH_SPACE,4,10,1,0,2,1,0,2,3
+31,2,12,Miller,ENERGY,0,0,0,0,2,0,0,2,2
+31,2,12,Miller,MATH,8,20,2,0,1,2,0,1,3
+31,2,12,Miller,PHYSICS,-4,0,0,1,2,0,0,3,3
+32,1,4,Clements C,BIOLOGY,12,10,3,0,1,1,2,1,4
+32,1,4,Clements C,CHEMISTRY,0,0,0,0,4,0,0,4,4
+32,1,4,Clements C,EARTH_SPACE,0,0,0,0,3,0,0,3,3
+32,1,4,Clements C,ENERGY,4,0,1,0,2,0,1,2,3
+32,1,4,Clements C,MATH,0,0,0,0,3,0,0,3,3
+32,1,4,Clements C,PHYSICS,4,0,1,0,3,0,1,3,4
+32,2,7,Dulles B,BIOLOGY,0,0,1,1,2,0,1,3,4
+32,2,7,Dulles B,CHEMISTRY,4,20,2,1,1,2,0,2,4
+32,2,7,Dulles B,EARTH_SPACE,0,0,0,0,3,0,0,3,3
+32,2,7,Dulles B,ENERGY,8,10,2,0,1,1,1,1,3
+32,2,7,Dulles B,MATH,12,10,3,0,0,1,2,0,3
+32,2,7,Dulles B,PHYSICS,12,10,3,0,1,1,2,1,4
+33,1,5,College Park,BIOLOGY,16,10,4,0,0,1,3,0,4
+33,1,5,College Park,CHEMISTRY,12,30,3,0,1,3,0,1,4
+33,1,5,College Park,EARTH_SPACE,4,10,2,1,1,1,1,2,4
+33,1,5,College Park,ENERGY,0,0,1,1,1,0,1,2,3
+33,1,5,College Park,MATH,0,0,0,0,3,0,0,3,3
+33,1,5,College Park,PHYSICS,8,0,3,1,0,0,2,2,4
+33,2,11,Lubbock B,BIOLOGY,0,0,0,0,4,0,0,4,4
+33,2,11,Lubbock B,CHEMISTRY,-4,0,0,1,3,0,0,4,4
+33,2,11,Lubbock B,EARTH_SPACE,4,0,1,0,3,0,1,3,4
+33,2,11,Lubbock B,ENERGY,8,10,2,0,1,1,1,1,3
+33,2,11,Lubbock B,MATH,8,20,2,0,1,2,0,1,3
+33,2,11,Lubbock B,PHYSICS,0,0,0,0,4,0,0,4,4
+34,1,6,Dulles A,BIOLOGY,4,10,2,1,1,1,1,2,4
+34,1,6,Dulles A,CHEMISTRY,4,10,1,0,3,1,0,3,4
+34,1,6,Dulles A,EARTH_SPACE,4,20,2,1,1,2,0,2,4
+34,1,6,Dulles A,ENERGY,8,0,2,0,1,0,2,1,3
+34,1,6,Dulles A,MATH,8,20,2,0,2,2,0,2,4
+34,1,6,Dulles A,PHYSICS,4,20,2,1,1,2,0,2,4
+34,2,8,Elkins,BIOLOGY,8,10,2,0,2,1,1,2,4
+34,2,8,Elkins,CHEMISTRY,8,20,2,0,2,2,0,2,4
+34,2,8,Elkins,EARTH_SPACE,8,20,2,0,2,2,0,2,4
+34,2,8,Elkins,ENERGY,-4,0,0,1,2,0,0,3,3
+34,2,8,Elkins,MATH,8,20,2,0,2,2,0,2,4
+34,2,8,Elkins,PHYSICS,8,0,2,0,2,0,2,2,4
+35,1,13,Strake Jesuit,BIOLOGY,0,0,0,0,4,0,0,4,4
+35,1,13,Strake Jesuit,CHEMISTRY,8,10,2,0,2,1,1,2,4
+35,1,13,Strake Jesuit,EARTH_SPACE,4,0,1,0,2,0,1,2,3
+35,1,13,Strake Jesuit,ENERGY,8,10,2,0,1,1,1,1,3
+35,1,13,Strake Jesuit,MATH,8,0,2,0,1,0,2,1,3
+35,1,13,Strake Jesuit,PHYSICS,4,0,1,0,3,0,1,3,4
+35,2,14,Tompkins,BIOLOGY,4,0,2,1,1,0,2,2,4
+35,2,14,Tompkins,CHEMISTRY,4,10,1,0,3,1,0,3,4
+35,2,14,Tompkins,EARTH_SPACE,4,0,1,0,2,0,1,2,3
+35,2,14,Tompkins,ENERGY,4,0,1,0,2,0,1,2,3
+35,2,14,Tompkins,MATH,4,10,1,0,2,1,0,2,3
+35,2,14,Tompkins,PHYSICS,4,0,1,0,3,0,0,4,4

@@ -23,30 +23,30 @@ game_id,team_id,team_name,player_id,player_name,category,tossups_correct,tossups
 1,1,BASIS Pflugerville,5,Tanush Chittem,ENERGY,0,0,0,0,3
 1,1,BASIS Pflugerville,5,Tanush Chittem,MATH,0,0,0,0,3
 1,1,BASIS Pflugerville,5,Tanush Chittem,PHYSICS,0,0,0,0,4
-1,8,Elkins,31,Anirudh Mohan,BIOLOGY,0,0,0,0,4
-1,8,Elkins,31,Anirudh Mohan,CHEMISTRY,0,0,0,0,4
-1,8,Elkins,31,Anirudh Mohan,EARTH_SPACE,1,0,0,4,3
-1,8,Elkins,31,Anirudh Mohan,ENERGY,0,0,0,0,3
-1,8,Elkins,31,Anirudh Mohan,MATH,0,0,0,0,3
-1,8,Elkins,31,Anirudh Mohan,PHYSICS,0,0,0,0,4
-1,8,Elkins,32,Eashan Shetty,BIOLOGY,1,0,0,4,4
-1,8,Elkins,32,Eashan Shetty,CHEMISTRY,0,0,0,0,4
-1,8,Elkins,32,Eashan Shetty,EARTH_SPACE,1,0,0,4,3
-1,8,Elkins,32,Eashan Shetty,ENERGY,0,0,0,0,3
-1,8,Elkins,32,Eashan Shetty,MATH,0,0,0,0,3
-1,8,Elkins,32,Eashan Shetty,PHYSICS,0,0,0,0,4
-1,8,Elkins,33,Krithik Manoharan,BIOLOGY,0,0,0,0,4
-1,8,Elkins,33,Krithik Manoharan,CHEMISTRY,0,0,0,0,4
-1,8,Elkins,33,Krithik Manoharan,EARTH_SPACE,1,0,0,4,3
-1,8,Elkins,33,Krithik Manoharan,ENERGY,0,0,0,0,3
-1,8,Elkins,33,Krithik Manoharan,MATH,3,0,0,12,3
-1,8,Elkins,33,Krithik Manoharan,PHYSICS,4,0,0,16,4
-1,8,Elkins,34,Varrun Athis Rajh,BIOLOGY,2,1,0,4,4
-1,8,Elkins,34,Varrun Athis Rajh,CHEMISTRY,3,0,0,12,4
-1,8,Elkins,34,Varrun Athis Rajh,EARTH_SPACE,0,0,0,0,3
-1,8,Elkins,34,Varrun Athis Rajh,ENERGY,2,0,0,8,3
-1,8,Elkins,34,Varrun Athis Rajh,MATH,0,0,0,0,3
-1,8,Elkins,34,Varrun Athis Rajh,PHYSICS,0,0,0,0,4
+1,8,Elkins,35,Anirudh Mohan,BIOLOGY,0,0,0,0,4
+1,8,Elkins,35,Anirudh Mohan,CHEMISTRY,0,0,0,0,4
+1,8,Elkins,35,Anirudh Mohan,EARTH_SPACE,1,0,0,4,3
+1,8,Elkins,35,Anirudh Mohan,ENERGY,0,0,0,0,3
+1,8,Elkins,35,Anirudh Mohan,MATH,0,0,0,0,3
+1,8,Elkins,35,Anirudh Mohan,PHYSICS,0,0,0,0,4
+1,8,Elkins,36,Eashan Shetty,BIOLOGY,1,0,0,4,4
+1,8,Elkins,36,Eashan Shetty,CHEMISTRY,0,0,0,0,4
+1,8,Elkins,36,Eashan Shetty,EARTH_SPACE,1,0,0,4,3
+1,8,Elkins,36,Eashan Shetty,ENERGY,0,0,0,0,3
+1,8,Elkins,36,Eashan Shetty,MATH,0,0,0,0,3
+1,8,Elkins,36,Eashan Shetty,PHYSICS,0,0,0,0,4
+1,8,Elkins,37,Krithik Manoharan,BIOLOGY,0,0,0,0,4
+1,8,Elkins,37,Krithik Manoharan,CHEMISTRY,0,0,0,0,4
+1,8,Elkins,37,Krithik Manoharan,EARTH_SPACE,1,0,0,4,3
+1,8,Elkins,37,Krithik Manoharan,ENERGY,0,0,0,0,3
+1,8,Elkins,37,Krithik Manoharan,MATH,3,0,0,12,3
+1,8,Elkins,37,Krithik Manoharan,PHYSICS,4,0,0,16,4
+1,8,Elkins,38,Varrun Athis Rajh,BIOLOGY,2,1,0,4,4
+1,8,Elkins,38,Varrun Athis Rajh,CHEMISTRY,3,0,0,12,4
+1,8,Elkins,38,Varrun Athis Rajh,EARTH_SPACE,0,0,0,0,3
+1,8,Elkins,38,Varrun Athis Rajh,ENERGY,2,0,0,8,3
+1,8,Elkins,38,Varrun Athis Rajh,MATH,0,0,0,0,3
+1,8,Elkins,38,Varrun Athis Rajh,PHYSICS,0,0,0,0,4
 2,2,Clements A,6,Annabelle Xue,BIOLOGY,0,0,0,0,4
 2,2,Clements A,6,Annabelle Xue,CHEMISTRY,0,0,0,0,4
 2,2,Clements A,6,Annabelle Xue,EARTH_SPACE,0,0,0,0,4
@@ -71,30 +71,30 @@ game_id,team_id,team_name,player_id,player_name,category,tossups_correct,tossups
 2,2,Clements A,9,Shreyas Chittoor,ENERGY,2,0,0,8,3
 2,2,Clements A,9,Shreyas Chittoor,MATH,0,0,0,0,4
 2,2,Clements A,9,Shreyas Chittoor,PHYSICS,0,0,0,0,4
-2,7,Dulles B,27,Neel Singal,BIOLOGY,0,0,0,0,4
-2,7,Dulles B,27,Neel Singal,CHEMISTRY,0,0,0,0,4
-2,7,Dulles B,27,Neel Singal,EARTH_SPACE,0,0,0,0,4
-2,7,Dulles B,27,Neel Singal,ENERGY,0,0,0,0,3
-2,7,Dulles B,27,Neel Singal,MATH,0,0,0,0,4
-2,7,Dulles B,27,Neel Singal,PHYSICS,0,0,0,0,4
-2,7,Dulles B,28,Soham Mittal,BIOLOGY,0,0,0,0,4
-2,7,Dulles B,28,Soham Mittal,CHEMISTRY,0,0,0,0,4
-2,7,Dulles B,28,Soham Mittal,EARTH_SPACE,0,0,0,0,4
-2,7,Dulles B,28,Soham Mittal,ENERGY,0,0,0,0,3
-2,7,Dulles B,28,Soham Mittal,MATH,0,0,0,0,4
-2,7,Dulles B,28,Soham Mittal,PHYSICS,0,0,0,0,4
-2,7,Dulles B,29,Svar Koka,BIOLOGY,0,0,0,0,4
-2,7,Dulles B,29,Svar Koka,CHEMISTRY,0,0,0,0,4
-2,7,Dulles B,29,Svar Koka,EARTH_SPACE,0,0,0,0,4
-2,7,Dulles B,29,Svar Koka,ENERGY,0,0,0,0,3
-2,7,Dulles B,29,Svar Koka,MATH,1,0,0,4,4
-2,7,Dulles B,29,Svar Koka,PHYSICS,1,0,0,4,4
-2,7,Dulles B,30,Veeraj Sirivolu,BIOLOGY,0,0,0,0,4
-2,7,Dulles B,30,Veeraj Sirivolu,CHEMISTRY,0,0,0,0,4
-2,7,Dulles B,30,Veeraj Sirivolu,EARTH_SPACE,0,0,0,0,4
-2,7,Dulles B,30,Veeraj Sirivolu,ENERGY,0,0,0,0,3
-2,7,Dulles B,30,Veeraj Sirivolu,MATH,0,0,0,0,4
-2,7,Dulles B,30,Veeraj Sirivolu,PHYSICS,1,0,0,4,4
+2,7,Dulles B,30,Neel Singal,BIOLOGY,0,0,0,0,4
+2,7,Dulles B,30,Neel Singal,CHEMISTRY,0,0,0,0,4
+2,7,Dulles B,30,Neel Singal,EARTH_SPACE,0,0,0,0,4
+2,7,Dulles B,30,Neel Singal,ENERGY,0,0,0,0,3
+2,7,Dulles B,30,Neel Singal,MATH,0,0,0,0,4
+2,7,Dulles B,30,Neel Singal,PHYSICS,0,0,0,0,4
+2,7,Dulles B,31,Soham Mittal,BIOLOGY,0,0,0,0,4
+2,7,Dulles B,31,Soham Mittal,CHEMISTRY,0,0,0,0,4
+2,7,Dulles B,31,Soham Mittal,EARTH_SPACE,0,0,0,0,4
+2,7,Dulles B,31,Soham Mittal,ENERGY,0,0,0,0,3
+2,7,Dulles B,31,Soham Mittal,MATH,0,0,0,0,4
+2,7,Dulles B,31,Soham Mittal,PHYSICS,0,0,0,0,4
+2,7,Dulles B,32,Svar Koka,BIOLOGY,0,0,0,0,4
+2,7,Dulles B,32,Svar Koka,CHEMISTRY,0,0,0,0,4
+2,7,Dulles B,32,Svar Koka,EARTH_SPACE,0,0,0,0,4
+2,7,Dulles B,32,Svar Koka,ENERGY,0,0,0,0,3
+2,7,Dulles B,32,Svar Koka,MATH,1,0,0,4,4
+2,7,Dulles B,32,Svar Koka,PHYSICS,1,0,0,4,4
+2,7,Dulles B,33,Veeraj Sirivolu,BIOLOGY,0,0,0,0,4
+2,7,Dulles B,33,Veeraj Sirivolu,CHEMISTRY,0,0,0,0,4
+2,7,Dulles B,33,Veeraj Sirivolu,EARTH_SPACE,0,0,0,0,4
+2,7,Dulles B,33,Veeraj Sirivolu,ENERGY,0,0,0,0,3
+2,7,Dulles B,33,Veeraj Sirivolu,MATH,0,0,0,0,4
+2,7,Dulles B,33,Veeraj Sirivolu,PHYSICS,1,0,0,4,4
 3,3,Clements B,10,Andrew Chen,BIOLOGY,0,0,0,0,4
 3,3,Clements B,10,Andrew Chen,CHEMISTRY,0,0,0,0,4
 3,3,Clements B,10,Andrew Chen,EARTH_SPACE,0,0,0,0,3
@@ -119,36 +119,36 @@ game_id,team_id,team_name,player_id,player_name,category,tossups_correct,tossups
 3,3,Clements B,13,Stephen Tang,ENERGY,0,0,0,0,2
 3,3,Clements B,13,Stephen Tang,MATH,0,0,0,0,3
 3,3,Clements B,13,Stephen Tang,PHYSICS,1,0,0,4,3
-3,13,Strake Jesuit,53,Andrew Smith,BIOLOGY,0,0,0,0,4
-3,13,Strake Jesuit,53,Andrew Smith,CHEMISTRY,1,0,0,4,4
-3,13,Strake Jesuit,53,Andrew Smith,EARTH_SPACE,0,0,0,0,3
-3,13,Strake Jesuit,53,Andrew Smith,ENERGY,0,0,0,0,2
-3,13,Strake Jesuit,53,Andrew Smith,MATH,0,0,0,0,3
-3,13,Strake Jesuit,53,Andrew Smith,PHYSICS,0,0,0,0,3
-3,13,Strake Jesuit,54,Jeffrey Liu,BIOLOGY,0,0,0,0,2
-3,13,Strake Jesuit,54,Jeffrey Liu,CHEMISTRY,0,0,0,0,2
-3,13,Strake Jesuit,54,Jeffrey Liu,EARTH_SPACE,0,0,0,0,1
-3,13,Strake Jesuit,54,Jeffrey Liu,ENERGY,0,0,0,0,1
-3,13,Strake Jesuit,54,Jeffrey Liu,MATH,0,0,0,0,2
-3,13,Strake Jesuit,54,Jeffrey Liu,PHYSICS,0,0,0,0,1
-3,13,Strake Jesuit,55,Logan Wang,BIOLOGY,0,0,0,0,4
-3,13,Strake Jesuit,55,Logan Wang,CHEMISTRY,1,0,0,4,4
-3,13,Strake Jesuit,55,Logan Wang,EARTH_SPACE,0,0,0,0,3
-3,13,Strake Jesuit,55,Logan Wang,ENERGY,0,0,0,0,2
-3,13,Strake Jesuit,55,Logan Wang,MATH,0,0,0,0,3
-3,13,Strake Jesuit,55,Logan Wang,PHYSICS,0,0,0,0,3
-3,13,Strake Jesuit,56,Sean Boyle,BIOLOGY,0,0,0,0,4
-3,13,Strake Jesuit,56,Sean Boyle,CHEMISTRY,0,0,0,0,4
-3,13,Strake Jesuit,56,Sean Boyle,EARTH_SPACE,1,0,0,4,3
-3,13,Strake Jesuit,56,Sean Boyle,ENERGY,0,0,0,0,2
-3,13,Strake Jesuit,56,Sean Boyle,MATH,3,0,0,12,3
-3,13,Strake Jesuit,56,Sean Boyle,PHYSICS,0,0,0,0,3
-3,13,Strake Jesuit,57,Sebastian Leyton,BIOLOGY,0,0,0,0,2
-3,13,Strake Jesuit,57,Sebastian Leyton,CHEMISTRY,0,0,0,0,2
-3,13,Strake Jesuit,57,Sebastian Leyton,EARTH_SPACE,0,0,0,0,2
-3,13,Strake Jesuit,57,Sebastian Leyton,ENERGY,0,0,0,0,1
-3,13,Strake Jesuit,57,Sebastian Leyton,MATH,0,0,0,0,1
-3,13,Strake Jesuit,57,Sebastian Leyton,PHYSICS,0,0,0,0,2
+3,13,Strake Jesuit,57,Andrew Smith,BIOLOGY,0,0,0,0,4
+3,13,Strake Jesuit,57,Andrew Smith,CHEMISTRY,1,0,0,4,4
+3,13,Strake Jesuit,57,Andrew Smith,EARTH_SPACE,0,0,0,0,3
+3,13,Strake Jesuit,57,Andrew Smith,ENERGY,0,0,0,0,2
+3,13,Strake Jesuit,57,Andrew Smith,MATH,0,0,0,0,3
+3,13,Strake Jesuit,57,Andrew Smith,PHYSICS,0,0,0,0,3
+3,13,Strake Jesuit,58,Jeffrey Liu,BIOLOGY,0,0,0,0,2
+3,13,Strake Jesuit,58,Jeffrey Liu,CHEMISTRY,0,0,0,0,2
+3,13,Strake Jesuit,58,Jeffrey Liu,EARTH_SPACE,0,0,0,0,1
+3,13,Strake Jesuit,58,Jeffrey Liu,ENERGY,0,0,0,0,1
+3,13,Strake Jesuit,58,Jeffrey Liu,MATH,0,0,0,0,2
+3,13,Strake Jesuit,58,Jeffrey Liu,PHYSICS,0,0,0,0,1
+3,13,Strake Jesuit,59,Logan Wang,BIOLOGY,0,0,0,0,4
+3,13,Strake Jesuit,59,Logan Wang,CHEMISTRY,1,0,0,4,4
+3,13,Strake Jesuit,59,Logan Wang,EARTH_SPACE,0,0,0,0,3
+3,13,Strake Jesuit,59,Logan Wang,ENERGY,0,0,0,0,2
+3,13,Strake Jesuit,59,Logan Wang,MATH,0,0,0,0,3
+3,13,Strake Jesuit,59,Logan Wang,PHYSICS,0,0,0,0,3
+3,13,Strake Jesuit,60,Sean Boyle,BIOLOGY,0,0,0,0,4
+3,13,Strake Jesuit,60,Sean Boyle,CHEMISTRY,0,0,0,0,4
+3,13,Strake Jesuit,60,Sean Boyle,EARTH_SPACE,1,0,0,4,3
+3,13,Strake Jesuit,60,Sean Boyle,ENERGY,0,0,0,0,2
+3,13,Strake Jesuit,60,Sean Boyle,MATH,3,0,0,12,3
+3,13,Strake Jesuit,60,Sean Boyle,PHYSICS,0,0,0,0,3
+3,13,Strake Jesuit,61,Sebastian Leyton,BIOLOGY,0,0,0,0,2
+3,13,Strake Jesuit,61,Sebastian Leyton,CHEMISTRY,0,0,0,0,2
+3,13,Strake Jesuit,61,Sebastian Leyton,EARTH_SPACE,0,0,0,0,2
+3,13,Strake Jesuit,61,Sebastian Leyton,ENERGY,0,0,0,0,1
+3,13,Strake Jesuit,61,Sebastian Leyton,MATH,0,0,0,0,1
+3,13,Strake Jesuit,61,Sebastian Leyton,PHYSICS,0,0,0,0,2
 4,4,Clements C,14,Ammar Ashary,BIOLOGY,0,0,0,0,4
 4,4,Clements C,14,Ammar Ashary,CHEMISTRY,1,0,0,4,4
 4,4,Clements C,14,Ammar Ashary,EARTH_SPACE,0,0,0,0,3
@@ -173,168 +173,168 @@ game_id,team_id,team_name,player_id,player_name,category,tossups_correct,tossups
 4,4,Clements C,17,Matthew Fernandez,ENERGY,0,0,0,0,2
 4,4,Clements C,17,Matthew Fernandez,MATH,0,0,0,0,3
 4,4,Clements C,17,Matthew Fernandez,PHYSICS,0,0,0,0,3
-4,6,Dulles A,22,Aastik Bhattacharjee,BIOLOGY,0,0,0,0,4
-4,6,Dulles A,22,Aastik Bhattacharjee,CHEMISTRY,0,0,0,0,4
-4,6,Dulles A,22,Aastik Bhattacharjee,EARTH_SPACE,2,0,0,8,3
-4,6,Dulles A,22,Aastik Bhattacharjee,ENERGY,1,0,0,4,2
-4,6,Dulles A,22,Aastik Bhattacharjee,MATH,0,0,0,0,3
-4,6,Dulles A,22,Aastik Bhattacharjee,PHYSICS,1,0,0,4,3
-4,6,Dulles A,23,Arnav Doshi,BIOLOGY,0,0,0,0,4
-4,6,Dulles A,23,Arnav Doshi,CHEMISTRY,1,0,0,4,4
-4,6,Dulles A,23,Arnav Doshi,EARTH_SPACE,1,0,0,4,3
-4,6,Dulles A,23,Arnav Doshi,ENERGY,0,0,0,0,2
-4,6,Dulles A,23,Arnav Doshi,MATH,2,0,0,8,3
-4,6,Dulles A,23,Arnav Doshi,PHYSICS,1,0,0,4,3
-4,6,Dulles A,24,Ronuk Gadamsetty,BIOLOGY,3,1,0,8,4
-4,6,Dulles A,24,Ronuk Gadamsetty,CHEMISTRY,0,2,0,-8,4
-4,6,Dulles A,24,Ronuk Gadamsetty,EARTH_SPACE,0,0,0,0,3
-4,6,Dulles A,24,Ronuk Gadamsetty,ENERGY,1,0,0,4,2
-4,6,Dulles A,24,Ronuk Gadamsetty,MATH,0,0,0,0,3
-4,6,Dulles A,24,Ronuk Gadamsetty,PHYSICS,0,0,0,0,3
-4,6,Dulles A,26,Shruthi Ramkumar,BIOLOGY,0,0,0,0,4
-4,6,Dulles A,26,Shruthi Ramkumar,CHEMISTRY,0,0,0,0,4
-4,6,Dulles A,26,Shruthi Ramkumar,EARTH_SPACE,0,0,0,0,3
-4,6,Dulles A,26,Shruthi Ramkumar,ENERGY,0,0,0,0,2
-4,6,Dulles A,26,Shruthi Ramkumar,MATH,0,0,0,0,3
-4,6,Dulles A,26,Shruthi Ramkumar,PHYSICS,0,0,0,0,3
-5,5,College Park,19,Saketh Komaragiri,BIOLOGY,0,0,0,0,3
-5,5,College Park,19,Saketh Komaragiri,CHEMISTRY,0,0,0,0,4
-5,5,College Park,19,Saketh Komaragiri,EARTH_SPACE,0,0,0,0,3
-5,5,College Park,19,Saketh Komaragiri,ENERGY,0,0,0,0,2
-5,5,College Park,19,Saketh Komaragiri,MATH,0,0,0,0,3
-5,5,College Park,19,Saketh Komaragiri,PHYSICS,0,0,0,0,3
-5,5,College Park,20,Shaan Patel,BIOLOGY,0,0,0,0,3
-5,5,College Park,20,Shaan Patel,CHEMISTRY,0,0,0,0,4
-5,5,College Park,20,Shaan Patel,EARTH_SPACE,1,0,0,4,3
-5,5,College Park,20,Shaan Patel,ENERGY,0,1,0,-4,2
-5,5,College Park,20,Shaan Patel,MATH,1,0,0,4,3
-5,5,College Park,20,Shaan Patel,PHYSICS,0,0,0,0,3
-5,5,College Park,21,Varun Venkataraman,BIOLOGY,1,0,0,4,3
-5,5,College Park,21,Varun Venkataraman,CHEMISTRY,0,0,0,0,4
-5,5,College Park,21,Varun Venkataraman,EARTH_SPACE,0,0,0,0,3
-5,5,College Park,21,Varun Venkataraman,ENERGY,0,0,0,0,2
-5,5,College Park,21,Varun Venkataraman,MATH,0,0,0,0,3
-5,5,College Park,21,Varun Venkataraman,PHYSICS,1,0,0,4,3
-5,9,Lexington,36,Adam Ge,BIOLOGY,0,0,0,0,3
-5,9,Lexington,36,Adam Ge,CHEMISTRY,0,0,0,0,4
-5,9,Lexington,36,Adam Ge,EARTH_SPACE,0,0,0,0,3
-5,9,Lexington,36,Adam Ge,ENERGY,0,0,0,0,2
-5,9,Lexington,36,Adam Ge,MATH,2,0,0,8,3
-5,9,Lexington,36,Adam Ge,PHYSICS,0,0,0,0,3
-5,9,Lexington,37,Akshay Rao,BIOLOGY,0,0,0,0,3
-5,9,Lexington,37,Akshay Rao,CHEMISTRY,1,0,0,4,4
-5,9,Lexington,37,Akshay Rao,EARTH_SPACE,2,0,0,8,3
-5,9,Lexington,37,Akshay Rao,ENERGY,1,0,0,4,2
-5,9,Lexington,37,Akshay Rao,MATH,0,0,0,0,3
-5,9,Lexington,37,Akshay Rao,PHYSICS,0,0,0,0,3
-5,9,Lexington,38,Ayaan Iyer,BIOLOGY,0,0,0,0,3
-5,9,Lexington,38,Ayaan Iyer,CHEMISTRY,1,0,0,4,4
-5,9,Lexington,38,Ayaan Iyer,EARTH_SPACE,0,1,0,-4,3
-5,9,Lexington,38,Ayaan Iyer,ENERGY,1,0,0,4,2
-5,9,Lexington,38,Ayaan Iyer,MATH,0,0,0,0,3
-5,9,Lexington,38,Ayaan Iyer,PHYSICS,2,0,0,8,3
-5,9,Lexington,39,Simon Zhang,BIOLOGY,2,1,0,4,3
-5,9,Lexington,39,Simon Zhang,CHEMISTRY,2,0,0,8,4
-5,9,Lexington,39,Simon Zhang,EARTH_SPACE,0,0,0,0,3
-5,9,Lexington,39,Simon Zhang,ENERGY,0,0,0,0,2
-5,9,Lexington,39,Simon Zhang,MATH,0,0,0,0,3
-5,9,Lexington,39,Simon Zhang,PHYSICS,0,0,0,0,3
-6,10,Lubbock A,40,Hansong Zuo,BIOLOGY,0,0,0,0,3
-6,10,Lubbock A,40,Hansong Zuo,CHEMISTRY,1,0,0,4,4
-6,10,Lubbock A,40,Hansong Zuo,EARTH_SPACE,1,0,0,4,3
-6,10,Lubbock A,40,Hansong Zuo,ENERGY,1,0,0,4,2
-6,10,Lubbock A,40,Hansong Zuo,MATH,0,0,0,0,3
-6,10,Lubbock A,40,Hansong Zuo,PHYSICS,1,0,0,4,3
-6,10,Lubbock A,41,Lishan Prado,BIOLOGY,0,0,0,0,3
-6,10,Lubbock A,41,Lishan Prado,CHEMISTRY,0,0,0,0,4
-6,10,Lubbock A,41,Lishan Prado,EARTH_SPACE,1,0,0,4,3
-6,10,Lubbock A,41,Lishan Prado,ENERGY,0,0,0,0,2
-6,10,Lubbock A,41,Lishan Prado,MATH,2,0,0,8,3
-6,10,Lubbock A,41,Lishan Prado,PHYSICS,1,0,0,4,3
-6,10,Lubbock A,42,Raaghav Nandana,BIOLOGY,0,0,0,0,3
-6,10,Lubbock A,42,Raaghav Nandana,CHEMISTRY,2,0,0,8,4
-6,10,Lubbock A,42,Raaghav Nandana,EARTH_SPACE,0,0,0,0,3
-6,10,Lubbock A,42,Raaghav Nandana,ENERGY,0,0,0,0,2
-6,10,Lubbock A,42,Raaghav Nandana,MATH,1,0,0,4,3
-6,10,Lubbock A,42,Raaghav Nandana,PHYSICS,0,0,0,0,3
-6,10,Lubbock A,43,Seonho Choi,BIOLOGY,2,0,0,8,3
-6,10,Lubbock A,43,Seonho Choi,CHEMISTRY,0,0,0,0,4
-6,10,Lubbock A,43,Seonho Choi,EARTH_SPACE,0,1,0,-4,3
-6,10,Lubbock A,43,Seonho Choi,ENERGY,1,0,0,4,2
-6,10,Lubbock A,43,Seonho Choi,MATH,0,0,0,0,3
-6,10,Lubbock A,43,Seonho Choi,PHYSICS,0,0,0,0,3
-6,14,Tompkins,58,Aadi Dhagat,BIOLOGY,0,0,0,0,3
-6,14,Tompkins,58,Aadi Dhagat,CHEMISTRY,0,0,0,0,4
-6,14,Tompkins,58,Aadi Dhagat,EARTH_SPACE,1,0,0,4,3
-6,14,Tompkins,58,Aadi Dhagat,ENERGY,0,0,0,0,2
-6,14,Tompkins,58,Aadi Dhagat,MATH,0,0,0,0,3
-6,14,Tompkins,58,Aadi Dhagat,PHYSICS,0,0,0,0,3
-6,14,Tompkins,59,Harry Liu,BIOLOGY,0,0,0,0,3
-6,14,Tompkins,59,Harry Liu,CHEMISTRY,0,0,0,0,4
-6,14,Tompkins,59,Harry Liu,EARTH_SPACE,0,0,0,0,3
-6,14,Tompkins,59,Harry Liu,ENERGY,0,0,0,0,2
-6,14,Tompkins,59,Harry Liu,MATH,0,0,0,0,3
-6,14,Tompkins,59,Harry Liu,PHYSICS,0,0,0,0,3
-6,14,Tompkins,60,Hemachandra Myneni,BIOLOGY,0,0,0,0,3
-6,14,Tompkins,60,Hemachandra Myneni,CHEMISTRY,0,0,0,0,4
-6,14,Tompkins,60,Hemachandra Myneni,EARTH_SPACE,0,0,0,0,3
-6,14,Tompkins,60,Hemachandra Myneni,ENERGY,0,0,0,0,2
-6,14,Tompkins,60,Hemachandra Myneni,MATH,0,0,0,0,3
-6,14,Tompkins,60,Hemachandra Myneni,PHYSICS,1,0,0,4,3
-6,14,Tompkins,61,Nithin Narendra Kumar,BIOLOGY,1,1,0,0,3
-6,14,Tompkins,61,Nithin Narendra Kumar,CHEMISTRY,0,0,0,0,4
-6,14,Tompkins,61,Nithin Narendra Kumar,EARTH_SPACE,0,0,0,0,3
-6,14,Tompkins,61,Nithin Narendra Kumar,ENERGY,0,0,0,0,2
-6,14,Tompkins,61,Nithin Narendra Kumar,MATH,0,0,0,0,3
-6,14,Tompkins,61,Nithin Narendra Kumar,PHYSICS,0,0,0,0,3
-7,11,Lubbock B,44,Aditya Ramkumar,BIOLOGY,1,0,0,4,3
-7,11,Lubbock B,44,Aditya Ramkumar,CHEMISTRY,1,0,0,4,4
-7,11,Lubbock B,44,Aditya Ramkumar,EARTH_SPACE,0,0,0,0,3
-7,11,Lubbock B,44,Aditya Ramkumar,ENERGY,0,0,0,0,2
-7,11,Lubbock B,44,Aditya Ramkumar,MATH,1,0,0,4,3
-7,11,Lubbock B,44,Aditya Ramkumar,PHYSICS,1,0,0,4,3
-7,11,Lubbock B,45,Eric Chen,BIOLOGY,0,0,0,0,3
-7,11,Lubbock B,45,Eric Chen,CHEMISTRY,1,1,0,0,4
-7,11,Lubbock B,45,Eric Chen,EARTH_SPACE,0,0,0,0,3
-7,11,Lubbock B,45,Eric Chen,ENERGY,1,0,0,4,2
-7,11,Lubbock B,45,Eric Chen,MATH,1,0,0,4,3
-7,11,Lubbock B,45,Eric Chen,PHYSICS,1,0,0,4,3
-7,11,Lubbock B,47,Nathan Herrera,BIOLOGY,1,0,0,4,3
-7,11,Lubbock B,47,Nathan Herrera,CHEMISTRY,0,0,0,0,4
-7,11,Lubbock B,47,Nathan Herrera,EARTH_SPACE,0,0,0,0,3
-7,11,Lubbock B,47,Nathan Herrera,ENERGY,0,0,0,0,2
-7,11,Lubbock B,47,Nathan Herrera,MATH,0,0,0,0,3
-7,11,Lubbock B,47,Nathan Herrera,PHYSICS,0,0,0,0,3
-7,11,Lubbock B,48,Ryan Phisitkul,BIOLOGY,1,0,0,4,3
-7,11,Lubbock B,48,Ryan Phisitkul,CHEMISTRY,0,0,0,0,4
-7,11,Lubbock B,48,Ryan Phisitkul,EARTH_SPACE,0,0,0,0,3
-7,11,Lubbock B,48,Ryan Phisitkul,ENERGY,0,0,0,0,2
-7,11,Lubbock B,48,Ryan Phisitkul,MATH,0,0,0,0,3
-7,11,Lubbock B,48,Ryan Phisitkul,PHYSICS,0,0,0,0,3
-7,12,Miller,49,Arthur Stoecker,BIOLOGY,0,0,0,0,3
-7,12,Miller,49,Arthur Stoecker,CHEMISTRY,1,0,0,4,4
-7,12,Miller,49,Arthur Stoecker,EARTH_SPACE,1,0,0,4,3
-7,12,Miller,49,Arthur Stoecker,ENERGY,0,0,0,0,2
-7,12,Miller,49,Arthur Stoecker,MATH,0,0,0,0,3
-7,12,Miller,49,Arthur Stoecker,PHYSICS,0,0,0,0,3
-7,12,Miller,50,Elainne Sun,BIOLOGY,0,0,0,0,3
-7,12,Miller,50,Elainne Sun,CHEMISTRY,0,0,0,0,4
-7,12,Miller,50,Elainne Sun,EARTH_SPACE,0,0,0,0,3
-7,12,Miller,50,Elainne Sun,ENERGY,0,0,0,0,2
-7,12,Miller,50,Elainne Sun,MATH,0,0,0,0,3
-7,12,Miller,50,Elainne Sun,PHYSICS,0,0,0,0,3
-7,12,Miller,51,Marianne Nguyen,BIOLOGY,0,1,0,-4,3
-7,12,Miller,51,Marianne Nguyen,CHEMISTRY,1,0,0,4,4
-7,12,Miller,51,Marianne Nguyen,EARTH_SPACE,0,1,0,-4,3
-7,12,Miller,51,Marianne Nguyen,ENERGY,1,0,0,4,2
-7,12,Miller,51,Marianne Nguyen,MATH,0,0,0,0,3
-7,12,Miller,51,Marianne Nguyen,PHYSICS,0,0,0,0,3
-7,12,Miller,52,Yizhou Huang,BIOLOGY,0,0,0,0,3
-7,12,Miller,52,Yizhou Huang,CHEMISTRY,0,0,0,0,4
-7,12,Miller,52,Yizhou Huang,EARTH_SPACE,1,0,0,4,3
-7,12,Miller,52,Yizhou Huang,ENERGY,0,0,0,0,2
-7,12,Miller,52,Yizhou Huang,MATH,1,0,0,4,3
-7,12,Miller,52,Yizhou Huang,PHYSICS,0,1,0,-4,3
+4,6,Dulles A,24,Aastik Bhattacharjee,BIOLOGY,0,0,0,0,4
+4,6,Dulles A,24,Aastik Bhattacharjee,CHEMISTRY,0,0,0,0,4
+4,6,Dulles A,24,Aastik Bhattacharjee,EARTH_SPACE,2,0,0,8,3
+4,6,Dulles A,24,Aastik Bhattacharjee,ENERGY,1,0,0,4,2
+4,6,Dulles A,24,Aastik Bhattacharjee,MATH,0,0,0,0,3
+4,6,Dulles A,24,Aastik Bhattacharjee,PHYSICS,1,0,0,4,3
+4,6,Dulles A,25,Arnav Doshi,BIOLOGY,0,0,0,0,4
+4,6,Dulles A,25,Arnav Doshi,CHEMISTRY,1,0,0,4,4
+4,6,Dulles A,25,Arnav Doshi,EARTH_SPACE,1,0,0,4,3
+4,6,Dulles A,25,Arnav Doshi,ENERGY,0,0,0,0,2
+4,6,Dulles A,25,Arnav Doshi,MATH,2,0,0,8,3
+4,6,Dulles A,25,Arnav Doshi,PHYSICS,1,0,0,4,3
+4,6,Dulles A,26,Ronuk Gadamsetty,BIOLOGY,3,1,0,8,4
+4,6,Dulles A,26,Ronuk Gadamsetty,CHEMISTRY,0,2,0,-8,4
+4,6,Dulles A,26,Ronuk Gadamsetty,EARTH_SPACE,0,0,0,0,3
+4,6,Dulles A,26,Ronuk Gadamsetty,ENERGY,1,0,0,4,2
+4,6,Dulles A,26,Ronuk Gadamsetty,MATH,0,0,0,0,3
+4,6,Dulles A,26,Ronuk Gadamsetty,PHYSICS,0,0,0,0,3
+4,6,Dulles A,28,Shruthi Ramkumar,BIOLOGY,0,0,0,0,4
+4,6,Dulles A,28,Shruthi Ramkumar,CHEMISTRY,0,0,0,0,4
+4,6,Dulles A,28,Shruthi Ramkumar,EARTH_SPACE,0,0,0,0,3
+4,6,Dulles A,28,Shruthi Ramkumar,ENERGY,0,0,0,0,2
+4,6,Dulles A,28,Shruthi Ramkumar,MATH,0,0,0,0,3
+4,6,Dulles A,28,Shruthi Ramkumar,PHYSICS,0,0,0,0,3
+5,5,College Park,20,Saketh Komaragiri,BIOLOGY,0,0,0,0,3
+5,5,College Park,20,Saketh Komaragiri,CHEMISTRY,0,0,0,0,4
+5,5,College Park,20,Saketh Komaragiri,EARTH_SPACE,0,0,0,0,3
+5,5,College Park,20,Saketh Komaragiri,ENERGY,0,0,0,0,2
+5,5,College Park,20,Saketh Komaragiri,MATH,0,0,0,0,3
+5,5,College Park,20,Saketh Komaragiri,PHYSICS,0,0,0,0,3
+5,5,College Park,21,Shaan Patel,BIOLOGY,0,0,0,0,3
+5,5,College Park,21,Shaan Patel,CHEMISTRY,0,0,0,0,4
+5,5,College Park,21,Shaan Patel,EARTH_SPACE,1,0,0,4,3
+5,5,College Park,21,Shaan Patel,ENERGY,0,1,0,-4,2
+5,5,College Park,21,Shaan Patel,MATH,1,0,0,4,3
+5,5,College Park,21,Shaan Patel,PHYSICS,0,0,0,0,3
+5,5,College Park,23,Varun Venkataraman,BIOLOGY,1,0,0,4,3
+5,5,College Park,23,Varun Venkataraman,CHEMISTRY,0,0,0,0,4
+5,5,College Park,23,Varun Venkataraman,EARTH_SPACE,0,0,0,0,3
+5,5,College Park,23,Varun Venkataraman,ENERGY,0,0,0,0,2
+5,5,College Park,23,Varun Venkataraman,MATH,0,0,0,0,3
+5,5,College Park,23,Varun Venkataraman,PHYSICS,1,0,0,4,3
+5,9,Lexington,40,Adam Ge,BIOLOGY,0,0,0,0,3
+5,9,Lexington,40,Adam Ge,CHEMISTRY,0,0,0,0,4
+5,9,Lexington,40,Adam Ge,EARTH_SPACE,0,0,0,0,3
+5,9,Lexington,40,Adam Ge,ENERGY,0,0,0,0,2
+5,9,Lexington,40,Adam Ge,MATH,2,0,0,8,3
+5,9,Lexington,40,Adam Ge,PHYSICS,0,0,0,0,3
+5,9,Lexington,41,Akshay Rao,BIOLOGY,0,0,0,0,3
+5,9,Lexington,41,Akshay Rao,CHEMISTRY,1,0,0,4,4
+5,9,Lexington,41,Akshay Rao,EARTH_SPACE,2,0,0,8,3
+5,9,Lexington,41,Akshay Rao,ENERGY,1,0,0,4,2
+5,9,Lexington,41,Akshay Rao,MATH,0,0,0,0,3
+5,9,Lexington,41,Akshay Rao,PHYSICS,0,0,0,0,3
+5,9,Lexington,42,Ayaan Iyer,BIOLOGY,0,0,0,0,3
+5,9,Lexington,42,Ayaan Iyer,CHEMISTRY,1,0,0,4,4
+5,9,Lexington,42,Ayaan Iyer,EARTH_SPACE,0,1,0,-4,3
+5,9,Lexington,42,Ayaan Iyer,ENERGY,1,0,0,4,2
+5,9,Lexington,42,Ayaan Iyer,MATH,0,0,0,0,3
+5,9,Lexington,42,Ayaan Iyer,PHYSICS,2,0,0,8,3
+5,9,Lexington,43,Simon Zhang,BIOLOGY,2,1,0,4,3
+5,9,Lexington,43,Simon Zhang,CHEMISTRY,2,0,0,8,4
+5,9,Lexington,43,Simon Zhang,EARTH_SPACE,0,0,0,0,3
+5,9,Lexington,43,Simon Zhang,ENERGY,0,0,0,0,2
+5,9,Lexington,43,Simon Zhang,MATH,0,0,0,0,3
+5,9,Lexington,43,Simon Zhang,PHYSICS,0,0,0,0,3
+6,10,Lubbock A,44,Hansong Zuo,BIOLOGY,0,0,0,0,3
+6,10,Lubbock A,44,Hansong Zuo,CHEMISTRY,1,0,0,4,4
+6,10,Lubbock A,44,Hansong Zuo,EARTH_SPACE,1,0,0,4,3
+6,10,Lubbock A,44,Hansong Zuo,ENERGY,1,0,0,4,2
+6,10,Lubbock A,44,Hansong Zuo,MATH,0,0,0,0,3
+6,10,Lubbock A,44,Hansong Zuo,PHYSICS,1,0,0,4,3
+6,10,Lubbock A,45,Lishan Prado,BIOLOGY,0,0,0,0,3
+6,10,Lubbock A,45,Lishan Prado,CHEMISTRY,0,0,0,0,4
+6,10,Lubbock A,45,Lishan Prado,EARTH_SPACE,1,0,0,4,3
+6,10,Lubbock A,45,Lishan Prado,ENERGY,0,0,0,0,2
+6,10,Lubbock A,45,Lishan Prado,MATH,2,0,0,8,3
+6,10,Lubbock A,45,Lishan Prado,PHYSICS,1,0,0,4,3
+6,10,Lubbock A,46,Raaghav Nandana,BIOLOGY,0,0,0,0,3
+6,10,Lubbock A,46,Raaghav Nandana,CHEMISTRY,2,0,0,8,4
+6,10,Lubbock A,46,Raaghav Nandana,EARTH_SPACE,0,0,0,0,3
+6,10,Lubbock A,46,Raaghav Nandana,ENERGY,0,0,0,0,2
+6,10,Lubbock A,46,Raaghav Nandana,MATH,1,0,0,4,3
+6,10,Lubbock A,46,Raaghav Nandana,PHYSICS,0,0,0,0,3
+6,10,Lubbock A,47,Seonho Choi,BIOLOGY,2,0,0,8,3
+6,10,Lubbock A,47,Seonho Choi,CHEMISTRY,0,0,0,0,4
+6,10,Lubbock A,47,Seonho Choi,EARTH_SPACE,0,1,0,-4,3
+6,10,Lubbock A,47,Seonho Choi,ENERGY,1,0,0,4,2
+6,10,Lubbock A,47,Seonho Choi,MATH,0,0,0,0,3
+6,10,Lubbock A,47,Seonho Choi,PHYSICS,0,0,0,0,3
+6,14,Tompkins,62,Aadi Dhagat,BIOLOGY,0,0,0,0,3
+6,14,Tompkins,62,Aadi Dhagat,CHEMISTRY,0,0,0,0,4
+6,14,Tompkins,62,Aadi Dhagat,EARTH_SPACE,1,0,0,4,3
+6,14,Tompkins,62,Aadi Dhagat,ENERGY,0,0,0,0,2
+6,14,Tompkins,62,Aadi Dhagat,MATH,0,0,0,0,3
+6,14,Tompkins,62,Aadi Dhagat,PHYSICS,0,0,0,0,3
+6,14,Tompkins,63,Harry Liu,BIOLOGY,0,0,0,0,3
+6,14,Tompkins,63,Harry Liu,CHEMISTRY,0,0,0,0,4
+6,14,Tompkins,63,Harry Liu,EARTH_SPACE,0,0,0,0,3
+6,14,Tompkins,63,Harry Liu,ENERGY,0,0,0,0,2
+6,14,Tompkins,63,Harry Liu,MATH,0,0,0,0,3
+6,14,Tompkins,63,Harry Liu,PHYSICS,0,0,0,0,3
+6,14,Tompkins,64,Hemachandra Myneni,BIOLOGY,0,0,0,0,3
+6,14,Tompkins,64,Hemachandra Myneni,CHEMISTRY,0,0,0,0,4
+6,14,Tompkins,64,Hemachandra Myneni,EARTH_SPACE,0,0,0,0,3
+6,14,Tompkins,64,Hemachandra Myneni,ENERGY,0,0,0,0,2
+6,14,Tompkins,64,Hemachandra Myneni,MATH,0,0,0,0,3
+6,14,Tompkins,64,Hemachandra Myneni,PHYSICS,1,0,0,4,3
+6,14,Tompkins,65,Nithin Narendra Kumar,BIOLOGY,1,1,0,0,3
+6,14,Tompkins,65,Nithin Narendra Kumar,CHEMISTRY,0,0,0,0,4
+6,14,Tompkins,65,Nithin Narendra Kumar,EARTH_SPACE,0,0,0,0,3
+6,14,Tompkins,65,Nithin Narendra Kumar,ENERGY,0,0,0,0,2
+6,14,Tompkins,65,Nithin Narendra Kumar,MATH,0,0,0,0,3
+6,14,Tompkins,65,Nithin Narendra Kumar,PHYSICS,0,0,0,0,3
+7,11,Lubbock B,48,Aditya Ramkumar,BIOLOGY,1,0,0,4,3
+7,11,Lubbock B,48,Aditya Ramkumar,CHEMISTRY,1,0,0,4,4
+7,11,Lubbock B,48,Aditya Ramkumar,EARTH_SPACE,0,0,0,0,3
+7,11,Lubbock B,48,Aditya Ramkumar,ENERGY,0,0,0,0,2
+7,11,Lubbock B,48,Aditya Ramkumar,MATH,1,0,0,4,3
+7,11,Lubbock B,48,Aditya Ramkumar,PHYSICS,1,0,0,4,3
+7,11,Lubbock B,49,Eric Chen,BIOLOGY,0,0,0,0,3
+7,11,Lubbock B,49,Eric Chen,CHEMISTRY,1,1,0,0,4
+7,11,Lubbock B,49,Eric Chen,EARTH_SPACE,0,0,0,0,3
+7,11,Lubbock B,49,Eric Chen,ENERGY,1,0,0,4,2
+7,11,Lubbock B,49,Eric Chen,MATH,1,0,0,4,3
+7,11,Lubbock B,49,Eric Chen,PHYSICS,1,0,0,4,3
+7,11,Lubbock B,51,Nathan Herrera,BIOLOGY,1,0,0,4,3
+7,11,Lubbock B,51,Nathan Herrera,CHEMISTRY,0,0,0,0,4
+7,11,Lubbock B,51,Nathan Herrera,EARTH_SPACE,0,0,0,0,3
+7,11,Lubbock B,51,Nathan Herrera,ENERGY,0,0,0,0,2
+7,11,Lubbock B,51,Nathan Herrera,MATH,0,0,0,0,3
+7,11,Lubbock B,51,Nathan Herrera,PHYSICS,0,0,0,0,3
+7,11,Lubbock B,52,Ryan Phisitkul,BIOLOGY,1,0,0,4,3
+7,11,Lubbock B,52,Ryan Phisitkul,CHEMISTRY,0,0,0,0,4
+7,11,Lubbock B,52,Ryan Phisitkul,EARTH_SPACE,0,0,0,0,3
+7,11,Lubbock B,52,Ryan Phisitkul,ENERGY,0,0,0,0,2
+7,11,Lubbock B,52,Ryan Phisitkul,MATH,0,0,0,0,3
+7,11,Lubbock B,52,Ryan Phisitkul,PHYSICS,0,0,0,0,3
+7,12,Miller,53,Arthur Stoecker,BIOLOGY,0,0,0,0,3
+7,12,Miller,53,Arthur Stoecker,CHEMISTRY,1,0,0,4,4
+7,12,Miller,53,Arthur Stoecker,EARTH_SPACE,1,0,0,4,3
+7,12,Miller,53,Arthur Stoecker,ENERGY,0,0,0,0,2
+7,12,Miller,53,Arthur Stoecker,MATH,0,0,0,0,3
+7,12,Miller,53,Arthur Stoecker,PHYSICS,0,0,0,0,3
+7,12,Miller,54,Elainne Sun,BIOLOGY,0,0,0,0,3
+7,12,Miller,54,Elainne Sun,CHEMISTRY,0,0,0,0,4
+7,12,Miller,54,Elainne Sun,EARTH_SPACE,0,0,0,0,3
+7,12,Miller,54,Elainne Sun,ENERGY,0,0,0,0,2
+7,12,Miller,54,Elainne Sun,MATH,0,0,0,0,3
+7,12,Miller,54,Elainne Sun,PHYSICS,0,0,0,0,3
+7,12,Miller,55,Marianne Nguyen,BIOLOGY,0,1,0,-4,3
+7,12,Miller,55,Marianne Nguyen,CHEMISTRY,1,0,0,4,4
+7,12,Miller,55,Marianne Nguyen,EARTH_SPACE,0,1,0,-4,3
+7,12,Miller,55,Marianne Nguyen,ENERGY,1,0,0,4,2
+7,12,Miller,55,Marianne Nguyen,MATH,0,0,0,0,3
+7,12,Miller,55,Marianne Nguyen,PHYSICS,0,0,0,0,3
+7,12,Miller,56,Yizhou Huang,BIOLOGY,0,0,0,0,3
+7,12,Miller,56,Yizhou Huang,CHEMISTRY,0,0,0,0,4
+7,12,Miller,56,Yizhou Huang,EARTH_SPACE,1,0,0,4,3
+7,12,Miller,56,Yizhou Huang,ENERGY,0,0,0,0,2
+7,12,Miller,56,Yizhou Huang,MATH,1,0,0,4,3
+7,12,Miller,56,Yizhou Huang,PHYSICS,0,1,0,-4,3
 8,1,BASIS Pflugerville,2,Abhiram Kommuri,BIOLOGY,1,0,0,4,4
 8,1,BASIS Pflugerville,2,Abhiram Kommuri,CHEMISTRY,0,0,0,0,4
 8,1,BASIS Pflugerville,2,Abhiram Kommuri,EARTH_SPACE,0,0,0,0,4
@@ -359,30 +359,30 @@ game_id,team_id,team_name,player_id,player_name,category,tossups_correct,tossups
 8,1,BASIS Pflugerville,5,Tanush Chittem,ENERGY,0,0,0,0,3
 8,1,BASIS Pflugerville,5,Tanush Chittem,MATH,0,0,0,0,3
 8,1,BASIS Pflugerville,5,Tanush Chittem,PHYSICS,0,1,0,-4,4
-8,12,Miller,49,Arthur Stoecker,BIOLOGY,0,0,0,0,4
-8,12,Miller,49,Arthur Stoecker,CHEMISTRY,0,0,0,0,4
-8,12,Miller,49,Arthur Stoecker,EARTH_SPACE,0,0,0,0,4
-8,12,Miller,49,Arthur Stoecker,ENERGY,0,0,0,0,3
-8,12,Miller,49,Arthur Stoecker,MATH,0,0,0,0,3
-8,12,Miller,49,Arthur Stoecker,PHYSICS,1,1,0,0,4
-8,12,Miller,50,Elainne Sun,BIOLOGY,0,0,0,0,4
-8,12,Miller,50,Elainne Sun,CHEMISTRY,0,0,0,0,4
-8,12,Miller,50,Elainne Sun,EARTH_SPACE,3,0,0,12,4
-8,12,Miller,50,Elainne Sun,ENERGY,0,0,0,0,3
-8,12,Miller,50,Elainne Sun,MATH,0,0,0,0,3
-8,12,Miller,50,Elainne Sun,PHYSICS,0,0,0,0,4
-8,12,Miller,51,Marianne Nguyen,BIOLOGY,2,0,0,8,4
-8,12,Miller,51,Marianne Nguyen,CHEMISTRY,0,0,0,0,4
-8,12,Miller,51,Marianne Nguyen,EARTH_SPACE,0,0,0,0,4
-8,12,Miller,51,Marianne Nguyen,ENERGY,1,0,0,4,3
-8,12,Miller,51,Marianne Nguyen,MATH,0,0,0,0,3
-8,12,Miller,51,Marianne Nguyen,PHYSICS,0,0,0,0,4
-8,12,Miller,52,Yizhou Huang,BIOLOGY,0,0,0,0,4
-8,12,Miller,52,Yizhou Huang,CHEMISTRY,1,0,0,4,4
-8,12,Miller,52,Yizhou Huang,EARTH_SPACE,0,0,0,0,4
-8,12,Miller,52,Yizhou Huang,ENERGY,0,0,0,0,3
-8,12,Miller,52,Yizhou Huang,MATH,3,0,0,12,3
-8,12,Miller,52,Yizhou Huang,PHYSICS,1,1,0,0,4
+8,12,Miller,53,Arthur Stoecker,BIOLOGY,0,0,0,0,4
+8,12,Miller,53,Arthur Stoecker,CHEMISTRY,0,0,0,0,4
+8,12,Miller,53,Arthur Stoecker,EARTH_SPACE,0,0,0,0,4
+8,12,Miller,53,Arthur Stoecker,ENERGY,0,0,0,0,3
+8,12,Miller,53,Arthur Stoecker,MATH,0,0,0,0,3
+8,12,Miller,53,Arthur Stoecker,PHYSICS,1,1,0,0,4
+8,12,Miller,54,Elainne Sun,BIOLOGY,0,0,0,0,4
+8,12,Miller,54,Elainne Sun,CHEMISTRY,0,0,0,0,4
+8,12,Miller,54,Elainne Sun,EARTH_SPACE,3,0,0,12,4
+8,12,Miller,54,Elainne Sun,ENERGY,0,0,0,0,3
+8,12,Miller,54,Elainne Sun,MATH,0,0,0,0,3
+8,12,Miller,54,Elainne Sun,PHYSICS,0,0,0,0,4
+8,12,Miller,55,Marianne Nguyen,BIOLOGY,2,0,0,8,4
+8,12,Miller,55,Marianne Nguyen,CHEMISTRY,0,0,0,0,4
+8,12,Miller,55,Marianne Nguyen,EARTH_SPACE,0,0,0,0,4
+8,12,Miller,55,Marianne Nguyen,ENERGY,1,0,0,4,3
+8,12,Miller,55,Marianne Nguyen,MATH,0,0,0,0,3
+8,12,Miller,55,Marianne Nguyen,PHYSICS,0,0,0,0,4
+8,12,Miller,56,Yizhou Huang,BIOLOGY,0,0,0,0,4
+8,12,Miller,56,Yizhou Huang,CHEMISTRY,1,0,0,4,4
+8,12,Miller,56,Yizhou Huang,EARTH_SPACE,0,0,0,0,4
+8,12,Miller,56,Yizhou Huang,ENERGY,0,0,0,0,3
+8,12,Miller,56,Yizhou Huang,MATH,3,0,0,12,3
+8,12,Miller,56,Yizhou Huang,PHYSICS,1,1,0,0,4
 9,2,Clements A,6,Annabelle Xue,BIOLOGY,0,0,0,0,4
 9,2,Clements A,6,Annabelle Xue,CHEMISTRY,0,0,0,0,4
 9,2,Clements A,6,Annabelle Xue,EARTH_SPACE,0,0,0,0,4
@@ -407,30 +407,30 @@ game_id,team_id,team_name,player_id,player_name,category,tossups_correct,tossups
 9,2,Clements A,9,Shreyas Chittoor,ENERGY,1,0,0,4,3
 9,2,Clements A,9,Shreyas Chittoor,MATH,0,0,0,0,4
 9,2,Clements A,9,Shreyas Chittoor,PHYSICS,0,0,0,0,4
-9,11,Lubbock B,44,Aditya Ramkumar,BIOLOGY,0,0,0,0,4
-9,11,Lubbock B,44,Aditya Ramkumar,CHEMISTRY,2,1,0,4,4
-9,11,Lubbock B,44,Aditya Ramkumar,EARTH_SPACE,1,0,0,4,4
-9,11,Lubbock B,44,Aditya Ramkumar,ENERGY,0,0,0,0,3
-9,11,Lubbock B,44,Aditya Ramkumar,MATH,0,0,0,0,4
-9,11,Lubbock B,44,Aditya Ramkumar,PHYSICS,2,1,0,4,4
-9,11,Lubbock B,45,Eric Chen,BIOLOGY,0,0,0,0,4
-9,11,Lubbock B,45,Eric Chen,CHEMISTRY,0,0,0,0,4
-9,11,Lubbock B,45,Eric Chen,EARTH_SPACE,0,0,0,0,4
-9,11,Lubbock B,45,Eric Chen,ENERGY,0,0,0,0,3
-9,11,Lubbock B,45,Eric Chen,MATH,4,0,0,16,4
-9,11,Lubbock B,45,Eric Chen,PHYSICS,0,0,0,0,4
-9,11,Lubbock B,46,Leo Kim,BIOLOGY,0,0,0,0,4
-9,11,Lubbock B,46,Leo Kim,CHEMISTRY,0,0,0,0,4
-9,11,Lubbock B,46,Leo Kim,EARTH_SPACE,0,0,0,0,4
-9,11,Lubbock B,46,Leo Kim,ENERGY,0,0,0,0,3
-9,11,Lubbock B,46,Leo Kim,MATH,0,0,0,0,4
-9,11,Lubbock B,46,Leo Kim,PHYSICS,0,0,0,0,4
-9,11,Lubbock B,48,Ryan Phisitkul,BIOLOGY,0,0,0,0,4
-9,11,Lubbock B,48,Ryan Phisitkul,CHEMISTRY,0,0,0,0,4
-9,11,Lubbock B,48,Ryan Phisitkul,EARTH_SPACE,0,0,0,0,4
-9,11,Lubbock B,48,Ryan Phisitkul,ENERGY,0,0,0,0,3
-9,11,Lubbock B,48,Ryan Phisitkul,MATH,0,0,0,0,4
-9,11,Lubbock B,48,Ryan Phisitkul,PHYSICS,0,0,0,0,4
+9,11,Lubbock B,48,Aditya Ramkumar,BIOLOGY,0,0,0,0,4
+9,11,Lubbock B,48,Aditya Ramkumar,CHEMISTRY,2,1,0,4,4
+9,11,Lubbock B,48,Aditya Ramkumar,EARTH_SPACE,1,0,0,4,4
+9,11,Lubbock B,48,Aditya Ramkumar,ENERGY,0,0,0,0,3
+9,11,Lubbock B,48,Aditya Ramkumar,MATH,0,0,0,0,4
+9,11,Lubbock B,48,Aditya Ramkumar,PHYSICS,2,1,0,4,4
+9,11,Lubbock B,49,Eric Chen,BIOLOGY,0,0,0,0,4
+9,11,Lubbock B,49,Eric Chen,CHEMISTRY,0,0,0,0,4
+9,11,Lubbock B,49,Eric Chen,EARTH_SPACE,0,0,0,0,4
+9,11,Lubbock B,49,Eric Chen,ENERGY,0,0,0,0,3
+9,11,Lubbock B,49,Eric Chen,MATH,4,0,0,16,4
+9,11,Lubbock B,49,Eric Chen,PHYSICS,0,0,0,0,4
+9,11,Lubbock B,50,Leo Kim,BIOLOGY,0,0,0,0,4
+9,11,Lubbock B,50,Leo Kim,CHEMISTRY,0,0,0,0,4
+9,11,Lubbock B,50,Leo Kim,EARTH_SPACE,0,0,0,0,4
+9,11,Lubbock B,50,Leo Kim,ENERGY,0,0,0,0,3
+9,11,Lubbock B,50,Leo Kim,MATH,0,0,0,0,4
+9,11,Lubbock B,50,Leo Kim,PHYSICS,0,0,0,0,4
+9,11,Lubbock B,52,Ryan Phisitkul,BIOLOGY,0,0,0,0,4
+9,11,Lubbock B,52,Ryan Phisitkul,CHEMISTRY,0,0,0,0,4
+9,11,Lubbock B,52,Ryan Phisitkul,EARTH_SPACE,0,0,0,0,4
+9,11,Lubbock B,52,Ryan Phisitkul,ENERGY,0,0,0,0,3
+9,11,Lubbock B,52,Ryan Phisitkul,MATH,0,0,0,0,4
+9,11,Lubbock B,52,Ryan Phisitkul,PHYSICS,0,0,0,0,4
 10,3,Clements B,10,Andrew Chen,BIOLOGY,0,0,0,0,4
 10,3,Clements B,10,Andrew Chen,CHEMISTRY,0,0,0,0,4
 10,3,Clements B,10,Andrew Chen,EARTH_SPACE,0,0,0,0,3
@@ -455,30 +455,30 @@ game_id,team_id,team_name,player_id,player_name,category,tossups_correct,tossups
 10,3,Clements B,13,Stephen Tang,ENERGY,1,0,0,4,3
 10,3,Clements B,13,Stephen Tang,MATH,0,0,0,0,3
 10,3,Clements B,13,Stephen Tang,PHYSICS,1,0,0,4,3
-10,8,Elkins,31,Anirudh Mohan,BIOLOGY,0,0,0,0,4
-10,8,Elkins,31,Anirudh Mohan,CHEMISTRY,0,0,0,0,4
-10,8,Elkins,31,Anirudh Mohan,EARTH_SPACE,0,0,0,0,3
-10,8,Elkins,31,Anirudh Mohan,ENERGY,0,0,0,0,3
-10,8,Elkins,31,Anirudh Mohan,MATH,0,0,0,0,3
-10,8,Elkins,31,Anirudh Mohan,PHYSICS,0,0,0,0,3
-10,8,Elkins,32,Eashan Shetty,BIOLOGY,0,0,0,0,4
-10,8,Elkins,32,Eashan Shetty,CHEMISTRY,0,0,0,0,4
-10,8,Elkins,32,Eashan Shetty,EARTH_SPACE,0,0,0,0,3
-10,8,Elkins,32,Eashan Shetty,ENERGY,0,0,0,0,3
-10,8,Elkins,32,Eashan Shetty,MATH,0,0,0,0,3
-10,8,Elkins,32,Eashan Shetty,PHYSICS,0,0,0,0,3
-10,8,Elkins,33,Krithik Manoharan,BIOLOGY,0,0,0,0,4
-10,8,Elkins,33,Krithik Manoharan,CHEMISTRY,0,0,0,0,4
-10,8,Elkins,33,Krithik Manoharan,EARTH_SPACE,0,0,0,0,3
-10,8,Elkins,33,Krithik Manoharan,ENERGY,0,0,0,0,3
-10,8,Elkins,33,Krithik Manoharan,MATH,3,0,0,12,3
-10,8,Elkins,33,Krithik Manoharan,PHYSICS,1,0,0,4,3
-10,8,Elkins,34,Varrun Athis Rajh,BIOLOGY,1,1,0,0,4
-10,8,Elkins,34,Varrun Athis Rajh,CHEMISTRY,1,1,0,0,4
-10,8,Elkins,34,Varrun Athis Rajh,EARTH_SPACE,1,0,0,4,3
-10,8,Elkins,34,Varrun Athis Rajh,ENERGY,0,0,0,0,3
-10,8,Elkins,34,Varrun Athis Rajh,MATH,0,0,0,0,3
-10,8,Elkins,34,Varrun Athis Rajh,PHYSICS,0,0,0,0,3
+10,8,Elkins,35,Anirudh Mohan,BIOLOGY,0,0,0,0,4
+10,8,Elkins,35,Anirudh Mohan,CHEMISTRY,0,0,0,0,4
+10,8,Elkins,35,Anirudh Mohan,EARTH_SPACE,0,0,0,0,3
+10,8,Elkins,35,Anirudh Mohan,ENERGY,0,0,0,0,3
+10,8,Elkins,35,Anirudh Mohan,MATH,0,0,0,0,3
+10,8,Elkins,35,Anirudh Mohan,PHYSICS,0,0,0,0,3
+10,8,Elkins,36,Eashan Shetty,BIOLOGY,0,0,0,0,4
+10,8,Elkins,36,Eashan Shetty,CHEMISTRY,0,0,0,0,4
+10,8,Elkins,36,Eashan Shetty,EARTH_SPACE,0,0,0,0,3
+10,8,Elkins,36,Eashan Shetty,ENERGY,0,0,0,0,3
+10,8,Elkins,36,Eashan Shetty,MATH,0,0,0,0,3
+10,8,Elkins,36,Eashan Shetty,PHYSICS,0,0,0,0,3
+10,8,Elkins,37,Krithik Manoharan,BIOLOGY,0,0,0,0,4
+10,8,Elkins,37,Krithik Manoharan,CHEMISTRY,0,0,0,0,4
+10,8,Elkins,37,Krithik Manoharan,EARTH_SPACE,0,0,0,0,3
+10,8,Elkins,37,Krithik Manoharan,ENERGY,0,0,0,0,3
+10,8,Elkins,37,Krithik Manoharan,MATH,3,0,0,12,3
+10,8,Elkins,37,Krithik Manoharan,PHYSICS,1,0,0,4,3
+10,8,Elkins,38,Varrun Athis Rajh,BIOLOGY,1,1,0,0,4
+10,8,Elkins,38,Varrun Athis Rajh,CHEMISTRY,1,1,0,0,4
+10,8,Elkins,38,Varrun Athis Rajh,EARTH_SPACE,1,0,0,4,3
+10,8,Elkins,38,Varrun Athis Rajh,ENERGY,0,0,0,0,3
+10,8,Elkins,38,Varrun Athis Rajh,MATH,0,0,0,0,3
+10,8,Elkins,38,Varrun Athis Rajh,PHYSICS,0,0,0,0,3
 11,4,Clements C,14,Ammar Ashary,BIOLOGY,0,0,0,0,2
 11,4,Clements C,14,Ammar Ashary,CHEMISTRY,0,0,0,0,2
 11,4,Clements C,14,Ammar Ashary,EARTH_SPACE,1,0,0,4,1
@@ -509,174 +509,174 @@ game_id,team_id,team_name,player_id,player_name,category,tossups_correct,tossups
 11,4,Clements C,18,Rian Shankar,ENERGY,0,0,0,0,1
 11,4,Clements C,18,Rian Shankar,MATH,0,0,0,0,1
 11,4,Clements C,18,Rian Shankar,PHYSICS,1,0,0,4,2
-11,14,Tompkins,58,Aadi Dhagat,BIOLOGY,0,0,0,0,4
-11,14,Tompkins,58,Aadi Dhagat,CHEMISTRY,0,0,0,0,4
-11,14,Tompkins,58,Aadi Dhagat,EARTH_SPACE,0,0,0,0,3
-11,14,Tompkins,58,Aadi Dhagat,ENERGY,0,0,0,0,2
-11,14,Tompkins,58,Aadi Dhagat,MATH,0,0,0,0,3
-11,14,Tompkins,58,Aadi Dhagat,PHYSICS,0,0,0,0,3
-11,14,Tompkins,59,Harry Liu,BIOLOGY,0,0,0,0,4
-11,14,Tompkins,59,Harry Liu,CHEMISTRY,0,0,0,0,4
-11,14,Tompkins,59,Harry Liu,EARTH_SPACE,0,0,0,0,3
-11,14,Tompkins,59,Harry Liu,ENERGY,0,0,0,0,2
-11,14,Tompkins,59,Harry Liu,MATH,1,0,0,4,3
-11,14,Tompkins,59,Harry Liu,PHYSICS,0,0,0,0,3
-11,14,Tompkins,60,Hemachandra Myneni,BIOLOGY,0,0,0,0,4
-11,14,Tompkins,60,Hemachandra Myneni,CHEMISTRY,1,0,0,4,4
-11,14,Tompkins,60,Hemachandra Myneni,EARTH_SPACE,0,0,0,0,3
-11,14,Tompkins,60,Hemachandra Myneni,ENERGY,1,0,0,4,2
-11,14,Tompkins,60,Hemachandra Myneni,MATH,0,0,0,0,3
-11,14,Tompkins,60,Hemachandra Myneni,PHYSICS,2,1,0,4,3
-11,14,Tompkins,61,Nithin Narendra Kumar,BIOLOGY,1,0,0,4,4
-11,14,Tompkins,61,Nithin Narendra Kumar,CHEMISTRY,1,0,0,4,4
-11,14,Tompkins,61,Nithin Narendra Kumar,EARTH_SPACE,0,0,0,0,3
-11,14,Tompkins,61,Nithin Narendra Kumar,ENERGY,0,0,0,0,2
-11,14,Tompkins,61,Nithin Narendra Kumar,MATH,0,0,0,0,3
-11,14,Tompkins,61,Nithin Narendra Kumar,PHYSICS,0,0,0,0,3
-12,5,College Park,19,Saketh Komaragiri,BIOLOGY,1,0,0,4,4
-12,5,College Park,19,Saketh Komaragiri,CHEMISTRY,0,0,0,0,4
-12,5,College Park,19,Saketh Komaragiri,EARTH_SPACE,0,0,0,0,3
-12,5,College Park,19,Saketh Komaragiri,ENERGY,0,0,0,0,2
-12,5,College Park,19,Saketh Komaragiri,MATH,0,0,0,0,3
-12,5,College Park,19,Saketh Komaragiri,PHYSICS,0,0,0,0,3
-12,5,College Park,20,Shaan Patel,BIOLOGY,0,0,0,0,4
-12,5,College Park,20,Shaan Patel,CHEMISTRY,0,0,0,0,4
-12,5,College Park,20,Shaan Patel,EARTH_SPACE,1,0,0,4,3
-12,5,College Park,20,Shaan Patel,ENERGY,1,0,0,4,2
-12,5,College Park,20,Shaan Patel,MATH,0,0,0,0,3
-12,5,College Park,20,Shaan Patel,PHYSICS,2,0,0,8,3
-12,5,College Park,21,Varun Venkataraman,BIOLOGY,0,0,0,0,4
-12,5,College Park,21,Varun Venkataraman,CHEMISTRY,0,0,0,0,4
-12,5,College Park,21,Varun Venkataraman,EARTH_SPACE,0,1,0,-4,3
-12,5,College Park,21,Varun Venkataraman,ENERGY,0,0,0,0,2
-12,5,College Park,21,Varun Venkataraman,MATH,0,0,0,0,3
-12,5,College Park,21,Varun Venkataraman,PHYSICS,0,0,0,0,3
-12,7,Dulles B,27,Neel Singal,BIOLOGY,0,0,0,0,4
-12,7,Dulles B,27,Neel Singal,CHEMISTRY,0,0,0,0,4
-12,7,Dulles B,27,Neel Singal,EARTH_SPACE,0,0,0,0,3
-12,7,Dulles B,27,Neel Singal,ENERGY,0,0,0,0,2
-12,7,Dulles B,27,Neel Singal,MATH,0,0,0,0,3
-12,7,Dulles B,27,Neel Singal,PHYSICS,0,0,0,0,3
-12,7,Dulles B,28,Soham Mittal,BIOLOGY,0,1,0,-4,4
-12,7,Dulles B,28,Soham Mittal,CHEMISTRY,0,0,0,0,4
-12,7,Dulles B,28,Soham Mittal,EARTH_SPACE,0,0,0,0,3
-12,7,Dulles B,28,Soham Mittal,ENERGY,0,0,0,0,2
-12,7,Dulles B,28,Soham Mittal,MATH,0,0,0,0,3
-12,7,Dulles B,28,Soham Mittal,PHYSICS,0,0,0,0,3
-12,7,Dulles B,29,Svar Koka,BIOLOGY,0,0,0,0,4
-12,7,Dulles B,29,Svar Koka,CHEMISTRY,0,0,0,0,4
-12,7,Dulles B,29,Svar Koka,EARTH_SPACE,0,0,0,0,3
-12,7,Dulles B,29,Svar Koka,ENERGY,0,0,0,0,2
-12,7,Dulles B,29,Svar Koka,MATH,2,0,0,8,3
-12,7,Dulles B,29,Svar Koka,PHYSICS,0,0,0,0,3
-12,7,Dulles B,30,Veeraj Sirivolu,BIOLOGY,1,0,0,4,4
-12,7,Dulles B,30,Veeraj Sirivolu,CHEMISTRY,1,0,0,4,4
-12,7,Dulles B,30,Veeraj Sirivolu,EARTH_SPACE,1,0,0,4,3
-12,7,Dulles B,30,Veeraj Sirivolu,ENERGY,0,0,0,0,2
-12,7,Dulles B,30,Veeraj Sirivolu,MATH,0,0,0,0,3
-12,7,Dulles B,30,Veeraj Sirivolu,PHYSICS,1,0,0,4,3
-13,6,Dulles A,22,Aastik Bhattacharjee,BIOLOGY,0,0,0,0,4
-13,6,Dulles A,22,Aastik Bhattacharjee,CHEMISTRY,0,0,0,0,4
-13,6,Dulles A,22,Aastik Bhattacharjee,EARTH_SPACE,2,1,0,4,4
-13,6,Dulles A,22,Aastik Bhattacharjee,ENERGY,1,0,0,4,3
-13,6,Dulles A,22,Aastik Bhattacharjee,MATH,0,0,0,0,4
-13,6,Dulles A,22,Aastik Bhattacharjee,PHYSICS,0,0,0,0,4
-13,6,Dulles A,23,Arnav Doshi,BIOLOGY,0,0,0,0,4
-13,6,Dulles A,23,Arnav Doshi,CHEMISTRY,0,0,0,0,4
-13,6,Dulles A,23,Arnav Doshi,EARTH_SPACE,0,0,0,0,4
-13,6,Dulles A,23,Arnav Doshi,ENERGY,0,0,0,0,3
-13,6,Dulles A,23,Arnav Doshi,MATH,2,1,0,4,4
-13,6,Dulles A,23,Arnav Doshi,PHYSICS,1,0,0,4,4
-13,6,Dulles A,24,Ronuk Gadamsetty,BIOLOGY,3,0,0,12,4
-13,6,Dulles A,24,Ronuk Gadamsetty,CHEMISTRY,0,0,0,0,4
-13,6,Dulles A,24,Ronuk Gadamsetty,EARTH_SPACE,0,0,0,0,4
-13,6,Dulles A,24,Ronuk Gadamsetty,ENERGY,1,0,0,4,3
-13,6,Dulles A,24,Ronuk Gadamsetty,MATH,0,0,0,0,4
-13,6,Dulles A,24,Ronuk Gadamsetty,PHYSICS,1,0,0,4,4
-13,6,Dulles A,25,Shivansh Shukla,BIOLOGY,0,0,0,0,4
-13,6,Dulles A,25,Shivansh Shukla,CHEMISTRY,0,0,0,0,4
-13,6,Dulles A,25,Shivansh Shukla,EARTH_SPACE,0,0,0,0,4
-13,6,Dulles A,25,Shivansh Shukla,ENERGY,0,0,0,0,3
-13,6,Dulles A,25,Shivansh Shukla,MATH,0,0,0,0,4
-13,6,Dulles A,25,Shivansh Shukla,PHYSICS,1,0,0,4,4
-13,10,Lubbock A,40,Hansong Zuo,BIOLOGY,0,0,0,0,4
-13,10,Lubbock A,40,Hansong Zuo,CHEMISTRY,0,0,0,0,4
-13,10,Lubbock A,40,Hansong Zuo,EARTH_SPACE,1,0,0,4,4
-13,10,Lubbock A,40,Hansong Zuo,ENERGY,0,0,0,0,3
-13,10,Lubbock A,40,Hansong Zuo,MATH,0,0,0,0,4
-13,10,Lubbock A,40,Hansong Zuo,PHYSICS,0,0,0,0,4
-13,10,Lubbock A,41,Lishan Prado,BIOLOGY,0,0,0,0,4
-13,10,Lubbock A,41,Lishan Prado,CHEMISTRY,2,2,0,0,4
-13,10,Lubbock A,41,Lishan Prado,EARTH_SPACE,0,0,0,0,4
-13,10,Lubbock A,41,Lishan Prado,ENERGY,0,0,0,0,3
-13,10,Lubbock A,41,Lishan Prado,MATH,2,0,0,8,4
-13,10,Lubbock A,41,Lishan Prado,PHYSICS,1,1,0,0,4
-13,10,Lubbock A,42,Raaghav Nandana,BIOLOGY,1,0,0,4,4
-13,10,Lubbock A,42,Raaghav Nandana,CHEMISTRY,0,0,0,0,4
-13,10,Lubbock A,42,Raaghav Nandana,EARTH_SPACE,0,0,0,0,4
-13,10,Lubbock A,42,Raaghav Nandana,ENERGY,0,0,0,0,3
-13,10,Lubbock A,42,Raaghav Nandana,MATH,0,0,0,0,4
-13,10,Lubbock A,42,Raaghav Nandana,PHYSICS,0,0,0,0,4
-13,10,Lubbock A,43,Seonho Choi,BIOLOGY,0,0,0,0,4
-13,10,Lubbock A,43,Seonho Choi,CHEMISTRY,0,0,0,0,4
-13,10,Lubbock A,43,Seonho Choi,EARTH_SPACE,1,0,0,4,4
-13,10,Lubbock A,43,Seonho Choi,ENERGY,0,0,0,0,3
-13,10,Lubbock A,43,Seonho Choi,MATH,0,0,0,0,4
-13,10,Lubbock A,43,Seonho Choi,PHYSICS,0,0,0,0,4
-14,9,Lexington,35,Aarin Mugundu,BIOLOGY,0,0,0,0,4
-14,9,Lexington,35,Aarin Mugundu,CHEMISTRY,1,0,0,4,4
-14,9,Lexington,35,Aarin Mugundu,EARTH_SPACE,0,0,0,0,4
-14,9,Lexington,35,Aarin Mugundu,ENERGY,0,0,0,0,3
-14,9,Lexington,35,Aarin Mugundu,MATH,0,0,0,0,3
-14,9,Lexington,35,Aarin Mugundu,PHYSICS,0,0,0,0,4
-14,9,Lexington,36,Adam Ge,BIOLOGY,0,0,0,0,4
-14,9,Lexington,36,Adam Ge,CHEMISTRY,0,0,0,0,4
-14,9,Lexington,36,Adam Ge,EARTH_SPACE,0,0,0,0,4
-14,9,Lexington,36,Adam Ge,ENERGY,0,0,0,0,3
-14,9,Lexington,36,Adam Ge,MATH,1,1,0,0,3
-14,9,Lexington,36,Adam Ge,PHYSICS,1,0,0,4,4
-14,9,Lexington,37,Akshay Rao,BIOLOGY,0,0,0,0,4
-14,9,Lexington,37,Akshay Rao,CHEMISTRY,0,0,0,0,4
-14,9,Lexington,37,Akshay Rao,EARTH_SPACE,2,2,0,0,4
-14,9,Lexington,37,Akshay Rao,ENERGY,2,0,0,8,3
-14,9,Lexington,37,Akshay Rao,MATH,0,0,0,0,3
-14,9,Lexington,37,Akshay Rao,PHYSICS,3,0,0,12,4
-14,9,Lexington,39,Simon Zhang,BIOLOGY,3,0,0,12,4
-14,9,Lexington,39,Simon Zhang,CHEMISTRY,1,1,0,0,4
-14,9,Lexington,39,Simon Zhang,EARTH_SPACE,0,0,0,0,4
-14,9,Lexington,39,Simon Zhang,ENERGY,1,0,0,4,3
-14,9,Lexington,39,Simon Zhang,MATH,0,0,0,0,3
-14,9,Lexington,39,Simon Zhang,PHYSICS,0,0,0,0,4
-14,13,Strake Jesuit,53,Andrew Smith,BIOLOGY,0,0,0,0,2
-14,13,Strake Jesuit,53,Andrew Smith,CHEMISTRY,0,0,0,0,2
-14,13,Strake Jesuit,53,Andrew Smith,EARTH_SPACE,0,0,0,0,2
-14,13,Strake Jesuit,53,Andrew Smith,ENERGY,0,0,0,0,2
-14,13,Strake Jesuit,53,Andrew Smith,MATH,0,0,0,0,2
-14,13,Strake Jesuit,53,Andrew Smith,PHYSICS,0,0,0,0,2
-14,13,Strake Jesuit,54,Jeffrey Liu,BIOLOGY,0,0,0,0,4
-14,13,Strake Jesuit,54,Jeffrey Liu,CHEMISTRY,0,0,0,0,4
-14,13,Strake Jesuit,54,Jeffrey Liu,EARTH_SPACE,0,0,0,0,4
-14,13,Strake Jesuit,54,Jeffrey Liu,ENERGY,0,0,0,0,3
-14,13,Strake Jesuit,54,Jeffrey Liu,MATH,0,0,0,0,3
-14,13,Strake Jesuit,54,Jeffrey Liu,PHYSICS,0,0,0,0,4
-14,13,Strake Jesuit,55,Logan Wang,BIOLOGY,0,0,0,0,4
-14,13,Strake Jesuit,55,Logan Wang,CHEMISTRY,1,0,0,4,4
-14,13,Strake Jesuit,55,Logan Wang,EARTH_SPACE,2,0,0,8,4
-14,13,Strake Jesuit,55,Logan Wang,ENERGY,0,0,0,0,3
-14,13,Strake Jesuit,55,Logan Wang,MATH,2,0,0,8,3
-14,13,Strake Jesuit,55,Logan Wang,PHYSICS,0,0,0,0,4
-14,13,Strake Jesuit,56,Sean Boyle,BIOLOGY,0,0,0,0,4
-14,13,Strake Jesuit,56,Sean Boyle,CHEMISTRY,0,0,0,0,4
-14,13,Strake Jesuit,56,Sean Boyle,EARTH_SPACE,0,0,0,0,4
-14,13,Strake Jesuit,56,Sean Boyle,ENERGY,0,0,0,0,3
-14,13,Strake Jesuit,56,Sean Boyle,MATH,0,0,0,0,3
-14,13,Strake Jesuit,56,Sean Boyle,PHYSICS,0,0,0,0,4
-14,13,Strake Jesuit,57,Sebastian Leyton,BIOLOGY,0,0,0,0,2
-14,13,Strake Jesuit,57,Sebastian Leyton,CHEMISTRY,0,0,0,0,2
-14,13,Strake Jesuit,57,Sebastian Leyton,EARTH_SPACE,0,0,0,0,2
-14,13,Strake Jesuit,57,Sebastian Leyton,ENERGY,0,0,0,0,1
-14,13,Strake Jesuit,57,Sebastian Leyton,MATH,0,0,0,0,1
-14,13,Strake Jesuit,57,Sebastian Leyton,PHYSICS,0,0,0,0,2
+11,14,Tompkins,62,Aadi Dhagat,BIOLOGY,0,0,0,0,4
+11,14,Tompkins,62,Aadi Dhagat,CHEMISTRY,0,0,0,0,4
+11,14,Tompkins,62,Aadi Dhagat,EARTH_SPACE,0,0,0,0,3
+11,14,Tompkins,62,Aadi Dhagat,ENERGY,0,0,0,0,2
+11,14,Tompkins,62,Aadi Dhagat,MATH,0,0,0,0,3
+11,14,Tompkins,62,Aadi Dhagat,PHYSICS,0,0,0,0,3
+11,14,Tompkins,63,Harry Liu,BIOLOGY,0,0,0,0,4
+11,14,Tompkins,63,Harry Liu,CHEMISTRY,0,0,0,0,4
+11,14,Tompkins,63,Harry Liu,EARTH_SPACE,0,0,0,0,3
+11,14,Tompkins,63,Harry Liu,ENERGY,0,0,0,0,2
+11,14,Tompkins,63,Harry Liu,MATH,1,0,0,4,3
+11,14,Tompkins,63,Harry Liu,PHYSICS,0,0,0,0,3
+11,14,Tompkins,64,Hemachandra Myneni,BIOLOGY,0,0,0,0,4
+11,14,Tompkins,64,Hemachandra Myneni,CHEMISTRY,1,0,0,4,4
+11,14,Tompkins,64,Hemachandra Myneni,EARTH_SPACE,0,0,0,0,3
+11,14,Tompkins,64,Hemachandra Myneni,ENERGY,1,0,0,4,2
+11,14,Tompkins,64,Hemachandra Myneni,MATH,0,0,0,0,3
+11,14,Tompkins,64,Hemachandra Myneni,PHYSICS,2,1,0,4,3
+11,14,Tompkins,65,Nithin Narendra Kumar,BIOLOGY,1,0,0,4,4
+11,14,Tompkins,65,Nithin Narendra Kumar,CHEMISTRY,1,0,0,4,4
+11,14,Tompkins,65,Nithin Narendra Kumar,EARTH_SPACE,0,0,0,0,3
+11,14,Tompkins,65,Nithin Narendra Kumar,ENERGY,0,0,0,0,2
+11,14,Tompkins,65,Nithin Narendra Kumar,MATH,0,0,0,0,3
+11,14,Tompkins,65,Nithin Narendra Kumar,PHYSICS,0,0,0,0,3
+12,5,College Park,20,Saketh Komaragiri,BIOLOGY,1,0,0,4,4
+12,5,College Park,20,Saketh Komaragiri,CHEMISTRY,0,0,0,0,4
+12,5,College Park,20,Saketh Komaragiri,EARTH_SPACE,0,0,0,0,3
+12,5,College Park,20,Saketh Komaragiri,ENERGY,0,0,0,0,2
+12,5,College Park,20,Saketh Komaragiri,MATH,0,0,0,0,3
+12,5,College Park,20,Saketh Komaragiri,PHYSICS,0,0,0,0,3
+12,5,College Park,21,Shaan Patel,BIOLOGY,0,0,0,0,4
+12,5,College Park,21,Shaan Patel,CHEMISTRY,0,0,0,0,4
+12,5,College Park,21,Shaan Patel,EARTH_SPACE,1,0,0,4,3
+12,5,College Park,21,Shaan Patel,ENERGY,1,0,0,4,2
+12,5,College Park,21,Shaan Patel,MATH,0,0,0,0,3
+12,5,College Park,21,Shaan Patel,PHYSICS,2,0,0,8,3
+12,5,College Park,23,Varun Venkataraman,BIOLOGY,0,0,0,0,4
+12,5,College Park,23,Varun Venkataraman,CHEMISTRY,0,0,0,0,4
+12,5,College Park,23,Varun Venkataraman,EARTH_SPACE,0,1,0,-4,3
+12,5,College Park,23,Varun Venkataraman,ENERGY,0,0,0,0,2
+12,5,College Park,23,Varun Venkataraman,MATH,0,0,0,0,3
+12,5,College Park,23,Varun Venkataraman,PHYSICS,0,0,0,0,3
+12,7,Dulles B,30,Neel Singal,BIOLOGY,0,0,0,0,4
+12,7,Dulles B,30,Neel Singal,CHEMISTRY,0,0,0,0,4
+12,7,Dulles B,30,Neel Singal,EARTH_SPACE,0,0,0,0,3
+12,7,Dulles B,30,Neel Singal,ENERGY,0,0,0,0,2
+12,7,Dulles B,30,Neel Singal,MATH,0,0,0,0,3
+12,7,Dulles B,30,Neel Singal,PHYSICS,0,0,0,0,3
+12,7,Dulles B,31,Soham Mittal,BIOLOGY,0,1,0,-4,4
+12,7,Dulles B,31,Soham Mittal,CHEMISTRY,0,0,0,0,4
+12,7,Dulles B,31,Soham Mittal,EARTH_SPACE,0,0,0,0,3
+12,7,Dulles B,31,Soham Mittal,ENERGY,0,0,0,0,2
+12,7,Dulles B,31,Soham Mittal,MATH,0,0,0,0,3
+12,7,Dulles B,31,Soham Mittal,PHYSICS,0,0,0,0,3
+12,7,Dulles B,32,Svar Koka,BIOLOGY,0,0,0,0,4
+12,7,Dulles B,32,Svar Koka,CHEMISTRY,0,0,0,0,4
+12,7,Dulles B,32,Svar Koka,EARTH_SPACE,0,0,0,0,3
+12,7,Dulles B,32,Svar Koka,ENERGY,0,0,0,0,2
+12,7,Dulles B,32,Svar Koka,MATH,2,0,0,8,3
+12,7,Dulles B,32,Svar Koka,PHYSICS,0,0,0,0,3
+12,7,Dulles B,33,Veeraj Sirivolu,BIOLOGY,1,0,0,4,4
+12,7,Dulles B,33,Veeraj Sirivolu,CHEMISTRY,1,0,0,4,4
+12,7,Dulles B,33,Veeraj Sirivolu,EARTH_SPACE,1,0,0,4,3
+12,7,Dulles B,33,Veeraj Sirivolu,ENERGY,0,0,0,0,2
+12,7,Dulles B,33,Veeraj Sirivolu,MATH,0,0,0,0,3
+12,7,Dulles B,33,Veeraj Sirivolu,PHYSICS,1,0,0,4,3
+13,6,Dulles A,24,Aastik Bhattacharjee,BIOLOGY,0,0,0,0,4
+13,6,Dulles A,24,Aastik Bhattacharjee,CHEMISTRY,0,0,0,0,4
+13,6,Dulles A,24,Aastik Bhattacharjee,EARTH_SPACE,2,1,0,4,4
+13,6,Dulles A,24,Aastik Bhattacharjee,ENERGY,1,0,0,4,3
+13,6,Dulles A,24,Aastik Bhattacharjee,MATH,0,0,0,0,4
+13,6,Dulles A,24,Aastik Bhattacharjee,PHYSICS,0,0,0,0,4
+13,6,Dulles A,25,Arnav Doshi,BIOLOGY,0,0,0,0,4
+13,6,Dulles A,25,Arnav Doshi,CHEMISTRY,0,0,0,0,4
+13,6,Dulles A,25,Arnav Doshi,EARTH_SPACE,0,0,0,0,4
+13,6,Dulles A,25,Arnav Doshi,ENERGY,0,0,0,0,3
+13,6,Dulles A,25,Arnav Doshi,MATH,2,1,0,4,4
+13,6,Dulles A,25,Arnav Doshi,PHYSICS,1,0,0,4,4
+13,6,Dulles A,26,Ronuk Gadamsetty,BIOLOGY,3,0,0,12,4
+13,6,Dulles A,26,Ronuk Gadamsetty,CHEMISTRY,0,0,0,0,4
+13,6,Dulles A,26,Ronuk Gadamsetty,EARTH_SPACE,0,0,0,0,4
+13,6,Dulles A,26,Ronuk Gadamsetty,ENERGY,1,0,0,4,3
+13,6,Dulles A,26,Ronuk Gadamsetty,MATH,0,0,0,0,4
+13,6,Dulles A,26,Ronuk Gadamsetty,PHYSICS,1,0,0,4,4
+13,6,Dulles A,27,Shivansh Shukla,BIOLOGY,0,0,0,0,4
+13,6,Dulles A,27,Shivansh Shukla,CHEMISTRY,0,0,0,0,4
+13,6,Dulles A,27,Shivansh Shukla,EARTH_SPACE,0,0,0,0,4
+13,6,Dulles A,27,Shivansh Shukla,ENERGY,0,0,0,0,3
+13,6,Dulles A,27,Shivansh Shukla,MATH,0,0,0,0,4
+13,6,Dulles A,27,Shivansh Shukla,PHYSICS,1,0,0,4,4
+13,10,Lubbock A,44,Hansong Zuo,BIOLOGY,0,0,0,0,4
+13,10,Lubbock A,44,Hansong Zuo,CHEMISTRY,0,0,0,0,4
+13,10,Lubbock A,44,Hansong Zuo,EARTH_SPACE,1,0,0,4,4
+13,10,Lubbock A,44,Hansong Zuo,ENERGY,0,0,0,0,3
+13,10,Lubbock A,44,Hansong Zuo,MATH,0,0,0,0,4
+13,10,Lubbock A,44,Hansong Zuo,PHYSICS,0,0,0,0,4
+13,10,Lubbock A,45,Lishan Prado,BIOLOGY,0,0,0,0,4
+13,10,Lubbock A,45,Lishan Prado,CHEMISTRY,2,2,0,0,4
+13,10,Lubbock A,45,Lishan Prado,EARTH_SPACE,0,0,0,0,4
+13,10,Lubbock A,45,Lishan Prado,ENERGY,0,0,0,0,3
+13,10,Lubbock A,45,Lishan Prado,MATH,2,0,0,8,4
+13,10,Lubbock A,45,Lishan Prado,PHYSICS,1,1,0,0,4
+13,10,Lubbock A,46,Raaghav Nandana,BIOLOGY,1,0,0,4,4
+13,10,Lubbock A,46,Raaghav Nandana,CHEMISTRY,0,0,0,0,4
+13,10,Lubbock A,46,Raaghav Nandana,EARTH_SPACE,0,0,0,0,4
+13,10,Lubbock A,46,Raaghav Nandana,ENERGY,0,0,0,0,3
+13,10,Lubbock A,46,Raaghav Nandana,MATH,0,0,0,0,4
+13,10,Lubbock A,46,Raaghav Nandana,PHYSICS,0,0,0,0,4
+13,10,Lubbock A,47,Seonho Choi,BIOLOGY,0,0,0,0,4
+13,10,Lubbock A,47,Seonho Choi,CHEMISTRY,0,0,0,0,4
+13,10,Lubbock A,47,Seonho Choi,EARTH_SPACE,1,0,0,4,4
+13,10,Lubbock A,47,Seonho Choi,ENERGY,0,0,0,0,3
+13,10,Lubbock A,47,Seonho Choi,MATH,0,0,0,0,4
+13,10,Lubbock A,47,Seonho Choi,PHYSICS,0,0,0,0,4
+14,9,Lexington,39,Aarin Mugundu,BIOLOGY,0,0,0,0,4
+14,9,Lexington,39,Aarin Mugundu,CHEMISTRY,1,0,0,4,4
+14,9,Lexington,39,Aarin Mugundu,EARTH_SPACE,0,0,0,0,4
+14,9,Lexington,39,Aarin Mugundu,ENERGY,0,0,0,0,3
+14,9,Lexington,39,Aarin Mugundu,MATH,0,0,0,0,3
+14,9,Lexington,39,Aarin Mugundu,PHYSICS,0,0,0,0,4
+14,9,Lexington,40,Adam Ge,BIOLOGY,0,0,0,0,4
+14,9,Lexington,40,Adam Ge,CHEMISTRY,0,0,0,0,4
+14,9,Lexington,40,Adam Ge,EARTH_SPACE,0,0,0,0,4
+14,9,Lexington,40,Adam Ge,ENERGY,0,0,0,0,3
+14,9,Lexington,40,Adam Ge,MATH,1,1,0,0,3
+14,9,Lexington,40,Adam Ge,PHYSICS,1,0,0,4,4
+14,9,Lexington,41,Akshay Rao,BIOLOGY,0,0,0,0,4
+14,9,Lexington,41,Akshay Rao,CHEMISTRY,0,0,0,0,4
+14,9,Lexington,41,Akshay Rao,EARTH_SPACE,2,2,0,0,4
+14,9,Lexington,41,Akshay Rao,ENERGY,2,0,0,8,3
+14,9,Lexington,41,Akshay Rao,MATH,0,0,0,0,3
+14,9,Lexington,41,Akshay Rao,PHYSICS,3,0,0,12,4
+14,9,Lexington,43,Simon Zhang,BIOLOGY,3,0,0,12,4
+14,9,Lexington,43,Simon Zhang,CHEMISTRY,1,1,0,0,4
+14,9,Lexington,43,Simon Zhang,EARTH_SPACE,0,0,0,0,4
+14,9,Lexington,43,Simon Zhang,ENERGY,1,0,0,4,3
+14,9,Lexington,43,Simon Zhang,MATH,0,0,0,0,3
+14,9,Lexington,43,Simon Zhang,PHYSICS,0,0,0,0,4
+14,13,Strake Jesuit,57,Andrew Smith,BIOLOGY,0,0,0,0,2
+14,13,Strake Jesuit,57,Andrew Smith,CHEMISTRY,0,0,0,0,2
+14,13,Strake Jesuit,57,Andrew Smith,EARTH_SPACE,0,0,0,0,2
+14,13,Strake Jesuit,57,Andrew Smith,ENERGY,0,0,0,0,2
+14,13,Strake Jesuit,57,Andrew Smith,MATH,0,0,0,0,2
+14,13,Strake Jesuit,57,Andrew Smith,PHYSICS,0,0,0,0,2
+14,13,Strake Jesuit,58,Jeffrey Liu,BIOLOGY,0,0,0,0,4
+14,13,Strake Jesuit,58,Jeffrey Liu,CHEMISTRY,0,0,0,0,4
+14,13,Strake Jesuit,58,Jeffrey Liu,EARTH_SPACE,0,0,0,0,4
+14,13,Strake Jesuit,58,Jeffrey Liu,ENERGY,0,0,0,0,3
+14,13,Strake Jesuit,58,Jeffrey Liu,MATH,0,0,0,0,3
+14,13,Strake Jesuit,58,Jeffrey Liu,PHYSICS,0,0,0,0,4
+14,13,Strake Jesuit,59,Logan Wang,BIOLOGY,0,0,0,0,4
+14,13,Strake Jesuit,59,Logan Wang,CHEMISTRY,1,0,0,4,4
+14,13,Strake Jesuit,59,Logan Wang,EARTH_SPACE,2,0,0,8,4
+14,13,Strake Jesuit,59,Logan Wang,ENERGY,0,0,0,0,3
+14,13,Strake Jesuit,59,Logan Wang,MATH,2,0,0,8,3
+14,13,Strake Jesuit,59,Logan Wang,PHYSICS,0,0,0,0,4
+14,13,Strake Jesuit,60,Sean Boyle,BIOLOGY,0,0,0,0,4
+14,13,Strake Jesuit,60,Sean Boyle,CHEMISTRY,0,0,0,0,4
+14,13,Strake Jesuit,60,Sean Boyle,EARTH_SPACE,0,0,0,0,4
+14,13,Strake Jesuit,60,Sean Boyle,ENERGY,0,0,0,0,3
+14,13,Strake Jesuit,60,Sean Boyle,MATH,0,0,0,0,3
+14,13,Strake Jesuit,60,Sean Boyle,PHYSICS,0,0,0,0,4
+14,13,Strake Jesuit,61,Sebastian Leyton,BIOLOGY,0,0,0,0,2
+14,13,Strake Jesuit,61,Sebastian Leyton,CHEMISTRY,0,0,0,0,2
+14,13,Strake Jesuit,61,Sebastian Leyton,EARTH_SPACE,0,0,0,0,2
+14,13,Strake Jesuit,61,Sebastian Leyton,ENERGY,0,0,0,0,1
+14,13,Strake Jesuit,61,Sebastian Leyton,MATH,0,0,0,0,1
+14,13,Strake Jesuit,61,Sebastian Leyton,PHYSICS,0,0,0,0,2
 15,1,BASIS Pflugerville,1,Aahana Hampapur,BIOLOGY,0,0,0,0,2
 15,1,BASIS Pflugerville,1,Aahana Hampapur,CHEMISTRY,0,0,0,0,2
 15,1,BASIS Pflugerville,1,Aahana Hampapur,EARTH_SPACE,0,0,0,0,2
@@ -707,30 +707,30 @@ game_id,team_id,team_name,player_id,player_name,category,tossups_correct,tossups
 15,1,BASIS Pflugerville,5,Tanush Chittem,ENERGY,1,0,0,4,3
 15,1,BASIS Pflugerville,5,Tanush Chittem,MATH,0,0,0,0,4
 15,1,BASIS Pflugerville,5,Tanush Chittem,PHYSICS,0,0,0,0,4
-15,11,Lubbock B,44,Aditya Ramkumar,BIOLOGY,2,0,0,8,4
-15,11,Lubbock B,44,Aditya Ramkumar,CHEMISTRY,3,0,0,12,4
-15,11,Lubbock B,44,Aditya Ramkumar,EARTH_SPACE,2,0,0,8,4
-15,11,Lubbock B,44,Aditya Ramkumar,ENERGY,0,0,0,0,3
-15,11,Lubbock B,44,Aditya Ramkumar,MATH,0,1,0,-4,4
-15,11,Lubbock B,44,Aditya Ramkumar,PHYSICS,2,1,0,4,4
-15,11,Lubbock B,45,Eric Chen,BIOLOGY,0,0,0,0,4
-15,11,Lubbock B,45,Eric Chen,CHEMISTRY,0,0,0,0,4
-15,11,Lubbock B,45,Eric Chen,EARTH_SPACE,0,0,0,0,4
-15,11,Lubbock B,45,Eric Chen,ENERGY,0,0,0,0,3
-15,11,Lubbock B,45,Eric Chen,MATH,3,0,0,12,4
-15,11,Lubbock B,45,Eric Chen,PHYSICS,0,0,0,0,4
-15,11,Lubbock B,47,Nathan Herrera,BIOLOGY,0,0,0,0,4
-15,11,Lubbock B,47,Nathan Herrera,CHEMISTRY,0,0,0,0,4
-15,11,Lubbock B,47,Nathan Herrera,EARTH_SPACE,0,1,0,-4,4
-15,11,Lubbock B,47,Nathan Herrera,ENERGY,0,0,0,0,3
-15,11,Lubbock B,47,Nathan Herrera,MATH,0,0,0,0,4
-15,11,Lubbock B,47,Nathan Herrera,PHYSICS,0,0,0,0,4
-15,11,Lubbock B,48,Ryan Phisitkul,BIOLOGY,1,0,0,4,4
-15,11,Lubbock B,48,Ryan Phisitkul,CHEMISTRY,0,0,0,0,4
-15,11,Lubbock B,48,Ryan Phisitkul,EARTH_SPACE,0,0,0,0,4
-15,11,Lubbock B,48,Ryan Phisitkul,ENERGY,0,0,0,0,3
-15,11,Lubbock B,48,Ryan Phisitkul,MATH,0,0,0,0,4
-15,11,Lubbock B,48,Ryan Phisitkul,PHYSICS,0,0,0,0,4
+15,11,Lubbock B,48,Aditya Ramkumar,BIOLOGY,2,0,0,8,4
+15,11,Lubbock B,48,Aditya Ramkumar,CHEMISTRY,3,0,0,12,4
+15,11,Lubbock B,48,Aditya Ramkumar,EARTH_SPACE,2,0,0,8,4
+15,11,Lubbock B,48,Aditya Ramkumar,ENERGY,0,0,0,0,3
+15,11,Lubbock B,48,Aditya Ramkumar,MATH,0,1,0,-4,4
+15,11,Lubbock B,48,Aditya Ramkumar,PHYSICS,2,1,0,4,4
+15,11,Lubbock B,49,Eric Chen,BIOLOGY,0,0,0,0,4
+15,11,Lubbock B,49,Eric Chen,CHEMISTRY,0,0,0,0,4
+15,11,Lubbock B,49,Eric Chen,EARTH_SPACE,0,0,0,0,4
+15,11,Lubbock B,49,Eric Chen,ENERGY,0,0,0,0,3
+15,11,Lubbock B,49,Eric Chen,MATH,3,0,0,12,4
+15,11,Lubbock B,49,Eric Chen,PHYSICS,0,0,0,0,4
+15,11,Lubbock B,51,Nathan Herrera,BIOLOGY,0,0,0,0,4
+15,11,Lubbock B,51,Nathan Herrera,CHEMISTRY,0,0,0,0,4
+15,11,Lubbock B,51,Nathan Herrera,EARTH_SPACE,0,1,0,-4,4
+15,11,Lubbock B,51,Nathan Herrera,ENERGY,0,0,0,0,3
+15,11,Lubbock B,51,Nathan Herrera,MATH,0,0,0,0,4
+15,11,Lubbock B,51,Nathan Herrera,PHYSICS,0,0,0,0,4
+15,11,Lubbock B,52,Ryan Phisitkul,BIOLOGY,1,0,0,4,4
+15,11,Lubbock B,52,Ryan Phisitkul,CHEMISTRY,0,0,0,0,4
+15,11,Lubbock B,52,Ryan Phisitkul,EARTH_SPACE,0,0,0,0,4
+15,11,Lubbock B,52,Ryan Phisitkul,ENERGY,0,0,0,0,3
+15,11,Lubbock B,52,Ryan Phisitkul,MATH,0,0,0,0,4
+15,11,Lubbock B,52,Ryan Phisitkul,PHYSICS,0,0,0,0,4
 16,2,Clements A,6,Annabelle Xue,BIOLOGY,2,0,0,8,4
 16,2,Clements A,6,Annabelle Xue,CHEMISTRY,0,0,0,0,4
 16,2,Clements A,6,Annabelle Xue,EARTH_SPACE,0,0,0,0,4
@@ -755,30 +755,30 @@ game_id,team_id,team_name,player_id,player_name,category,tossups_correct,tossups
 16,2,Clements A,9,Shreyas Chittoor,ENERGY,0,0,0,0,3
 16,2,Clements A,9,Shreyas Chittoor,MATH,0,0,0,0,3
 16,2,Clements A,9,Shreyas Chittoor,PHYSICS,0,0,0,0,4
-16,12,Miller,49,Arthur Stoecker,BIOLOGY,0,0,0,0,4
-16,12,Miller,49,Arthur Stoecker,CHEMISTRY,0,0,0,0,4
-16,12,Miller,49,Arthur Stoecker,EARTH_SPACE,1,0,0,4,4
-16,12,Miller,49,Arthur Stoecker,ENERGY,0,0,0,0,3
-16,12,Miller,49,Arthur Stoecker,MATH,0,0,0,0,3
-16,12,Miller,49,Arthur Stoecker,PHYSICS,0,0,0,0,4
-16,12,Miller,50,Elainne Sun,BIOLOGY,0,0,0,0,4
-16,12,Miller,50,Elainne Sun,CHEMISTRY,0,0,0,0,4
-16,12,Miller,50,Elainne Sun,EARTH_SPACE,0,0,0,0,4
-16,12,Miller,50,Elainne Sun,ENERGY,0,0,0,0,3
-16,12,Miller,50,Elainne Sun,MATH,0,0,0,0,3
-16,12,Miller,50,Elainne Sun,PHYSICS,0,0,0,0,4
-16,12,Miller,51,Marianne Nguyen,BIOLOGY,1,2,0,-4,4
-16,12,Miller,51,Marianne Nguyen,CHEMISTRY,0,0,0,0,4
-16,12,Miller,51,Marianne Nguyen,EARTH_SPACE,0,0,0,0,4
-16,12,Miller,51,Marianne Nguyen,ENERGY,1,1,0,0,3
-16,12,Miller,51,Marianne Nguyen,MATH,0,0,0,0,3
-16,12,Miller,51,Marianne Nguyen,PHYSICS,0,0,0,0,4
-16,12,Miller,52,Yizhou Huang,BIOLOGY,0,0,0,0,4
-16,12,Miller,52,Yizhou Huang,CHEMISTRY,2,0,0,8,4
-16,12,Miller,52,Yizhou Huang,EARTH_SPACE,0,0,0,0,4
-16,12,Miller,52,Yizhou Huang,ENERGY,0,0,0,0,3
-16,12,Miller,52,Yizhou Huang,MATH,0,1,0,-4,3
-16,12,Miller,52,Yizhou Huang,PHYSICS,0,0,0,0,4
+16,12,Miller,53,Arthur Stoecker,BIOLOGY,0,0,0,0,4
+16,12,Miller,53,Arthur Stoecker,CHEMISTRY,0,0,0,0,4
+16,12,Miller,53,Arthur Stoecker,EARTH_SPACE,1,0,0,4,4
+16,12,Miller,53,Arthur Stoecker,ENERGY,0,0,0,0,3
+16,12,Miller,53,Arthur Stoecker,MATH,0,0,0,0,3
+16,12,Miller,53,Arthur Stoecker,PHYSICS,0,0,0,0,4
+16,12,Miller,54,Elainne Sun,BIOLOGY,0,0,0,0,4
+16,12,Miller,54,Elainne Sun,CHEMISTRY,0,0,0,0,4
+16,12,Miller,54,Elainne Sun,EARTH_SPACE,0,0,0,0,4
+16,12,Miller,54,Elainne Sun,ENERGY,0,0,0,0,3
+16,12,Miller,54,Elainne Sun,MATH,0,0,0,0,3
+16,12,Miller,54,Elainne Sun,PHYSICS,0,0,0,0,4
+16,12,Miller,55,Marianne Nguyen,BIOLOGY,1,2,0,-4,4
+16,12,Miller,55,Marianne Nguyen,CHEMISTRY,0,0,0,0,4
+16,12,Miller,55,Marianne Nguyen,EARTH_SPACE,0,0,0,0,4
+16,12,Miller,55,Marianne Nguyen,ENERGY,1,1,0,0,3
+16,12,Miller,55,Marianne Nguyen,MATH,0,0,0,0,3
+16,12,Miller,55,Marianne Nguyen,PHYSICS,0,0,0,0,4
+16,12,Miller,56,Yizhou Huang,BIOLOGY,0,0,0,0,4
+16,12,Miller,56,Yizhou Huang,CHEMISTRY,2,0,0,8,4
+16,12,Miller,56,Yizhou Huang,EARTH_SPACE,0,0,0,0,4
+16,12,Miller,56,Yizhou Huang,ENERGY,0,0,0,0,3
+16,12,Miller,56,Yizhou Huang,MATH,0,1,0,-4,3
+16,12,Miller,56,Yizhou Huang,PHYSICS,0,0,0,0,4
 17,3,Clements B,10,Andrew Chen,BIOLOGY,0,0,0,0,3
 17,3,Clements B,10,Andrew Chen,CHEMISTRY,0,0,0,0,4
 17,3,Clements B,10,Andrew Chen,EARTH_SPACE,0,0,0,0,3
@@ -803,30 +803,30 @@ game_id,team_id,team_name,player_id,player_name,category,tossups_correct,tossups
 17,3,Clements B,13,Stephen Tang,ENERGY,0,0,0,0,2
 17,3,Clements B,13,Stephen Tang,MATH,0,0,0,0,3
 17,3,Clements B,13,Stephen Tang,PHYSICS,0,0,0,0,3
-17,9,Lexington,35,Aarin Mugundu,BIOLOGY,0,0,0,0,3
-17,9,Lexington,35,Aarin Mugundu,CHEMISTRY,2,1,0,4,4
-17,9,Lexington,35,Aarin Mugundu,EARTH_SPACE,0,0,0,0,3
-17,9,Lexington,35,Aarin Mugundu,ENERGY,1,0,0,4,2
-17,9,Lexington,35,Aarin Mugundu,MATH,0,0,0,0,3
-17,9,Lexington,35,Aarin Mugundu,PHYSICS,0,0,0,0,3
-17,9,Lexington,36,Adam Ge,BIOLOGY,0,0,0,0,3
-17,9,Lexington,36,Adam Ge,CHEMISTRY,0,0,0,0,4
-17,9,Lexington,36,Adam Ge,EARTH_SPACE,0,0,0,0,3
-17,9,Lexington,36,Adam Ge,ENERGY,0,0,0,0,2
-17,9,Lexington,36,Adam Ge,MATH,3,0,0,12,3
-17,9,Lexington,36,Adam Ge,PHYSICS,2,0,0,8,3
-17,9,Lexington,37,Akshay Rao,BIOLOGY,0,0,0,0,3
-17,9,Lexington,37,Akshay Rao,CHEMISTRY,0,0,0,0,4
-17,9,Lexington,37,Akshay Rao,EARTH_SPACE,3,0,0,12,3
-17,9,Lexington,37,Akshay Rao,ENERGY,0,0,0,0,2
-17,9,Lexington,37,Akshay Rao,MATH,0,0,0,0,3
-17,9,Lexington,37,Akshay Rao,PHYSICS,0,0,0,0,3
-17,9,Lexington,39,Simon Zhang,BIOLOGY,2,0,0,8,3
-17,9,Lexington,39,Simon Zhang,CHEMISTRY,0,0,0,0,4
-17,9,Lexington,39,Simon Zhang,EARTH_SPACE,0,0,0,0,3
-17,9,Lexington,39,Simon Zhang,ENERGY,1,0,0,4,2
-17,9,Lexington,39,Simon Zhang,MATH,0,0,0,0,3
-17,9,Lexington,39,Simon Zhang,PHYSICS,0,0,0,0,3
+17,9,Lexington,39,Aarin Mugundu,BIOLOGY,0,0,0,0,3
+17,9,Lexington,39,Aarin Mugundu,CHEMISTRY,2,1,0,4,4
+17,9,Lexington,39,Aarin Mugundu,EARTH_SPACE,0,0,0,0,3
+17,9,Lexington,39,Aarin Mugundu,ENERGY,1,0,0,4,2
+17,9,Lexington,39,Aarin Mugundu,MATH,0,0,0,0,3
+17,9,Lexington,39,Aarin Mugundu,PHYSICS,0,0,0,0,3
+17,9,Lexington,40,Adam Ge,BIOLOGY,0,0,0,0,3
+17,9,Lexington,40,Adam Ge,CHEMISTRY,0,0,0,0,4
+17,9,Lexington,40,Adam Ge,EARTH_SPACE,0,0,0,0,3
+17,9,Lexington,40,Adam Ge,ENERGY,0,0,0,0,2
+17,9,Lexington,40,Adam Ge,MATH,3,0,0,12,3
+17,9,Lexington,40,Adam Ge,PHYSICS,2,0,0,8,3
+17,9,Lexington,41,Akshay Rao,BIOLOGY,0,0,0,0,3
+17,9,Lexington,41,Akshay Rao,CHEMISTRY,0,0,0,0,4
+17,9,Lexington,41,Akshay Rao,EARTH_SPACE,3,0,0,12,3
+17,9,Lexington,41,Akshay Rao,ENERGY,0,0,0,0,2
+17,9,Lexington,41,Akshay Rao,MATH,0,0,0,0,3
+17,9,Lexington,41,Akshay Rao,PHYSICS,0,0,0,0,3
+17,9,Lexington,43,Simon Zhang,BIOLOGY,2,0,0,8,3
+17,9,Lexington,43,Simon Zhang,CHEMISTRY,0,0,0,0,4
+17,9,Lexington,43,Simon Zhang,EARTH_SPACE,0,0,0,0,3
+17,9,Lexington,43,Simon Zhang,ENERGY,1,0,0,4,2
+17,9,Lexington,43,Simon Zhang,MATH,0,0,0,0,3
+17,9,Lexington,43,Simon Zhang,PHYSICS,0,0,0,0,3
 18,4,Clements C,14,Ammar Ashary,BIOLOGY,0,0,0,0,4
 18,4,Clements C,14,Ammar Ashary,CHEMISTRY,0,0,0,0,4
 18,4,Clements C,14,Ammar Ashary,EARTH_SPACE,1,0,0,4,3
@@ -857,174 +857,174 @@ game_id,team_id,team_name,player_id,player_name,category,tossups_correct,tossups
 18,4,Clements C,18,Rian Shankar,ENERGY,0,0,0,0,3
 18,4,Clements C,18,Rian Shankar,MATH,0,0,0,0,3
 18,4,Clements C,18,Rian Shankar,PHYSICS,0,0,0,0,3
-18,10,Lubbock A,40,Hansong Zuo,BIOLOGY,0,0,0,0,4
-18,10,Lubbock A,40,Hansong Zuo,CHEMISTRY,0,0,0,0,4
-18,10,Lubbock A,40,Hansong Zuo,EARTH_SPACE,1,1,0,0,3
-18,10,Lubbock A,40,Hansong Zuo,ENERGY,0,0,0,0,3
-18,10,Lubbock A,40,Hansong Zuo,MATH,0,0,0,0,3
-18,10,Lubbock A,40,Hansong Zuo,PHYSICS,0,1,0,-4,3
-18,10,Lubbock A,41,Lishan Prado,BIOLOGY,0,0,0,0,4
-18,10,Lubbock A,41,Lishan Prado,CHEMISTRY,3,1,0,8,4
-18,10,Lubbock A,41,Lishan Prado,EARTH_SPACE,0,0,0,0,3
-18,10,Lubbock A,41,Lishan Prado,ENERGY,1,0,0,4,3
-18,10,Lubbock A,41,Lishan Prado,MATH,3,0,0,12,3
-18,10,Lubbock A,41,Lishan Prado,PHYSICS,0,0,0,0,3
-18,10,Lubbock A,42,Raaghav Nandana,BIOLOGY,1,0,0,4,4
-18,10,Lubbock A,42,Raaghav Nandana,CHEMISTRY,0,0,0,0,4
-18,10,Lubbock A,42,Raaghav Nandana,EARTH_SPACE,1,0,0,4,3
-18,10,Lubbock A,42,Raaghav Nandana,ENERGY,1,0,0,4,3
-18,10,Lubbock A,42,Raaghav Nandana,MATH,0,0,0,0,3
-18,10,Lubbock A,42,Raaghav Nandana,PHYSICS,0,0,0,0,3
-18,10,Lubbock A,43,Seonho Choi,BIOLOGY,0,0,0,0,4
-18,10,Lubbock A,43,Seonho Choi,CHEMISTRY,0,0,0,0,4
-18,10,Lubbock A,43,Seonho Choi,EARTH_SPACE,0,0,0,0,3
-18,10,Lubbock A,43,Seonho Choi,ENERGY,0,0,0,0,3
-18,10,Lubbock A,43,Seonho Choi,MATH,0,0,0,0,3
-18,10,Lubbock A,43,Seonho Choi,PHYSICS,1,0,0,4,3
-19,5,College Park,19,Saketh Komaragiri,BIOLOGY,2,0,0,8,3
-19,5,College Park,19,Saketh Komaragiri,CHEMISTRY,0,0,0,0,4
-19,5,College Park,19,Saketh Komaragiri,EARTH_SPACE,0,0,0,0,3
-19,5,College Park,19,Saketh Komaragiri,ENERGY,0,0,0,0,2
-19,5,College Park,19,Saketh Komaragiri,MATH,0,0,0,0,3
-19,5,College Park,19,Saketh Komaragiri,PHYSICS,0,0,0,0,3
-19,5,College Park,20,Shaan Patel,BIOLOGY,0,0,0,0,3
-19,5,College Park,20,Shaan Patel,CHEMISTRY,0,0,0,0,4
-19,5,College Park,20,Shaan Patel,EARTH_SPACE,0,1,0,-4,3
-19,5,College Park,20,Shaan Patel,ENERGY,0,0,0,0,2
-19,5,College Park,20,Shaan Patel,MATH,1,1,0,0,3
-19,5,College Park,20,Shaan Patel,PHYSICS,0,0,0,0,3
-19,5,College Park,21,Varun Venkataraman,BIOLOGY,0,0,0,0,3
-19,5,College Park,21,Varun Venkataraman,CHEMISTRY,1,0,0,4,4
-19,5,College Park,21,Varun Venkataraman,EARTH_SPACE,0,0,0,0,3
-19,5,College Park,21,Varun Venkataraman,ENERGY,0,0,0,0,2
-19,5,College Park,21,Varun Venkataraman,MATH,0,0,0,0,3
-19,5,College Park,21,Varun Venkataraman,PHYSICS,0,0,0,0,3
-19,13,Strake Jesuit,53,Andrew Smith,BIOLOGY,0,0,0,0,3
-19,13,Strake Jesuit,53,Andrew Smith,CHEMISTRY,0,0,0,0,4
-19,13,Strake Jesuit,53,Andrew Smith,EARTH_SPACE,1,0,0,4,3
-19,13,Strake Jesuit,53,Andrew Smith,ENERGY,0,0,0,0,2
-19,13,Strake Jesuit,53,Andrew Smith,MATH,0,0,0,0,3
-19,13,Strake Jesuit,53,Andrew Smith,PHYSICS,0,0,0,0,3
-19,13,Strake Jesuit,54,Jeffrey Liu,BIOLOGY,0,0,0,0,1
-19,13,Strake Jesuit,54,Jeffrey Liu,CHEMISTRY,0,0,0,0,2
-19,13,Strake Jesuit,54,Jeffrey Liu,EARTH_SPACE,0,0,0,0,2
-19,13,Strake Jesuit,54,Jeffrey Liu,ENERGY,0,0,0,0,1
-19,13,Strake Jesuit,54,Jeffrey Liu,MATH,0,0,0,0,2
-19,13,Strake Jesuit,54,Jeffrey Liu,PHYSICS,0,0,0,0,2
-19,13,Strake Jesuit,55,Logan Wang,BIOLOGY,1,0,0,4,3
-19,13,Strake Jesuit,55,Logan Wang,CHEMISTRY,1,0,0,4,4
-19,13,Strake Jesuit,55,Logan Wang,EARTH_SPACE,0,0,0,0,3
-19,13,Strake Jesuit,55,Logan Wang,ENERGY,0,0,0,0,2
-19,13,Strake Jesuit,55,Logan Wang,MATH,0,0,0,0,3
-19,13,Strake Jesuit,55,Logan Wang,PHYSICS,1,0,0,4,3
-19,13,Strake Jesuit,56,Sean Boyle,BIOLOGY,0,0,0,0,3
-19,13,Strake Jesuit,56,Sean Boyle,CHEMISTRY,0,0,0,0,4
-19,13,Strake Jesuit,56,Sean Boyle,EARTH_SPACE,1,0,0,4,3
-19,13,Strake Jesuit,56,Sean Boyle,ENERGY,0,0,0,0,2
-19,13,Strake Jesuit,56,Sean Boyle,MATH,0,0,0,0,3
-19,13,Strake Jesuit,56,Sean Boyle,PHYSICS,1,0,0,4,3
-19,13,Strake Jesuit,57,Sebastian Leyton,BIOLOGY,0,0,0,0,2
-19,13,Strake Jesuit,57,Sebastian Leyton,CHEMISTRY,0,0,0,0,2
-19,13,Strake Jesuit,57,Sebastian Leyton,EARTH_SPACE,0,0,0,0,1
-19,13,Strake Jesuit,57,Sebastian Leyton,ENERGY,0,0,0,0,1
-19,13,Strake Jesuit,57,Sebastian Leyton,MATH,1,0,0,4,1
-19,13,Strake Jesuit,57,Sebastian Leyton,PHYSICS,0,0,0,0,1
-20,6,Dulles A,22,Aastik Bhattacharjee,BIOLOGY,0,0,0,0,4
-20,6,Dulles A,22,Aastik Bhattacharjee,CHEMISTRY,0,0,0,0,4
-20,6,Dulles A,22,Aastik Bhattacharjee,EARTH_SPACE,3,1,0,8,4
-20,6,Dulles A,22,Aastik Bhattacharjee,ENERGY,0,0,0,0,3
-20,6,Dulles A,22,Aastik Bhattacharjee,MATH,0,0,0,0,4
-20,6,Dulles A,22,Aastik Bhattacharjee,PHYSICS,0,0,0,0,4
-20,6,Dulles A,23,Arnav Doshi,BIOLOGY,0,0,0,0,4
-20,6,Dulles A,23,Arnav Doshi,CHEMISTRY,1,1,0,0,4
-20,6,Dulles A,23,Arnav Doshi,EARTH_SPACE,0,0,0,0,4
-20,6,Dulles A,23,Arnav Doshi,ENERGY,0,0,0,0,3
-20,6,Dulles A,23,Arnav Doshi,MATH,3,0,0,12,4
-20,6,Dulles A,23,Arnav Doshi,PHYSICS,1,1,0,0,4
-20,6,Dulles A,24,Ronuk Gadamsetty,BIOLOGY,4,0,0,16,4
-20,6,Dulles A,24,Ronuk Gadamsetty,CHEMISTRY,0,0,0,0,4
-20,6,Dulles A,24,Ronuk Gadamsetty,EARTH_SPACE,0,0,0,0,4
-20,6,Dulles A,24,Ronuk Gadamsetty,ENERGY,1,0,0,4,3
-20,6,Dulles A,24,Ronuk Gadamsetty,MATH,0,0,0,0,4
-20,6,Dulles A,24,Ronuk Gadamsetty,PHYSICS,1,0,0,4,4
-20,6,Dulles A,26,Shruthi Ramkumar,BIOLOGY,0,0,0,0,4
-20,6,Dulles A,26,Shruthi Ramkumar,CHEMISTRY,0,0,0,0,4
-20,6,Dulles A,26,Shruthi Ramkumar,EARTH_SPACE,0,0,0,0,4
-20,6,Dulles A,26,Shruthi Ramkumar,ENERGY,0,0,0,0,3
-20,6,Dulles A,26,Shruthi Ramkumar,MATH,0,0,0,0,4
-20,6,Dulles A,26,Shruthi Ramkumar,PHYSICS,0,0,0,0,4
-20,14,Tompkins,58,Aadi Dhagat,BIOLOGY,0,0,0,0,4
-20,14,Tompkins,58,Aadi Dhagat,CHEMISTRY,0,0,0,0,4
-20,14,Tompkins,58,Aadi Dhagat,EARTH_SPACE,1,0,0,4,4
-20,14,Tompkins,58,Aadi Dhagat,ENERGY,0,0,0,0,3
-20,14,Tompkins,58,Aadi Dhagat,MATH,0,0,0,0,4
-20,14,Tompkins,58,Aadi Dhagat,PHYSICS,0,0,0,0,4
-20,14,Tompkins,59,Harry Liu,BIOLOGY,0,0,0,0,4
-20,14,Tompkins,59,Harry Liu,CHEMISTRY,0,0,0,0,4
-20,14,Tompkins,59,Harry Liu,EARTH_SPACE,0,0,0,0,4
-20,14,Tompkins,59,Harry Liu,ENERGY,0,0,0,0,3
-20,14,Tompkins,59,Harry Liu,MATH,0,0,0,0,4
-20,14,Tompkins,59,Harry Liu,PHYSICS,0,0,0,0,4
-20,14,Tompkins,60,Hemachandra Myneni,BIOLOGY,0,0,0,0,4
-20,14,Tompkins,60,Hemachandra Myneni,CHEMISTRY,2,0,0,8,4
-20,14,Tompkins,60,Hemachandra Myneni,EARTH_SPACE,0,0,0,0,4
-20,14,Tompkins,60,Hemachandra Myneni,ENERGY,0,0,0,0,3
-20,14,Tompkins,60,Hemachandra Myneni,MATH,0,0,0,0,4
-20,14,Tompkins,60,Hemachandra Myneni,PHYSICS,2,0,0,8,4
-20,14,Tompkins,61,Nithin Narendra Kumar,BIOLOGY,0,0,0,0,4
-20,14,Tompkins,61,Nithin Narendra Kumar,CHEMISTRY,0,0,0,0,4
-20,14,Tompkins,61,Nithin Narendra Kumar,EARTH_SPACE,0,0,0,0,4
-20,14,Tompkins,61,Nithin Narendra Kumar,ENERGY,2,0,0,8,3
-20,14,Tompkins,61,Nithin Narendra Kumar,MATH,0,0,0,0,4
-20,14,Tompkins,61,Nithin Narendra Kumar,PHYSICS,0,0,0,0,4
-21,7,Dulles B,27,Neel Singal,BIOLOGY,0,0,0,0,4
-21,7,Dulles B,27,Neel Singal,CHEMISTRY,0,0,0,0,4
-21,7,Dulles B,27,Neel Singal,EARTH_SPACE,0,0,0,0,4
-21,7,Dulles B,27,Neel Singal,ENERGY,0,0,0,0,3
-21,7,Dulles B,27,Neel Singal,MATH,0,0,0,0,3
-21,7,Dulles B,27,Neel Singal,PHYSICS,0,0,0,0,4
-21,7,Dulles B,28,Soham Mittal,BIOLOGY,0,0,0,0,4
-21,7,Dulles B,28,Soham Mittal,CHEMISTRY,0,0,0,0,4
-21,7,Dulles B,28,Soham Mittal,EARTH_SPACE,0,0,0,0,4
-21,7,Dulles B,28,Soham Mittal,ENERGY,0,0,0,0,3
-21,7,Dulles B,28,Soham Mittal,MATH,0,0,0,0,3
-21,7,Dulles B,28,Soham Mittal,PHYSICS,0,0,0,0,4
-21,7,Dulles B,29,Svar Koka,BIOLOGY,0,0,0,0,4
-21,7,Dulles B,29,Svar Koka,CHEMISTRY,0,0,0,0,4
-21,7,Dulles B,29,Svar Koka,EARTH_SPACE,1,0,0,4,4
-21,7,Dulles B,29,Svar Koka,ENERGY,0,0,0,0,3
-21,7,Dulles B,29,Svar Koka,MATH,1,0,0,4,3
-21,7,Dulles B,29,Svar Koka,PHYSICS,0,0,0,0,4
-21,7,Dulles B,30,Veeraj Sirivolu,BIOLOGY,1,0,0,4,4
-21,7,Dulles B,30,Veeraj Sirivolu,CHEMISTRY,2,2,0,0,4
-21,7,Dulles B,30,Veeraj Sirivolu,EARTH_SPACE,1,0,0,4,4
-21,7,Dulles B,30,Veeraj Sirivolu,ENERGY,0,0,0,0,3
-21,7,Dulles B,30,Veeraj Sirivolu,MATH,0,0,0,0,3
-21,7,Dulles B,30,Veeraj Sirivolu,PHYSICS,0,0,0,0,4
-21,8,Elkins,31,Anirudh Mohan,BIOLOGY,0,0,0,0,4
-21,8,Elkins,31,Anirudh Mohan,CHEMISTRY,0,0,0,0,4
-21,8,Elkins,31,Anirudh Mohan,EARTH_SPACE,0,0,0,0,4
-21,8,Elkins,31,Anirudh Mohan,ENERGY,1,0,0,4,3
-21,8,Elkins,31,Anirudh Mohan,MATH,0,0,0,0,3
-21,8,Elkins,31,Anirudh Mohan,PHYSICS,0,0,0,0,4
-21,8,Elkins,32,Eashan Shetty,BIOLOGY,0,0,0,0,4
-21,8,Elkins,32,Eashan Shetty,CHEMISTRY,0,0,0,0,4
-21,8,Elkins,32,Eashan Shetty,EARTH_SPACE,1,0,0,4,4
-21,8,Elkins,32,Eashan Shetty,ENERGY,1,0,0,4,3
-21,8,Elkins,32,Eashan Shetty,MATH,0,0,0,0,3
-21,8,Elkins,32,Eashan Shetty,PHYSICS,0,0,0,0,4
-21,8,Elkins,33,Krithik Manoharan,BIOLOGY,0,0,0,0,4
-21,8,Elkins,33,Krithik Manoharan,CHEMISTRY,0,0,0,0,4
-21,8,Elkins,33,Krithik Manoharan,EARTH_SPACE,0,0,0,0,4
-21,8,Elkins,33,Krithik Manoharan,ENERGY,0,0,0,0,3
-21,8,Elkins,33,Krithik Manoharan,MATH,2,0,0,8,3
-21,8,Elkins,33,Krithik Manoharan,PHYSICS,3,0,0,12,4
-21,8,Elkins,34,Varrun Athis Rajh,BIOLOGY,3,0,0,12,4
-21,8,Elkins,34,Varrun Athis Rajh,CHEMISTRY,0,1,0,-4,4
-21,8,Elkins,34,Varrun Athis Rajh,EARTH_SPACE,0,0,0,0,4
-21,8,Elkins,34,Varrun Athis Rajh,ENERGY,1,0,0,4,3
-21,8,Elkins,34,Varrun Athis Rajh,MATH,0,0,0,0,3
-21,8,Elkins,34,Varrun Athis Rajh,PHYSICS,0,0,0,0,4
+18,10,Lubbock A,44,Hansong Zuo,BIOLOGY,0,0,0,0,4
+18,10,Lubbock A,44,Hansong Zuo,CHEMISTRY,0,0,0,0,4
+18,10,Lubbock A,44,Hansong Zuo,EARTH_SPACE,1,1,0,0,3
+18,10,Lubbock A,44,Hansong Zuo,ENERGY,0,0,0,0,3
+18,10,Lubbock A,44,Hansong Zuo,MATH,0,0,0,0,3
+18,10,Lubbock A,44,Hansong Zuo,PHYSICS,0,1,0,-4,3
+18,10,Lubbock A,45,Lishan Prado,BIOLOGY,0,0,0,0,4
+18,10,Lubbock A,45,Lishan Prado,CHEMISTRY,3,1,0,8,4
+18,10,Lubbock A,45,Lishan Prado,EARTH_SPACE,0,0,0,0,3
+18,10,Lubbock A,45,Lishan Prado,ENERGY,1,0,0,4,3
+18,10,Lubbock A,45,Lishan Prado,MATH,3,0,0,12,3
+18,10,Lubbock A,45,Lishan Prado,PHYSICS,0,0,0,0,3
+18,10,Lubbock A,46,Raaghav Nandana,BIOLOGY,1,0,0,4,4
+18,10,Lubbock A,46,Raaghav Nandana,CHEMISTRY,0,0,0,0,4
+18,10,Lubbock A,46,Raaghav Nandana,EARTH_SPACE,1,0,0,4,3
+18,10,Lubbock A,46,Raaghav Nandana,ENERGY,1,0,0,4,3
+18,10,Lubbock A,46,Raaghav Nandana,MATH,0,0,0,0,3
+18,10,Lubbock A,46,Raaghav Nandana,PHYSICS,0,0,0,0,3
+18,10,Lubbock A,47,Seonho Choi,BIOLOGY,0,0,0,0,4
+18,10,Lubbock A,47,Seonho Choi,CHEMISTRY,0,0,0,0,4
+18,10,Lubbock A,47,Seonho Choi,EARTH_SPACE,0,0,0,0,3
+18,10,Lubbock A,47,Seonho Choi,ENERGY,0,0,0,0,3
+18,10,Lubbock A,47,Seonho Choi,MATH,0,0,0,0,3
+18,10,Lubbock A,47,Seonho Choi,PHYSICS,1,0,0,4,3
+19,5,College Park,20,Saketh Komaragiri,BIOLOGY,2,0,0,8,3
+19,5,College Park,20,Saketh Komaragiri,CHEMISTRY,0,0,0,0,4
+19,5,College Park,20,Saketh Komaragiri,EARTH_SPACE,0,0,0,0,3
+19,5,College Park,20,Saketh Komaragiri,ENERGY,0,0,0,0,2
+19,5,College Park,20,Saketh Komaragiri,MATH,0,0,0,0,3
+19,5,College Park,20,Saketh Komaragiri,PHYSICS,0,0,0,0,3
+19,5,College Park,21,Shaan Patel,BIOLOGY,0,0,0,0,3
+19,5,College Park,21,Shaan Patel,CHEMISTRY,0,0,0,0,4
+19,5,College Park,21,Shaan Patel,EARTH_SPACE,0,1,0,-4,3
+19,5,College Park,21,Shaan Patel,ENERGY,0,0,0,0,2
+19,5,College Park,21,Shaan Patel,MATH,1,1,0,0,3
+19,5,College Park,21,Shaan Patel,PHYSICS,0,0,0,0,3
+19,5,College Park,23,Varun Venkataraman,BIOLOGY,0,0,0,0,3
+19,5,College Park,23,Varun Venkataraman,CHEMISTRY,1,0,0,4,4
+19,5,College Park,23,Varun Venkataraman,EARTH_SPACE,0,0,0,0,3
+19,5,College Park,23,Varun Venkataraman,ENERGY,0,0,0,0,2
+19,5,College Park,23,Varun Venkataraman,MATH,0,0,0,0,3
+19,5,College Park,23,Varun Venkataraman,PHYSICS,0,0,0,0,3
+19,13,Strake Jesuit,57,Andrew Smith,BIOLOGY,0,0,0,0,3
+19,13,Strake Jesuit,57,Andrew Smith,CHEMISTRY,0,0,0,0,4
+19,13,Strake Jesuit,57,Andrew Smith,EARTH_SPACE,1,0,0,4,3
+19,13,Strake Jesuit,57,Andrew Smith,ENERGY,0,0,0,0,2
+19,13,Strake Jesuit,57,Andrew Smith,MATH,0,0,0,0,3
+19,13,Strake Jesuit,57,Andrew Smith,PHYSICS,0,0,0,0,3
+19,13,Strake Jesuit,58,Jeffrey Liu,BIOLOGY,0,0,0,0,1
+19,13,Strake Jesuit,58,Jeffrey Liu,CHEMISTRY,0,0,0,0,2
+19,13,Strake Jesuit,58,Jeffrey Liu,EARTH_SPACE,0,0,0,0,2
+19,13,Strake Jesuit,58,Jeffrey Liu,ENERGY,0,0,0,0,1
+19,13,Strake Jesuit,58,Jeffrey Liu,MATH,0,0,0,0,2
+19,13,Strake Jesuit,58,Jeffrey Liu,PHYSICS,0,0,0,0,2
+19,13,Strake Jesuit,59,Logan Wang,BIOLOGY,1,0,0,4,3
+19,13,Strake Jesuit,59,Logan Wang,CHEMISTRY,1,0,0,4,4
+19,13,Strake Jesuit,59,Logan Wang,EARTH_SPACE,0,0,0,0,3
+19,13,Strake Jesuit,59,Logan Wang,ENERGY,0,0,0,0,2
+19,13,Strake Jesuit,59,Logan Wang,MATH,0,0,0,0,3
+19,13,Strake Jesuit,59,Logan Wang,PHYSICS,1,0,0,4,3
+19,13,Strake Jesuit,60,Sean Boyle,BIOLOGY,0,0,0,0,3
+19,13,Strake Jesuit,60,Sean Boyle,CHEMISTRY,0,0,0,0,4
+19,13,Strake Jesuit,60,Sean Boyle,EARTH_SPACE,1,0,0,4,3
+19,13,Strake Jesuit,60,Sean Boyle,ENERGY,0,0,0,0,2
+19,13,Strake Jesuit,60,Sean Boyle,MATH,0,0,0,0,3
+19,13,Strake Jesuit,60,Sean Boyle,PHYSICS,1,0,0,4,3
+19,13,Strake Jesuit,61,Sebastian Leyton,BIOLOGY,0,0,0,0,2
+19,13,Strake Jesuit,61,Sebastian Leyton,CHEMISTRY,0,0,0,0,2
+19,13,Strake Jesuit,61,Sebastian Leyton,EARTH_SPACE,0,0,0,0,1
+19,13,Strake Jesuit,61,Sebastian Leyton,ENERGY,0,0,0,0,1
+19,13,Strake Jesuit,61,Sebastian Leyton,MATH,1,0,0,4,1
+19,13,Strake Jesuit,61,Sebastian Leyton,PHYSICS,0,0,0,0,1
+20,6,Dulles A,24,Aastik Bhattacharjee,BIOLOGY,0,0,0,0,4
+20,6,Dulles A,24,Aastik Bhattacharjee,CHEMISTRY,0,0,0,0,4
+20,6,Dulles A,24,Aastik Bhattacharjee,EARTH_SPACE,3,1,0,8,4
+20,6,Dulles A,24,Aastik Bhattacharjee,ENERGY,0,0,0,0,3
+20,6,Dulles A,24,Aastik Bhattacharjee,MATH,0,0,0,0,4
+20,6,Dulles A,24,Aastik Bhattacharjee,PHYSICS,0,0,0,0,4
+20,6,Dulles A,25,Arnav Doshi,BIOLOGY,0,0,0,0,4
+20,6,Dulles A,25,Arnav Doshi,CHEMISTRY,1,1,0,0,4
+20,6,Dulles A,25,Arnav Doshi,EARTH_SPACE,0,0,0,0,4
+20,6,Dulles A,25,Arnav Doshi,ENERGY,0,0,0,0,3
+20,6,Dulles A,25,Arnav Doshi,MATH,3,0,0,12,4
+20,6,Dulles A,25,Arnav Doshi,PHYSICS,1,1,0,0,4
+20,6,Dulles A,26,Ronuk Gadamsetty,BIOLOGY,4,0,0,16,4
+20,6,Dulles A,26,Ronuk Gadamsetty,CHEMISTRY,0,0,0,0,4
+20,6,Dulles A,26,Ronuk Gadamsetty,EARTH_SPACE,0,0,0,0,4
+20,6,Dulles A,26,Ronuk Gadamsetty,ENERGY,1,0,0,4,3
+20,6,Dulles A,26,Ronuk Gadamsetty,MATH,0,0,0,0,4
+20,6,Dulles A,26,Ronuk Gadamsetty,PHYSICS,1,0,0,4,4
+20,6,Dulles A,28,Shruthi Ramkumar,BIOLOGY,0,0,0,0,4
+20,6,Dulles A,28,Shruthi Ramkumar,CHEMISTRY,0,0,0,0,4
+20,6,Dulles A,28,Shruthi Ramkumar,EARTH_SPACE,0,0,0,0,4
+20,6,Dulles A,28,Shruthi Ramkumar,ENERGY,0,0,0,0,3
+20,6,Dulles A,28,Shruthi Ramkumar,MATH,0,0,0,0,4
+20,6,Dulles A,28,Shruthi Ramkumar,PHYSICS,0,0,0,0,4
+20,14,Tompkins,62,Aadi Dhagat,BIOLOGY,0,0,0,0,4
+20,14,Tompkins,62,Aadi Dhagat,CHEMISTRY,0,0,0,0,4
+20,14,Tompkins,62,Aadi Dhagat,EARTH_SPACE,1,0,0,4,4
+20,14,Tompkins,62,Aadi Dhagat,ENERGY,0,0,0,0,3
+20,14,Tompkins,62,Aadi Dhagat,MATH,0,0,0,0,4
+20,14,Tompkins,62,Aadi Dhagat,PHYSICS,0,0,0,0,4
+20,14,Tompkins,63,Harry Liu,BIOLOGY,0,0,0,0,4
+20,14,Tompkins,63,Harry Liu,CHEMISTRY,0,0,0,0,4
+20,14,Tompkins,63,Harry Liu,EARTH_SPACE,0,0,0,0,4
+20,14,Tompkins,63,Harry Liu,ENERGY,0,0,0,0,3
+20,14,Tompkins,63,Harry Liu,MATH,0,0,0,0,4
+20,14,Tompkins,63,Harry Liu,PHYSICS,0,0,0,0,4
+20,14,Tompkins,64,Hemachandra Myneni,BIOLOGY,0,0,0,0,4
+20,14,Tompkins,64,Hemachandra Myneni,CHEMISTRY,2,0,0,8,4
+20,14,Tompkins,64,Hemachandra Myneni,EARTH_SPACE,0,0,0,0,4
+20,14,Tompkins,64,Hemachandra Myneni,ENERGY,0,0,0,0,3
+20,14,Tompkins,64,Hemachandra Myneni,MATH,0,0,0,0,4
+20,14,Tompkins,64,Hemachandra Myneni,PHYSICS,2,0,0,8,4
+20,14,Tompkins,65,Nithin Narendra Kumar,BIOLOGY,0,0,0,0,4
+20,14,Tompkins,65,Nithin Narendra Kumar,CHEMISTRY,0,0,0,0,4
+20,14,Tompkins,65,Nithin Narendra Kumar,EARTH_SPACE,0,0,0,0,4
+20,14,Tompkins,65,Nithin Narendra Kumar,ENERGY,2,0,0,8,3
+20,14,Tompkins,65,Nithin Narendra Kumar,MATH,0,0,0,0,4
+20,14,Tompkins,65,Nithin Narendra Kumar,PHYSICS,0,0,0,0,4
+21,7,Dulles B,30,Neel Singal,BIOLOGY,0,0,0,0,4
+21,7,Dulles B,30,Neel Singal,CHEMISTRY,0,0,0,0,4
+21,7,Dulles B,30,Neel Singal,EARTH_SPACE,0,0,0,0,4
+21,7,Dulles B,30,Neel Singal,ENERGY,0,0,0,0,3
+21,7,Dulles B,30,Neel Singal,MATH,0,0,0,0,3
+21,7,Dulles B,30,Neel Singal,PHYSICS,0,0,0,0,4
+21,7,Dulles B,31,Soham Mittal,BIOLOGY,0,0,0,0,4
+21,7,Dulles B,31,Soham Mittal,CHEMISTRY,0,0,0,0,4
+21,7,Dulles B,31,Soham Mittal,EARTH_SPACE,0,0,0,0,4
+21,7,Dulles B,31,Soham Mittal,ENERGY,0,0,0,0,3
+21,7,Dulles B,31,Soham Mittal,MATH,0,0,0,0,3
+21,7,Dulles B,31,Soham Mittal,PHYSICS,0,0,0,0,4
+21,7,Dulles B,32,Svar Koka,BIOLOGY,0,0,0,0,4
+21,7,Dulles B,32,Svar Koka,CHEMISTRY,0,0,0,0,4
+21,7,Dulles B,32,Svar Koka,EARTH_SPACE,1,0,0,4,4
+21,7,Dulles B,32,Svar Koka,ENERGY,0,0,0,0,3
+21,7,Dulles B,32,Svar Koka,MATH,1,0,0,4,3
+21,7,Dulles B,32,Svar Koka,PHYSICS,0,0,0,0,4
+21,7,Dulles B,33,Veeraj Sirivolu,BIOLOGY,1,0,0,4,4
+21,7,Dulles B,33,Veeraj Sirivolu,CHEMISTRY,2,2,0,0,4
+21,7,Dulles B,33,Veeraj Sirivolu,EARTH_SPACE,1,0,0,4,4
+21,7,Dulles B,33,Veeraj Sirivolu,ENERGY,0,0,0,0,3
+21,7,Dulles B,33,Veeraj Sirivolu,MATH,0,0,0,0,3
+21,7,Dulles B,33,Veeraj Sirivolu,PHYSICS,0,0,0,0,4
+21,8,Elkins,35,Anirudh Mohan,BIOLOGY,0,0,0,0,4
+21,8,Elkins,35,Anirudh Mohan,CHEMISTRY,0,0,0,0,4
+21,8,Elkins,35,Anirudh Mohan,EARTH_SPACE,0,0,0,0,4
+21,8,Elkins,35,Anirudh Mohan,ENERGY,1,0,0,4,3
+21,8,Elkins,35,Anirudh Mohan,MATH,0,0,0,0,3
+21,8,Elkins,35,Anirudh Mohan,PHYSICS,0,0,0,0,4
+21,8,Elkins,36,Eashan Shetty,BIOLOGY,0,0,0,0,4
+21,8,Elkins,36,Eashan Shetty,CHEMISTRY,0,0,0,0,4
+21,8,Elkins,36,Eashan Shetty,EARTH_SPACE,1,0,0,4,4
+21,8,Elkins,36,Eashan Shetty,ENERGY,1,0,0,4,3
+21,8,Elkins,36,Eashan Shetty,MATH,0,0,0,0,3
+21,8,Elkins,36,Eashan Shetty,PHYSICS,0,0,0,0,4
+21,8,Elkins,37,Krithik Manoharan,BIOLOGY,0,0,0,0,4
+21,8,Elkins,37,Krithik Manoharan,CHEMISTRY,0,0,0,0,4
+21,8,Elkins,37,Krithik Manoharan,EARTH_SPACE,0,0,0,0,4
+21,8,Elkins,37,Krithik Manoharan,ENERGY,0,0,0,0,3
+21,8,Elkins,37,Krithik Manoharan,MATH,2,0,0,8,3
+21,8,Elkins,37,Krithik Manoharan,PHYSICS,3,0,0,12,4
+21,8,Elkins,38,Varrun Athis Rajh,BIOLOGY,3,0,0,12,4
+21,8,Elkins,38,Varrun Athis Rajh,CHEMISTRY,0,1,0,-4,4
+21,8,Elkins,38,Varrun Athis Rajh,EARTH_SPACE,0,0,0,0,4
+21,8,Elkins,38,Varrun Athis Rajh,ENERGY,1,0,0,4,3
+21,8,Elkins,38,Varrun Athis Rajh,MATH,0,0,0,0,3
+21,8,Elkins,38,Varrun Athis Rajh,PHYSICS,0,0,0,0,4
 22,1,BASIS Pflugerville,1,Aahana Hampapur,BIOLOGY,0,0,0,0,3
 22,1,BASIS Pflugerville,1,Aahana Hampapur,CHEMISTRY,1,0,0,4,4
 22,1,BASIS Pflugerville,1,Aahana Hampapur,EARTH_SPACE,0,0,0,0,3
@@ -1097,30 +1097,30 @@ game_id,team_id,team_name,player_id,player_name,category,tossups_correct,tossups
 23,2,Clements A,9,Shreyas Chittoor,ENERGY,0,0,0,0,3
 23,2,Clements A,9,Shreyas Chittoor,MATH,0,0,0,0,3
 23,2,Clements A,9,Shreyas Chittoor,PHYSICS,0,0,0,0,4
-23,14,Tompkins,58,Aadi Dhagat,BIOLOGY,0,0,0,0,4
-23,14,Tompkins,58,Aadi Dhagat,CHEMISTRY,0,0,0,0,4
-23,14,Tompkins,58,Aadi Dhagat,EARTH_SPACE,0,0,0,0,3
-23,14,Tompkins,58,Aadi Dhagat,ENERGY,0,0,0,0,3
-23,14,Tompkins,58,Aadi Dhagat,MATH,0,0,0,0,3
-23,14,Tompkins,58,Aadi Dhagat,PHYSICS,0,0,0,0,4
-23,14,Tompkins,59,Harry Liu,BIOLOGY,0,0,0,0,4
-23,14,Tompkins,59,Harry Liu,CHEMISTRY,0,0,0,0,4
-23,14,Tompkins,59,Harry Liu,EARTH_SPACE,0,0,0,0,3
-23,14,Tompkins,59,Harry Liu,ENERGY,0,0,0,0,3
-23,14,Tompkins,59,Harry Liu,MATH,0,0,0,0,3
-23,14,Tompkins,59,Harry Liu,PHYSICS,0,0,0,0,4
-23,14,Tompkins,60,Hemachandra Myneni,BIOLOGY,0,0,0,0,4
-23,14,Tompkins,60,Hemachandra Myneni,CHEMISTRY,1,0,0,4,4
-23,14,Tompkins,60,Hemachandra Myneni,EARTH_SPACE,0,0,0,0,3
-23,14,Tompkins,60,Hemachandra Myneni,ENERGY,0,0,0,0,3
-23,14,Tompkins,60,Hemachandra Myneni,MATH,0,0,0,0,3
-23,14,Tompkins,60,Hemachandra Myneni,PHYSICS,1,0,0,4,4
-23,14,Tompkins,61,Nithin Narendra Kumar,BIOLOGY,2,0,0,8,4
-23,14,Tompkins,61,Nithin Narendra Kumar,CHEMISTRY,0,1,0,-4,4
-23,14,Tompkins,61,Nithin Narendra Kumar,EARTH_SPACE,0,0,0,0,3
-23,14,Tompkins,61,Nithin Narendra Kumar,ENERGY,0,1,0,-4,3
-23,14,Tompkins,61,Nithin Narendra Kumar,MATH,0,0,0,0,3
-23,14,Tompkins,61,Nithin Narendra Kumar,PHYSICS,0,0,0,0,4
+23,14,Tompkins,62,Aadi Dhagat,BIOLOGY,0,0,0,0,4
+23,14,Tompkins,62,Aadi Dhagat,CHEMISTRY,0,0,0,0,4
+23,14,Tompkins,62,Aadi Dhagat,EARTH_SPACE,0,0,0,0,3
+23,14,Tompkins,62,Aadi Dhagat,ENERGY,0,0,0,0,3
+23,14,Tompkins,62,Aadi Dhagat,MATH,0,0,0,0,3
+23,14,Tompkins,62,Aadi Dhagat,PHYSICS,0,0,0,0,4
+23,14,Tompkins,63,Harry Liu,BIOLOGY,0,0,0,0,4
+23,14,Tompkins,63,Harry Liu,CHEMISTRY,0,0,0,0,4
+23,14,Tompkins,63,Harry Liu,EARTH_SPACE,0,0,0,0,3
+23,14,Tompkins,63,Harry Liu,ENERGY,0,0,0,0,3
+23,14,Tompkins,63,Harry Liu,MATH,0,0,0,0,3
+23,14,Tompkins,63,Harry Liu,PHYSICS,0,0,0,0,4
+23,14,Tompkins,64,Hemachandra Myneni,BIOLOGY,0,0,0,0,4
+23,14,Tompkins,64,Hemachandra Myneni,CHEMISTRY,1,0,0,4,4
+23,14,Tompkins,64,Hemachandra Myneni,EARTH_SPACE,0,0,0,0,3
+23,14,Tompkins,64,Hemachandra Myneni,ENERGY,0,0,0,0,3
+23,14,Tompkins,64,Hemachandra Myneni,MATH,0,0,0,0,3
+23,14,Tompkins,64,Hemachandra Myneni,PHYSICS,1,0,0,4,4
+23,14,Tompkins,65,Nithin Narendra Kumar,BIOLOGY,2,0,0,8,4
+23,14,Tompkins,65,Nithin Narendra Kumar,CHEMISTRY,0,1,0,-4,4
+23,14,Tompkins,65,Nithin Narendra Kumar,EARTH_SPACE,0,0,0,0,3
+23,14,Tompkins,65,Nithin Narendra Kumar,ENERGY,0,1,0,-4,3
+23,14,Tompkins,65,Nithin Narendra Kumar,MATH,0,0,0,0,3
+23,14,Tompkins,65,Nithin Narendra Kumar,PHYSICS,0,0,0,0,4
 24,4,Clements C,14,Ammar Ashary,BIOLOGY,0,0,0,0,2
 24,4,Clements C,14,Ammar Ashary,CHEMISTRY,0,0,0,0,2
 24,4,Clements C,14,Ammar Ashary,EARTH_SPACE,0,0,0,0,2
@@ -1151,231 +1151,585 @@ game_id,team_id,team_name,player_id,player_name,category,tossups_correct,tossups
 24,4,Clements C,18,Rian Shankar,ENERGY,0,0,0,0,1
 24,4,Clements C,18,Rian Shankar,MATH,0,0,0,0,1
 24,4,Clements C,18,Rian Shankar,PHYSICS,0,0,0,0,2
-24,13,Strake Jesuit,53,Andrew Smith,BIOLOGY,0,0,0,0,2
-24,13,Strake Jesuit,53,Andrew Smith,CHEMISTRY,0,0,0,0,2
-24,13,Strake Jesuit,53,Andrew Smith,EARTH_SPACE,0,0,0,0,1
-24,13,Strake Jesuit,53,Andrew Smith,ENERGY,0,0,0,0,1
-24,13,Strake Jesuit,53,Andrew Smith,MATH,0,0,0,0,1
-24,13,Strake Jesuit,53,Andrew Smith,PHYSICS,0,0,0,0,2
-24,13,Strake Jesuit,54,Jeffrey Liu,BIOLOGY,0,0,0,0,2
-24,13,Strake Jesuit,54,Jeffrey Liu,CHEMISTRY,0,0,0,0,2
-24,13,Strake Jesuit,54,Jeffrey Liu,EARTH_SPACE,1,0,0,4,2
-24,13,Strake Jesuit,54,Jeffrey Liu,ENERGY,1,0,0,4,1
-24,13,Strake Jesuit,54,Jeffrey Liu,MATH,0,0,0,0,2
-24,13,Strake Jesuit,54,Jeffrey Liu,PHYSICS,0,0,0,0,1
-24,13,Strake Jesuit,55,Logan Wang,BIOLOGY,0,0,0,0,4
-24,13,Strake Jesuit,55,Logan Wang,CHEMISTRY,2,0,0,8,4
-24,13,Strake Jesuit,55,Logan Wang,EARTH_SPACE,0,0,0,0,3
-24,13,Strake Jesuit,55,Logan Wang,ENERGY,0,0,0,0,2
-24,13,Strake Jesuit,55,Logan Wang,MATH,2,0,0,8,3
-24,13,Strake Jesuit,55,Logan Wang,PHYSICS,0,0,0,0,3
-24,13,Strake Jesuit,56,Sean Boyle,BIOLOGY,0,0,0,0,4
-24,13,Strake Jesuit,56,Sean Boyle,CHEMISTRY,1,0,0,4,4
-24,13,Strake Jesuit,56,Sean Boyle,EARTH_SPACE,0,0,0,0,3
-24,13,Strake Jesuit,56,Sean Boyle,ENERGY,0,0,0,0,2
-24,13,Strake Jesuit,56,Sean Boyle,MATH,0,0,0,0,3
-24,13,Strake Jesuit,56,Sean Boyle,PHYSICS,1,0,0,4,3
-24,13,Strake Jesuit,57,Sebastian Leyton,BIOLOGY,0,0,0,0,4
-24,13,Strake Jesuit,57,Sebastian Leyton,CHEMISTRY,0,0,0,0,4
-24,13,Strake Jesuit,57,Sebastian Leyton,EARTH_SPACE,0,0,0,0,3
-24,13,Strake Jesuit,57,Sebastian Leyton,ENERGY,0,0,0,0,2
-24,13,Strake Jesuit,57,Sebastian Leyton,MATH,0,0,0,0,3
-24,13,Strake Jesuit,57,Sebastian Leyton,PHYSICS,0,0,0,0,3
-25,5,College Park,19,Saketh Komaragiri,BIOLOGY,0,0,0,0,4
-25,5,College Park,19,Saketh Komaragiri,CHEMISTRY,0,0,0,0,4
-25,5,College Park,19,Saketh Komaragiri,EARTH_SPACE,0,0,0,0,4
-25,5,College Park,19,Saketh Komaragiri,ENERGY,0,0,0,0,3
-25,5,College Park,19,Saketh Komaragiri,MATH,0,0,0,0,4
-25,5,College Park,19,Saketh Komaragiri,PHYSICS,0,0,0,0,4
-25,5,College Park,20,Shaan Patel,BIOLOGY,0,1,0,-4,4
-25,5,College Park,20,Shaan Patel,CHEMISTRY,1,0,0,4,4
-25,5,College Park,20,Shaan Patel,EARTH_SPACE,1,1,0,0,4
-25,5,College Park,20,Shaan Patel,ENERGY,0,0,0,0,3
-25,5,College Park,20,Shaan Patel,MATH,0,0,0,0,4
-25,5,College Park,20,Shaan Patel,PHYSICS,0,0,0,0,4
-25,5,College Park,21,Varun Venkataraman,BIOLOGY,1,0,0,4,4
-25,5,College Park,21,Varun Venkataraman,CHEMISTRY,1,0,0,4,4
-25,5,College Park,21,Varun Venkataraman,EARTH_SPACE,0,0,0,0,4
-25,5,College Park,21,Varun Venkataraman,ENERGY,0,0,0,0,3
-25,5,College Park,21,Varun Venkataraman,MATH,0,0,0,0,4
-25,5,College Park,21,Varun Venkataraman,PHYSICS,0,0,0,0,4
-25,6,Dulles A,22,Aastik Bhattacharjee,BIOLOGY,0,0,0,0,4
-25,6,Dulles A,22,Aastik Bhattacharjee,CHEMISTRY,0,0,0,0,4
-25,6,Dulles A,22,Aastik Bhattacharjee,EARTH_SPACE,2,1,0,4,4
-25,6,Dulles A,22,Aastik Bhattacharjee,ENERGY,1,0,0,4,3
-25,6,Dulles A,22,Aastik Bhattacharjee,MATH,0,0,0,0,4
-25,6,Dulles A,22,Aastik Bhattacharjee,PHYSICS,0,0,0,0,4
-25,6,Dulles A,23,Arnav Doshi,BIOLOGY,0,0,0,0,4
-25,6,Dulles A,23,Arnav Doshi,CHEMISTRY,1,0,0,4,4
-25,6,Dulles A,23,Arnav Doshi,EARTH_SPACE,0,0,0,0,4
-25,6,Dulles A,23,Arnav Doshi,ENERGY,0,0,0,0,3
-25,6,Dulles A,23,Arnav Doshi,MATH,4,0,0,16,4
-25,6,Dulles A,23,Arnav Doshi,PHYSICS,4,0,0,16,4
-25,6,Dulles A,24,Ronuk Gadamsetty,BIOLOGY,3,0,0,12,4
-25,6,Dulles A,24,Ronuk Gadamsetty,CHEMISTRY,1,2,0,-4,4
-25,6,Dulles A,24,Ronuk Gadamsetty,EARTH_SPACE,0,0,0,0,4
-25,6,Dulles A,24,Ronuk Gadamsetty,ENERGY,0,0,0,0,3
-25,6,Dulles A,24,Ronuk Gadamsetty,MATH,0,0,0,0,4
-25,6,Dulles A,24,Ronuk Gadamsetty,PHYSICS,0,0,0,0,4
-25,6,Dulles A,25,Shivansh Shukla,BIOLOGY,0,0,0,0,4
-25,6,Dulles A,25,Shivansh Shukla,CHEMISTRY,0,0,0,0,4
-25,6,Dulles A,25,Shivansh Shukla,EARTH_SPACE,0,0,0,0,4
-25,6,Dulles A,25,Shivansh Shukla,ENERGY,0,0,0,0,3
-25,6,Dulles A,25,Shivansh Shukla,MATH,0,0,0,0,4
-25,6,Dulles A,25,Shivansh Shukla,PHYSICS,0,0,0,0,4
-26,7,Dulles B,27,Neel Singal,BIOLOGY,0,0,0,0,4
-26,7,Dulles B,27,Neel Singal,CHEMISTRY,0,0,0,0,4
-26,7,Dulles B,27,Neel Singal,EARTH_SPACE,0,0,0,0,3
-26,7,Dulles B,27,Neel Singal,ENERGY,0,0,0,0,3
-26,7,Dulles B,27,Neel Singal,MATH,1,0,0,4,3
-26,7,Dulles B,27,Neel Singal,PHYSICS,0,0,0,0,4
-26,7,Dulles B,28,Soham Mittal,BIOLOGY,0,0,0,0,4
-26,7,Dulles B,28,Soham Mittal,CHEMISTRY,0,0,0,0,4
-26,7,Dulles B,28,Soham Mittal,EARTH_SPACE,0,0,0,0,3
-26,7,Dulles B,28,Soham Mittal,ENERGY,0,1,0,-4,3
-26,7,Dulles B,28,Soham Mittal,MATH,0,0,0,0,3
-26,7,Dulles B,28,Soham Mittal,PHYSICS,0,0,0,0,4
-26,7,Dulles B,29,Svar Koka,BIOLOGY,2,0,0,8,4
-26,7,Dulles B,29,Svar Koka,CHEMISTRY,0,0,0,0,4
-26,7,Dulles B,29,Svar Koka,EARTH_SPACE,0,0,0,0,3
-26,7,Dulles B,29,Svar Koka,ENERGY,0,0,0,0,3
-26,7,Dulles B,29,Svar Koka,MATH,1,0,0,4,3
-26,7,Dulles B,29,Svar Koka,PHYSICS,1,0,0,4,4
-26,7,Dulles B,30,Veeraj Sirivolu,BIOLOGY,1,0,0,4,4
-26,7,Dulles B,30,Veeraj Sirivolu,CHEMISTRY,2,0,0,8,4
-26,7,Dulles B,30,Veeraj Sirivolu,EARTH_SPACE,1,0,0,4,3
-26,7,Dulles B,30,Veeraj Sirivolu,ENERGY,1,0,0,4,3
-26,7,Dulles B,30,Veeraj Sirivolu,MATH,0,0,0,0,3
-26,7,Dulles B,30,Veeraj Sirivolu,PHYSICS,1,0,0,4,4
-26,11,Lubbock B,44,Aditya Ramkumar,BIOLOGY,0,0,0,0,4
-26,11,Lubbock B,44,Aditya Ramkumar,CHEMISTRY,2,0,0,8,4
-26,11,Lubbock B,44,Aditya Ramkumar,EARTH_SPACE,0,0,0,0,3
-26,11,Lubbock B,44,Aditya Ramkumar,ENERGY,1,0,0,4,3
-26,11,Lubbock B,44,Aditya Ramkumar,MATH,0,0,0,0,3
-26,11,Lubbock B,44,Aditya Ramkumar,PHYSICS,1,0,0,4,4
-26,11,Lubbock B,45,Eric Chen,BIOLOGY,0,0,0,0,4
-26,11,Lubbock B,45,Eric Chen,CHEMISTRY,0,0,0,0,4
-26,11,Lubbock B,45,Eric Chen,EARTH_SPACE,1,0,0,4,3
-26,11,Lubbock B,45,Eric Chen,ENERGY,0,0,0,0,3
-26,11,Lubbock B,45,Eric Chen,MATH,1,0,0,4,3
-26,11,Lubbock B,45,Eric Chen,PHYSICS,0,0,0,0,4
-26,11,Lubbock B,46,Leo Kim,BIOLOGY,0,0,0,0,2
-26,11,Lubbock B,46,Leo Kim,CHEMISTRY,0,0,0,0,2
-26,11,Lubbock B,46,Leo Kim,EARTH_SPACE,0,0,0,0,2
-26,11,Lubbock B,46,Leo Kim,ENERGY,0,0,0,0,2
-26,11,Lubbock B,46,Leo Kim,MATH,0,0,0,0,2
-26,11,Lubbock B,46,Leo Kim,PHYSICS,0,0,0,0,2
-26,11,Lubbock B,47,Nathan Herrera,BIOLOGY,0,0,0,0,2
-26,11,Lubbock B,47,Nathan Herrera,CHEMISTRY,0,0,0,0,2
-26,11,Lubbock B,47,Nathan Herrera,EARTH_SPACE,1,0,0,4,1
-26,11,Lubbock B,47,Nathan Herrera,ENERGY,0,0,0,0,1
-26,11,Lubbock B,47,Nathan Herrera,MATH,0,0,0,0,1
-26,11,Lubbock B,47,Nathan Herrera,PHYSICS,0,0,0,0,2
-26,11,Lubbock B,48,Ryan Phisitkul,BIOLOGY,1,0,0,4,4
-26,11,Lubbock B,48,Ryan Phisitkul,CHEMISTRY,0,0,0,0,4
-26,11,Lubbock B,48,Ryan Phisitkul,EARTH_SPACE,0,0,0,0,3
-26,11,Lubbock B,48,Ryan Phisitkul,ENERGY,0,0,0,0,3
-26,11,Lubbock B,48,Ryan Phisitkul,MATH,0,0,0,0,3
-26,11,Lubbock B,48,Ryan Phisitkul,PHYSICS,0,0,0,0,4
-27,8,Elkins,31,Anirudh Mohan,BIOLOGY,0,0,0,0,4
-27,8,Elkins,31,Anirudh Mohan,CHEMISTRY,0,0,0,0,4
-27,8,Elkins,31,Anirudh Mohan,EARTH_SPACE,0,0,0,0,4
-27,8,Elkins,31,Anirudh Mohan,ENERGY,0,0,0,0,3
-27,8,Elkins,31,Anirudh Mohan,MATH,0,0,0,0,4
-27,8,Elkins,31,Anirudh Mohan,PHYSICS,0,0,0,0,4
-27,8,Elkins,32,Eashan Shetty,BIOLOGY,0,0,0,0,4
-27,8,Elkins,32,Eashan Shetty,CHEMISTRY,0,0,0,0,4
-27,8,Elkins,32,Eashan Shetty,EARTH_SPACE,0,0,0,0,4
-27,8,Elkins,32,Eashan Shetty,ENERGY,0,0,0,0,3
-27,8,Elkins,32,Eashan Shetty,MATH,0,0,0,0,4
-27,8,Elkins,32,Eashan Shetty,PHYSICS,0,0,0,0,4
-27,8,Elkins,33,Krithik Manoharan,BIOLOGY,0,0,0,0,4
-27,8,Elkins,33,Krithik Manoharan,CHEMISTRY,0,0,0,0,4
-27,8,Elkins,33,Krithik Manoharan,EARTH_SPACE,0,0,0,0,4
-27,8,Elkins,33,Krithik Manoharan,ENERGY,0,0,0,0,3
-27,8,Elkins,33,Krithik Manoharan,MATH,3,0,0,12,4
-27,8,Elkins,33,Krithik Manoharan,PHYSICS,4,0,0,16,4
-27,8,Elkins,34,Varrun Athis Rajh,BIOLOGY,3,0,0,12,4
-27,8,Elkins,34,Varrun Athis Rajh,CHEMISTRY,1,0,0,4,4
-27,8,Elkins,34,Varrun Athis Rajh,EARTH_SPACE,1,1,0,0,4
-27,8,Elkins,34,Varrun Athis Rajh,ENERGY,1,2,0,-4,3
-27,8,Elkins,34,Varrun Athis Rajh,MATH,0,0,0,0,4
-27,8,Elkins,34,Varrun Athis Rajh,PHYSICS,0,0,0,0,4
-27,10,Lubbock A,40,Hansong Zuo,BIOLOGY,0,0,0,0,4
-27,10,Lubbock A,40,Hansong Zuo,CHEMISTRY,0,0,0,0,4
-27,10,Lubbock A,40,Hansong Zuo,EARTH_SPACE,2,0,0,8,4
-27,10,Lubbock A,40,Hansong Zuo,ENERGY,0,0,0,0,3
-27,10,Lubbock A,40,Hansong Zuo,MATH,0,0,0,0,4
-27,10,Lubbock A,40,Hansong Zuo,PHYSICS,0,0,0,0,4
-27,10,Lubbock A,41,Lishan Prado,BIOLOGY,0,0,0,0,4
-27,10,Lubbock A,41,Lishan Prado,CHEMISTRY,2,1,0,4,4
-27,10,Lubbock A,41,Lishan Prado,EARTH_SPACE,0,0,0,0,4
-27,10,Lubbock A,41,Lishan Prado,ENERGY,0,0,0,0,3
-27,10,Lubbock A,41,Lishan Prado,MATH,1,0,0,4,4
-27,10,Lubbock A,41,Lishan Prado,PHYSICS,0,0,0,0,4
-27,10,Lubbock A,42,Raaghav Nandana,BIOLOGY,1,0,0,4,4
-27,10,Lubbock A,42,Raaghav Nandana,CHEMISTRY,0,0,0,0,4
-27,10,Lubbock A,42,Raaghav Nandana,EARTH_SPACE,0,0,0,0,4
-27,10,Lubbock A,42,Raaghav Nandana,ENERGY,0,0,0,0,3
-27,10,Lubbock A,42,Raaghav Nandana,MATH,0,0,0,0,4
-27,10,Lubbock A,42,Raaghav Nandana,PHYSICS,0,0,0,0,4
-27,10,Lubbock A,43,Seonho Choi,BIOLOGY,0,0,0,0,4
-27,10,Lubbock A,43,Seonho Choi,CHEMISTRY,0,0,0,0,4
-27,10,Lubbock A,43,Seonho Choi,EARTH_SPACE,0,0,0,0,4
-27,10,Lubbock A,43,Seonho Choi,ENERGY,0,0,0,0,3
-27,10,Lubbock A,43,Seonho Choi,MATH,0,0,0,0,4
-27,10,Lubbock A,43,Seonho Choi,PHYSICS,0,0,0,0,4
-28,9,Lexington,35,Aarin Mugundu,BIOLOGY,0,0,0,0,3
-28,9,Lexington,35,Aarin Mugundu,CHEMISTRY,2,0,0,8,4
-28,9,Lexington,35,Aarin Mugundu,EARTH_SPACE,0,0,0,0,3
-28,9,Lexington,35,Aarin Mugundu,ENERGY,0,0,0,0,2
-28,9,Lexington,35,Aarin Mugundu,MATH,0,0,0,0,3
-28,9,Lexington,35,Aarin Mugundu,PHYSICS,0,0,0,0,3
-28,9,Lexington,36,Adam Ge,BIOLOGY,0,0,0,0,1
-28,9,Lexington,36,Adam Ge,CHEMISTRY,0,0,0,0,2
-28,9,Lexington,36,Adam Ge,EARTH_SPACE,0,0,0,0,1
-28,9,Lexington,36,Adam Ge,ENERGY,0,0,0,0,1
-28,9,Lexington,36,Adam Ge,MATH,1,0,0,4,1
-28,9,Lexington,36,Adam Ge,PHYSICS,0,0,0,0,2
-28,9,Lexington,37,Akshay Rao,BIOLOGY,0,0,0,0,2
-28,9,Lexington,37,Akshay Rao,CHEMISTRY,0,1,0,-4,2
-28,9,Lexington,37,Akshay Rao,EARTH_SPACE,1,1,0,0,2
-28,9,Lexington,37,Akshay Rao,ENERGY,0,0,0,0,1
-28,9,Lexington,37,Akshay Rao,MATH,1,0,0,4,2
-28,9,Lexington,37,Akshay Rao,PHYSICS,0,0,0,0,1
-28,9,Lexington,38,Ayaan Iyer,BIOLOGY,0,0,0,0,3
-28,9,Lexington,38,Ayaan Iyer,CHEMISTRY,0,0,0,0,4
-28,9,Lexington,38,Ayaan Iyer,EARTH_SPACE,0,0,0,0,3
-28,9,Lexington,38,Ayaan Iyer,ENERGY,0,0,0,0,2
-28,9,Lexington,38,Ayaan Iyer,MATH,0,0,0,0,3
-28,9,Lexington,38,Ayaan Iyer,PHYSICS,0,0,0,0,3
-28,9,Lexington,39,Simon Zhang,BIOLOGY,2,0,0,8,3
-28,9,Lexington,39,Simon Zhang,CHEMISTRY,0,0,0,0,4
-28,9,Lexington,39,Simon Zhang,EARTH_SPACE,1,0,0,4,3
-28,9,Lexington,39,Simon Zhang,ENERGY,1,0,0,4,2
-28,9,Lexington,39,Simon Zhang,MATH,0,0,0,0,3
-28,9,Lexington,39,Simon Zhang,PHYSICS,0,0,0,0,3
-28,12,Miller,49,Arthur Stoecker,BIOLOGY,0,0,0,0,3
-28,12,Miller,49,Arthur Stoecker,CHEMISTRY,0,0,0,0,4
-28,12,Miller,49,Arthur Stoecker,EARTH_SPACE,0,0,0,0,3
-28,12,Miller,49,Arthur Stoecker,ENERGY,1,0,0,4,2
-28,12,Miller,49,Arthur Stoecker,MATH,0,0,0,0,3
-28,12,Miller,49,Arthur Stoecker,PHYSICS,0,0,0,0,3
-28,12,Miller,50,Elainne Sun,BIOLOGY,0,0,0,0,3
-28,12,Miller,50,Elainne Sun,CHEMISTRY,0,0,0,0,4
-28,12,Miller,50,Elainne Sun,EARTH_SPACE,0,0,0,0,3
-28,12,Miller,50,Elainne Sun,ENERGY,0,0,0,0,2
-28,12,Miller,50,Elainne Sun,MATH,0,0,0,0,3
-28,12,Miller,50,Elainne Sun,PHYSICS,0,0,0,0,3
-28,12,Miller,51,Marianne Nguyen,BIOLOGY,1,0,0,4,3
-28,12,Miller,51,Marianne Nguyen,CHEMISTRY,0,1,0,-4,4
-28,12,Miller,51,Marianne Nguyen,EARTH_SPACE,0,0,0,0,3
-28,12,Miller,51,Marianne Nguyen,ENERGY,0,1,0,-4,2
-28,12,Miller,51,Marianne Nguyen,MATH,0,0,0,0,3
-28,12,Miller,51,Marianne Nguyen,PHYSICS,0,0,0,0,3
-28,12,Miller,52,Yizhou Huang,BIOLOGY,0,0,0,0,3
-28,12,Miller,52,Yizhou Huang,CHEMISTRY,1,0,0,4,4
-28,12,Miller,52,Yizhou Huang,EARTH_SPACE,0,0,0,0,3
-28,12,Miller,52,Yizhou Huang,ENERGY,0,0,0,0,2
-28,12,Miller,52,Yizhou Huang,MATH,1,0,0,4,3
-28,12,Miller,52,Yizhou Huang,PHYSICS,2,0,0,8,3
+24,13,Strake Jesuit,57,Andrew Smith,BIOLOGY,0,0,0,0,2
+24,13,Strake Jesuit,57,Andrew Smith,CHEMISTRY,0,0,0,0,2
+24,13,Strake Jesuit,57,Andrew Smith,EARTH_SPACE,0,0,0,0,1
+24,13,Strake Jesuit,57,Andrew Smith,ENERGY,0,0,0,0,1
+24,13,Strake Jesuit,57,Andrew Smith,MATH,0,0,0,0,1
+24,13,Strake Jesuit,57,Andrew Smith,PHYSICS,0,0,0,0,2
+24,13,Strake Jesuit,58,Jeffrey Liu,BIOLOGY,0,0,0,0,2
+24,13,Strake Jesuit,58,Jeffrey Liu,CHEMISTRY,0,0,0,0,2
+24,13,Strake Jesuit,58,Jeffrey Liu,EARTH_SPACE,1,0,0,4,2
+24,13,Strake Jesuit,58,Jeffrey Liu,ENERGY,1,0,0,4,1
+24,13,Strake Jesuit,58,Jeffrey Liu,MATH,0,0,0,0,2
+24,13,Strake Jesuit,58,Jeffrey Liu,PHYSICS,0,0,0,0,1
+24,13,Strake Jesuit,59,Logan Wang,BIOLOGY,0,0,0,0,4
+24,13,Strake Jesuit,59,Logan Wang,CHEMISTRY,2,0,0,8,4
+24,13,Strake Jesuit,59,Logan Wang,EARTH_SPACE,0,0,0,0,3
+24,13,Strake Jesuit,59,Logan Wang,ENERGY,0,0,0,0,2
+24,13,Strake Jesuit,59,Logan Wang,MATH,2,0,0,8,3
+24,13,Strake Jesuit,59,Logan Wang,PHYSICS,0,0,0,0,3
+24,13,Strake Jesuit,60,Sean Boyle,BIOLOGY,0,0,0,0,4
+24,13,Strake Jesuit,60,Sean Boyle,CHEMISTRY,1,0,0,4,4
+24,13,Strake Jesuit,60,Sean Boyle,EARTH_SPACE,0,0,0,0,3
+24,13,Strake Jesuit,60,Sean Boyle,ENERGY,0,0,0,0,2
+24,13,Strake Jesuit,60,Sean Boyle,MATH,0,0,0,0,3
+24,13,Strake Jesuit,60,Sean Boyle,PHYSICS,1,0,0,4,3
+24,13,Strake Jesuit,61,Sebastian Leyton,BIOLOGY,0,0,0,0,4
+24,13,Strake Jesuit,61,Sebastian Leyton,CHEMISTRY,0,0,0,0,4
+24,13,Strake Jesuit,61,Sebastian Leyton,EARTH_SPACE,0,0,0,0,3
+24,13,Strake Jesuit,61,Sebastian Leyton,ENERGY,0,0,0,0,2
+24,13,Strake Jesuit,61,Sebastian Leyton,MATH,0,0,0,0,3
+24,13,Strake Jesuit,61,Sebastian Leyton,PHYSICS,0,0,0,0,3
+25,5,College Park,20,Saketh Komaragiri,BIOLOGY,0,0,0,0,4
+25,5,College Park,20,Saketh Komaragiri,CHEMISTRY,0,0,0,0,4
+25,5,College Park,20,Saketh Komaragiri,EARTH_SPACE,0,0,0,0,4
+25,5,College Park,20,Saketh Komaragiri,ENERGY,0,0,0,0,3
+25,5,College Park,20,Saketh Komaragiri,MATH,0,0,0,0,4
+25,5,College Park,20,Saketh Komaragiri,PHYSICS,0,0,0,0,4
+25,5,College Park,21,Shaan Patel,BIOLOGY,0,1,0,-4,4
+25,5,College Park,21,Shaan Patel,CHEMISTRY,1,0,0,4,4
+25,5,College Park,21,Shaan Patel,EARTH_SPACE,1,1,0,0,4
+25,5,College Park,21,Shaan Patel,ENERGY,0,0,0,0,3
+25,5,College Park,21,Shaan Patel,MATH,0,0,0,0,4
+25,5,College Park,21,Shaan Patel,PHYSICS,0,0,0,0,4
+25,5,College Park,23,Varun Venkataraman,BIOLOGY,1,0,0,4,4
+25,5,College Park,23,Varun Venkataraman,CHEMISTRY,1,0,0,4,4
+25,5,College Park,23,Varun Venkataraman,EARTH_SPACE,0,0,0,0,4
+25,5,College Park,23,Varun Venkataraman,ENERGY,0,0,0,0,3
+25,5,College Park,23,Varun Venkataraman,MATH,0,0,0,0,4
+25,5,College Park,23,Varun Venkataraman,PHYSICS,0,0,0,0,4
+25,6,Dulles A,24,Aastik Bhattacharjee,BIOLOGY,0,0,0,0,4
+25,6,Dulles A,24,Aastik Bhattacharjee,CHEMISTRY,0,0,0,0,4
+25,6,Dulles A,24,Aastik Bhattacharjee,EARTH_SPACE,2,1,0,4,4
+25,6,Dulles A,24,Aastik Bhattacharjee,ENERGY,1,0,0,4,3
+25,6,Dulles A,24,Aastik Bhattacharjee,MATH,0,0,0,0,4
+25,6,Dulles A,24,Aastik Bhattacharjee,PHYSICS,0,0,0,0,4
+25,6,Dulles A,25,Arnav Doshi,BIOLOGY,0,0,0,0,4
+25,6,Dulles A,25,Arnav Doshi,CHEMISTRY,1,0,0,4,4
+25,6,Dulles A,25,Arnav Doshi,EARTH_SPACE,0,0,0,0,4
+25,6,Dulles A,25,Arnav Doshi,ENERGY,0,0,0,0,3
+25,6,Dulles A,25,Arnav Doshi,MATH,4,0,0,16,4
+25,6,Dulles A,25,Arnav Doshi,PHYSICS,4,0,0,16,4
+25,6,Dulles A,26,Ronuk Gadamsetty,BIOLOGY,3,0,0,12,4
+25,6,Dulles A,26,Ronuk Gadamsetty,CHEMISTRY,1,2,0,-4,4
+25,6,Dulles A,26,Ronuk Gadamsetty,EARTH_SPACE,0,0,0,0,4
+25,6,Dulles A,26,Ronuk Gadamsetty,ENERGY,0,0,0,0,3
+25,6,Dulles A,26,Ronuk Gadamsetty,MATH,0,0,0,0,4
+25,6,Dulles A,26,Ronuk Gadamsetty,PHYSICS,0,0,0,0,4
+25,6,Dulles A,27,Shivansh Shukla,BIOLOGY,0,0,0,0,4
+25,6,Dulles A,27,Shivansh Shukla,CHEMISTRY,0,0,0,0,4
+25,6,Dulles A,27,Shivansh Shukla,EARTH_SPACE,0,0,0,0,4
+25,6,Dulles A,27,Shivansh Shukla,ENERGY,0,0,0,0,3
+25,6,Dulles A,27,Shivansh Shukla,MATH,0,0,0,0,4
+25,6,Dulles A,27,Shivansh Shukla,PHYSICS,0,0,0,0,4
+26,7,Dulles B,30,Neel Singal,BIOLOGY,0,0,0,0,4
+26,7,Dulles B,30,Neel Singal,CHEMISTRY,0,0,0,0,4
+26,7,Dulles B,30,Neel Singal,EARTH_SPACE,0,0,0,0,3
+26,7,Dulles B,30,Neel Singal,ENERGY,0,0,0,0,3
+26,7,Dulles B,30,Neel Singal,MATH,1,0,0,4,3
+26,7,Dulles B,30,Neel Singal,PHYSICS,0,0,0,0,4
+26,7,Dulles B,31,Soham Mittal,BIOLOGY,0,0,0,0,4
+26,7,Dulles B,31,Soham Mittal,CHEMISTRY,0,0,0,0,4
+26,7,Dulles B,31,Soham Mittal,EARTH_SPACE,0,0,0,0,3
+26,7,Dulles B,31,Soham Mittal,ENERGY,0,1,0,-4,3
+26,7,Dulles B,31,Soham Mittal,MATH,0,0,0,0,3
+26,7,Dulles B,31,Soham Mittal,PHYSICS,0,0,0,0,4
+26,7,Dulles B,32,Svar Koka,BIOLOGY,2,0,0,8,4
+26,7,Dulles B,32,Svar Koka,CHEMISTRY,0,0,0,0,4
+26,7,Dulles B,32,Svar Koka,EARTH_SPACE,0,0,0,0,3
+26,7,Dulles B,32,Svar Koka,ENERGY,0,0,0,0,3
+26,7,Dulles B,32,Svar Koka,MATH,1,0,0,4,3
+26,7,Dulles B,32,Svar Koka,PHYSICS,1,0,0,4,4
+26,7,Dulles B,33,Veeraj Sirivolu,BIOLOGY,1,0,0,4,4
+26,7,Dulles B,33,Veeraj Sirivolu,CHEMISTRY,2,0,0,8,4
+26,7,Dulles B,33,Veeraj Sirivolu,EARTH_SPACE,1,0,0,4,3
+26,7,Dulles B,33,Veeraj Sirivolu,ENERGY,1,0,0,4,3
+26,7,Dulles B,33,Veeraj Sirivolu,MATH,0,0,0,0,3
+26,7,Dulles B,33,Veeraj Sirivolu,PHYSICS,1,0,0,4,4
+26,11,Lubbock B,48,Aditya Ramkumar,BIOLOGY,0,0,0,0,4
+26,11,Lubbock B,48,Aditya Ramkumar,CHEMISTRY,2,0,0,8,4
+26,11,Lubbock B,48,Aditya Ramkumar,EARTH_SPACE,0,0,0,0,3
+26,11,Lubbock B,48,Aditya Ramkumar,ENERGY,1,0,0,4,3
+26,11,Lubbock B,48,Aditya Ramkumar,MATH,0,0,0,0,3
+26,11,Lubbock B,48,Aditya Ramkumar,PHYSICS,1,0,0,4,4
+26,11,Lubbock B,49,Eric Chen,BIOLOGY,0,0,0,0,4
+26,11,Lubbock B,49,Eric Chen,CHEMISTRY,0,0,0,0,4
+26,11,Lubbock B,49,Eric Chen,EARTH_SPACE,1,0,0,4,3
+26,11,Lubbock B,49,Eric Chen,ENERGY,0,0,0,0,3
+26,11,Lubbock B,49,Eric Chen,MATH,1,0,0,4,3
+26,11,Lubbock B,49,Eric Chen,PHYSICS,0,0,0,0,4
+26,11,Lubbock B,50,Leo Kim,BIOLOGY,0,0,0,0,2
+26,11,Lubbock B,50,Leo Kim,CHEMISTRY,0,0,0,0,2
+26,11,Lubbock B,50,Leo Kim,EARTH_SPACE,0,0,0,0,2
+26,11,Lubbock B,50,Leo Kim,ENERGY,0,0,0,0,2
+26,11,Lubbock B,50,Leo Kim,MATH,0,0,0,0,2
+26,11,Lubbock B,50,Leo Kim,PHYSICS,0,0,0,0,2
+26,11,Lubbock B,51,Nathan Herrera,BIOLOGY,0,0,0,0,2
+26,11,Lubbock B,51,Nathan Herrera,CHEMISTRY,0,0,0,0,2
+26,11,Lubbock B,51,Nathan Herrera,EARTH_SPACE,1,0,0,4,1
+26,11,Lubbock B,51,Nathan Herrera,ENERGY,0,0,0,0,1
+26,11,Lubbock B,51,Nathan Herrera,MATH,0,0,0,0,1
+26,11,Lubbock B,51,Nathan Herrera,PHYSICS,0,0,0,0,2
+26,11,Lubbock B,52,Ryan Phisitkul,BIOLOGY,1,0,0,4,4
+26,11,Lubbock B,52,Ryan Phisitkul,CHEMISTRY,0,0,0,0,4
+26,11,Lubbock B,52,Ryan Phisitkul,EARTH_SPACE,0,0,0,0,3
+26,11,Lubbock B,52,Ryan Phisitkul,ENERGY,0,0,0,0,3
+26,11,Lubbock B,52,Ryan Phisitkul,MATH,0,0,0,0,3
+26,11,Lubbock B,52,Ryan Phisitkul,PHYSICS,0,0,0,0,4
+27,8,Elkins,35,Anirudh Mohan,BIOLOGY,0,0,0,0,4
+27,8,Elkins,35,Anirudh Mohan,CHEMISTRY,0,0,0,0,4
+27,8,Elkins,35,Anirudh Mohan,EARTH_SPACE,0,0,0,0,4
+27,8,Elkins,35,Anirudh Mohan,ENERGY,0,0,0,0,3
+27,8,Elkins,35,Anirudh Mohan,MATH,0,0,0,0,4
+27,8,Elkins,35,Anirudh Mohan,PHYSICS,0,0,0,0,4
+27,8,Elkins,36,Eashan Shetty,BIOLOGY,0,0,0,0,4
+27,8,Elkins,36,Eashan Shetty,CHEMISTRY,0,0,0,0,4
+27,8,Elkins,36,Eashan Shetty,EARTH_SPACE,0,0,0,0,4
+27,8,Elkins,36,Eashan Shetty,ENERGY,0,0,0,0,3
+27,8,Elkins,36,Eashan Shetty,MATH,0,0,0,0,4
+27,8,Elkins,36,Eashan Shetty,PHYSICS,0,0,0,0,4
+27,8,Elkins,37,Krithik Manoharan,BIOLOGY,0,0,0,0,4
+27,8,Elkins,37,Krithik Manoharan,CHEMISTRY,0,0,0,0,4
+27,8,Elkins,37,Krithik Manoharan,EARTH_SPACE,0,0,0,0,4
+27,8,Elkins,37,Krithik Manoharan,ENERGY,0,0,0,0,3
+27,8,Elkins,37,Krithik Manoharan,MATH,3,0,0,12,4
+27,8,Elkins,37,Krithik Manoharan,PHYSICS,4,0,0,16,4
+27,8,Elkins,38,Varrun Athis Rajh,BIOLOGY,3,0,0,12,4
+27,8,Elkins,38,Varrun Athis Rajh,CHEMISTRY,1,0,0,4,4
+27,8,Elkins,38,Varrun Athis Rajh,EARTH_SPACE,1,1,0,0,4
+27,8,Elkins,38,Varrun Athis Rajh,ENERGY,1,2,0,-4,3
+27,8,Elkins,38,Varrun Athis Rajh,MATH,0,0,0,0,4
+27,8,Elkins,38,Varrun Athis Rajh,PHYSICS,0,0,0,0,4
+27,10,Lubbock A,44,Hansong Zuo,BIOLOGY,0,0,0,0,4
+27,10,Lubbock A,44,Hansong Zuo,CHEMISTRY,0,0,0,0,4
+27,10,Lubbock A,44,Hansong Zuo,EARTH_SPACE,2,0,0,8,4
+27,10,Lubbock A,44,Hansong Zuo,ENERGY,0,0,0,0,3
+27,10,Lubbock A,44,Hansong Zuo,MATH,0,0,0,0,4
+27,10,Lubbock A,44,Hansong Zuo,PHYSICS,0,0,0,0,4
+27,10,Lubbock A,45,Lishan Prado,BIOLOGY,0,0,0,0,4
+27,10,Lubbock A,45,Lishan Prado,CHEMISTRY,2,1,0,4,4
+27,10,Lubbock A,45,Lishan Prado,EARTH_SPACE,0,0,0,0,4
+27,10,Lubbock A,45,Lishan Prado,ENERGY,0,0,0,0,3
+27,10,Lubbock A,45,Lishan Prado,MATH,1,0,0,4,4
+27,10,Lubbock A,45,Lishan Prado,PHYSICS,0,0,0,0,4
+27,10,Lubbock A,46,Raaghav Nandana,BIOLOGY,1,0,0,4,4
+27,10,Lubbock A,46,Raaghav Nandana,CHEMISTRY,0,0,0,0,4
+27,10,Lubbock A,46,Raaghav Nandana,EARTH_SPACE,0,0,0,0,4
+27,10,Lubbock A,46,Raaghav Nandana,ENERGY,0,0,0,0,3
+27,10,Lubbock A,46,Raaghav Nandana,MATH,0,0,0,0,4
+27,10,Lubbock A,46,Raaghav Nandana,PHYSICS,0,0,0,0,4
+27,10,Lubbock A,47,Seonho Choi,BIOLOGY,0,0,0,0,4
+27,10,Lubbock A,47,Seonho Choi,CHEMISTRY,0,0,0,0,4
+27,10,Lubbock A,47,Seonho Choi,EARTH_SPACE,0,0,0,0,4
+27,10,Lubbock A,47,Seonho Choi,ENERGY,0,0,0,0,3
+27,10,Lubbock A,47,Seonho Choi,MATH,0,0,0,0,4
+27,10,Lubbock A,47,Seonho Choi,PHYSICS,0,0,0,0,4
+28,9,Lexington,39,Aarin Mugundu,BIOLOGY,0,0,0,0,3
+28,9,Lexington,39,Aarin Mugundu,CHEMISTRY,2,0,0,8,4
+28,9,Lexington,39,Aarin Mugundu,EARTH_SPACE,0,0,0,0,3
+28,9,Lexington,39,Aarin Mugundu,ENERGY,0,0,0,0,2
+28,9,Lexington,39,Aarin Mugundu,MATH,0,0,0,0,3
+28,9,Lexington,39,Aarin Mugundu,PHYSICS,0,0,0,0,3
+28,9,Lexington,40,Adam Ge,BIOLOGY,0,0,0,0,1
+28,9,Lexington,40,Adam Ge,CHEMISTRY,0,0,0,0,2
+28,9,Lexington,40,Adam Ge,EARTH_SPACE,0,0,0,0,1
+28,9,Lexington,40,Adam Ge,ENERGY,0,0,0,0,1
+28,9,Lexington,40,Adam Ge,MATH,1,0,0,4,1
+28,9,Lexington,40,Adam Ge,PHYSICS,0,0,0,0,2
+28,9,Lexington,41,Akshay Rao,BIOLOGY,0,0,0,0,2
+28,9,Lexington,41,Akshay Rao,CHEMISTRY,0,1,0,-4,2
+28,9,Lexington,41,Akshay Rao,EARTH_SPACE,1,1,0,0,2
+28,9,Lexington,41,Akshay Rao,ENERGY,0,0,0,0,1
+28,9,Lexington,41,Akshay Rao,MATH,1,0,0,4,2
+28,9,Lexington,41,Akshay Rao,PHYSICS,0,0,0,0,1
+28,9,Lexington,42,Ayaan Iyer,BIOLOGY,0,0,0,0,3
+28,9,Lexington,42,Ayaan Iyer,CHEMISTRY,0,0,0,0,4
+28,9,Lexington,42,Ayaan Iyer,EARTH_SPACE,0,0,0,0,3
+28,9,Lexington,42,Ayaan Iyer,ENERGY,0,0,0,0,2
+28,9,Lexington,42,Ayaan Iyer,MATH,0,0,0,0,3
+28,9,Lexington,42,Ayaan Iyer,PHYSICS,0,0,0,0,3
+28,9,Lexington,43,Simon Zhang,BIOLOGY,2,0,0,8,3
+28,9,Lexington,43,Simon Zhang,CHEMISTRY,0,0,0,0,4
+28,9,Lexington,43,Simon Zhang,EARTH_SPACE,1,0,0,4,3
+28,9,Lexington,43,Simon Zhang,ENERGY,1,0,0,4,2
+28,9,Lexington,43,Simon Zhang,MATH,0,0,0,0,3
+28,9,Lexington,43,Simon Zhang,PHYSICS,0,0,0,0,3
+28,12,Miller,53,Arthur Stoecker,BIOLOGY,0,0,0,0,3
+28,12,Miller,53,Arthur Stoecker,CHEMISTRY,0,0,0,0,4
+28,12,Miller,53,Arthur Stoecker,EARTH_SPACE,0,0,0,0,3
+28,12,Miller,53,Arthur Stoecker,ENERGY,1,0,0,4,2
+28,12,Miller,53,Arthur Stoecker,MATH,0,0,0,0,3
+28,12,Miller,53,Arthur Stoecker,PHYSICS,0,0,0,0,3
+28,12,Miller,54,Elainne Sun,BIOLOGY,0,0,0,0,3
+28,12,Miller,54,Elainne Sun,CHEMISTRY,0,0,0,0,4
+28,12,Miller,54,Elainne Sun,EARTH_SPACE,0,0,0,0,3
+28,12,Miller,54,Elainne Sun,ENERGY,0,0,0,0,2
+28,12,Miller,54,Elainne Sun,MATH,0,0,0,0,3
+28,12,Miller,54,Elainne Sun,PHYSICS,0,0,0,0,3
+28,12,Miller,55,Marianne Nguyen,BIOLOGY,1,0,0,4,3
+28,12,Miller,55,Marianne Nguyen,CHEMISTRY,0,1,0,-4,4
+28,12,Miller,55,Marianne Nguyen,EARTH_SPACE,0,0,0,0,3
+28,12,Miller,55,Marianne Nguyen,ENERGY,0,1,0,-4,2
+28,12,Miller,55,Marianne Nguyen,MATH,0,0,0,0,3
+28,12,Miller,55,Marianne Nguyen,PHYSICS,0,0,0,0,3
+28,12,Miller,56,Yizhou Huang,BIOLOGY,0,0,0,0,3
+28,12,Miller,56,Yizhou Huang,CHEMISTRY,1,0,0,4,4
+28,12,Miller,56,Yizhou Huang,EARTH_SPACE,0,0,0,0,3
+28,12,Miller,56,Yizhou Huang,ENERGY,0,0,0,0,2
+28,12,Miller,56,Yizhou Huang,MATH,1,0,0,4,3
+28,12,Miller,56,Yizhou Huang,PHYSICS,2,0,0,8,3
+29,1,BASIS Pflugerville,2,Abhiram Kommuri,BIOLOGY,0,0,0,0,4
+29,1,BASIS Pflugerville,2,Abhiram Kommuri,CHEMISTRY,0,0,0,0,4
+29,1,BASIS Pflugerville,2,Abhiram Kommuri,EARTH_SPACE,0,0,0,0,3
+29,1,BASIS Pflugerville,2,Abhiram Kommuri,ENERGY,0,0,0,0,2
+29,1,BASIS Pflugerville,2,Abhiram Kommuri,MATH,0,0,0,0,3
+29,1,BASIS Pflugerville,2,Abhiram Kommuri,PHYSICS,0,0,0,0,3
+29,1,BASIS Pflugerville,3,Anagha Krishnaraj,BIOLOGY,0,0,0,0,4
+29,1,BASIS Pflugerville,3,Anagha Krishnaraj,CHEMISTRY,0,0,0,0,4
+29,1,BASIS Pflugerville,3,Anagha Krishnaraj,EARTH_SPACE,1,0,0,4,3
+29,1,BASIS Pflugerville,3,Anagha Krishnaraj,ENERGY,0,0,0,0,2
+29,1,BASIS Pflugerville,3,Anagha Krishnaraj,MATH,0,0,0,0,3
+29,1,BASIS Pflugerville,3,Anagha Krishnaraj,PHYSICS,0,0,0,0,3
+29,1,BASIS Pflugerville,4,Lalitha Pachigolla,BIOLOGY,0,0,0,0,4
+29,1,BASIS Pflugerville,4,Lalitha Pachigolla,CHEMISTRY,0,0,0,0,4
+29,1,BASIS Pflugerville,4,Lalitha Pachigolla,EARTH_SPACE,0,0,0,0,3
+29,1,BASIS Pflugerville,4,Lalitha Pachigolla,ENERGY,0,0,0,0,2
+29,1,BASIS Pflugerville,4,Lalitha Pachigolla,MATH,0,0,0,0,3
+29,1,BASIS Pflugerville,4,Lalitha Pachigolla,PHYSICS,0,0,0,0,3
+29,1,BASIS Pflugerville,5,Tanush Chittem,BIOLOGY,0,0,0,0,4
+29,1,BASIS Pflugerville,5,Tanush Chittem,CHEMISTRY,0,0,0,0,4
+29,1,BASIS Pflugerville,5,Tanush Chittem,EARTH_SPACE,0,0,0,0,3
+29,1,BASIS Pflugerville,5,Tanush Chittem,ENERGY,0,0,0,0,2
+29,1,BASIS Pflugerville,5,Tanush Chittem,MATH,0,0,0,0,3
+29,1,BASIS Pflugerville,5,Tanush Chittem,PHYSICS,0,0,0,0,3
+29,10,Lubbock A,44,Hansong Zuo,BIOLOGY,0,0,0,0,4
+29,10,Lubbock A,44,Hansong Zuo,CHEMISTRY,0,0,0,0,4
+29,10,Lubbock A,44,Hansong Zuo,EARTH_SPACE,1,0,0,4,3
+29,10,Lubbock A,44,Hansong Zuo,ENERGY,1,0,0,4,2
+29,10,Lubbock A,44,Hansong Zuo,MATH,0,0,0,0,3
+29,10,Lubbock A,44,Hansong Zuo,PHYSICS,0,0,0,0,3
+29,10,Lubbock A,45,Lishan Prado,BIOLOGY,0,0,0,0,4
+29,10,Lubbock A,45,Lishan Prado,CHEMISTRY,1,2,0,-4,4
+29,10,Lubbock A,45,Lishan Prado,EARTH_SPACE,0,0,0,0,3
+29,10,Lubbock A,45,Lishan Prado,ENERGY,1,0,0,4,2
+29,10,Lubbock A,45,Lishan Prado,MATH,3,0,0,12,3
+29,10,Lubbock A,45,Lishan Prado,PHYSICS,0,0,0,0,3
+29,10,Lubbock A,46,Raaghav Nandana,BIOLOGY,2,1,0,4,4
+29,10,Lubbock A,46,Raaghav Nandana,CHEMISTRY,1,0,0,4,4
+29,10,Lubbock A,46,Raaghav Nandana,EARTH_SPACE,0,0,0,0,3
+29,10,Lubbock A,46,Raaghav Nandana,ENERGY,0,0,0,0,2
+29,10,Lubbock A,46,Raaghav Nandana,MATH,0,0,0,0,3
+29,10,Lubbock A,46,Raaghav Nandana,PHYSICS,0,0,0,0,3
+29,10,Lubbock A,47,Seonho Choi,BIOLOGY,0,0,0,0,4
+29,10,Lubbock A,47,Seonho Choi,CHEMISTRY,0,0,0,0,4
+29,10,Lubbock A,47,Seonho Choi,EARTH_SPACE,0,0,0,0,3
+29,10,Lubbock A,47,Seonho Choi,ENERGY,0,0,0,0,2
+29,10,Lubbock A,47,Seonho Choi,MATH,0,0,0,0,3
+29,10,Lubbock A,47,Seonho Choi,PHYSICS,3,0,0,12,3
+30,2,Clements A,6,Annabelle Xue,BIOLOGY,1,0,0,4,4
+30,2,Clements A,6,Annabelle Xue,CHEMISTRY,0,0,0,0,4
+30,2,Clements A,6,Annabelle Xue,EARTH_SPACE,0,0,0,0,3
+30,2,Clements A,6,Annabelle Xue,ENERGY,1,0,0,4,3
+30,2,Clements A,6,Annabelle Xue,MATH,0,0,0,0,3
+30,2,Clements A,6,Annabelle Xue,PHYSICS,0,0,0,0,4
+30,2,Clements A,7,Eric Zang,BIOLOGY,0,0,0,0,4
+30,2,Clements A,7,Eric Zang,CHEMISTRY,0,1,0,-4,4
+30,2,Clements A,7,Eric Zang,EARTH_SPACE,0,0,0,0,3
+30,2,Clements A,7,Eric Zang,ENERGY,1,0,0,4,3
+30,2,Clements A,7,Eric Zang,MATH,2,0,0,8,3
+30,2,Clements A,7,Eric Zang,PHYSICS,2,1,0,4,4
+30,2,Clements A,8,Matthew Chen,BIOLOGY,0,0,0,0,4
+30,2,Clements A,8,Matthew Chen,CHEMISTRY,0,0,0,0,4
+30,2,Clements A,8,Matthew Chen,EARTH_SPACE,0,0,0,0,3
+30,2,Clements A,8,Matthew Chen,ENERGY,0,0,0,0,3
+30,2,Clements A,8,Matthew Chen,MATH,0,0,0,0,3
+30,2,Clements A,8,Matthew Chen,PHYSICS,0,0,0,0,4
+30,2,Clements A,9,Shreyas Chittoor,BIOLOGY,1,0,0,4,4
+30,2,Clements A,9,Shreyas Chittoor,CHEMISTRY,1,0,0,4,4
+30,2,Clements A,9,Shreyas Chittoor,EARTH_SPACE,0,0,0,0,3
+30,2,Clements A,9,Shreyas Chittoor,ENERGY,0,0,0,0,3
+30,2,Clements A,9,Shreyas Chittoor,MATH,0,0,0,0,3
+30,2,Clements A,9,Shreyas Chittoor,PHYSICS,0,0,0,0,4
+30,9,Lexington,39,Aarin Mugundu,BIOLOGY,0,0,0,0,4
+30,9,Lexington,39,Aarin Mugundu,CHEMISTRY,2,0,0,8,4
+30,9,Lexington,39,Aarin Mugundu,EARTH_SPACE,0,0,0,0,3
+30,9,Lexington,39,Aarin Mugundu,ENERGY,1,0,0,4,3
+30,9,Lexington,39,Aarin Mugundu,MATH,0,0,0,0,3
+30,9,Lexington,39,Aarin Mugundu,PHYSICS,0,0,0,0,4
+30,9,Lexington,40,Adam Ge,BIOLOGY,0,0,0,0,4
+30,9,Lexington,40,Adam Ge,CHEMISTRY,0,0,0,0,4
+30,9,Lexington,40,Adam Ge,EARTH_SPACE,0,0,0,0,3
+30,9,Lexington,40,Adam Ge,ENERGY,0,0,0,0,3
+30,9,Lexington,40,Adam Ge,MATH,1,0,0,4,3
+30,9,Lexington,40,Adam Ge,PHYSICS,1,0,0,4,4
+30,9,Lexington,41,Akshay Rao,BIOLOGY,0,0,0,0,4
+30,9,Lexington,41,Akshay Rao,CHEMISTRY,0,0,0,0,4
+30,9,Lexington,41,Akshay Rao,EARTH_SPACE,2,1,0,4,3
+30,9,Lexington,41,Akshay Rao,ENERGY,0,0,0,0,3
+30,9,Lexington,41,Akshay Rao,MATH,0,0,0,0,3
+30,9,Lexington,41,Akshay Rao,PHYSICS,0,0,0,0,4
+30,9,Lexington,43,Simon Zhang,BIOLOGY,2,0,0,8,4
+30,9,Lexington,43,Simon Zhang,CHEMISTRY,0,0,0,0,4
+30,9,Lexington,43,Simon Zhang,EARTH_SPACE,0,0,0,0,3
+30,9,Lexington,43,Simon Zhang,ENERGY,0,0,0,0,3
+30,9,Lexington,43,Simon Zhang,MATH,0,0,0,0,3
+30,9,Lexington,43,Simon Zhang,PHYSICS,0,0,0,0,4
+31,3,Clements B,10,Andrew Chen,BIOLOGY,0,0,0,0,3
+31,3,Clements B,10,Andrew Chen,CHEMISTRY,0,0,0,0,3
+31,3,Clements B,10,Andrew Chen,EARTH_SPACE,0,0,0,0,3
+31,3,Clements B,10,Andrew Chen,ENERGY,0,0,0,0,2
+31,3,Clements B,10,Andrew Chen,MATH,1,0,0,4,3
+31,3,Clements B,10,Andrew Chen,PHYSICS,1,0,0,4,3
+31,3,Clements B,11,Luke Shan,BIOLOGY,0,0,0,0,3
+31,3,Clements B,11,Luke Shan,CHEMISTRY,0,0,0,0,3
+31,3,Clements B,11,Luke Shan,EARTH_SPACE,0,0,0,0,3
+31,3,Clements B,11,Luke Shan,ENERGY,2,0,0,8,2
+31,3,Clements B,11,Luke Shan,MATH,0,0,0,0,3
+31,3,Clements B,11,Luke Shan,PHYSICS,2,0,0,8,3
+31,3,Clements B,12,Ronit Chheda,BIOLOGY,0,0,0,0,3
+31,3,Clements B,12,Ronit Chheda,CHEMISTRY,0,0,0,0,3
+31,3,Clements B,12,Ronit Chheda,EARTH_SPACE,0,0,0,0,3
+31,3,Clements B,12,Ronit Chheda,ENERGY,0,0,0,0,2
+31,3,Clements B,12,Ronit Chheda,MATH,0,0,0,0,3
+31,3,Clements B,12,Ronit Chheda,PHYSICS,0,0,0,0,3
+31,3,Clements B,13,Stephen Tang,BIOLOGY,1,1,0,0,3
+31,3,Clements B,13,Stephen Tang,CHEMISTRY,0,0,0,0,3
+31,3,Clements B,13,Stephen Tang,EARTH_SPACE,0,0,0,0,3
+31,3,Clements B,13,Stephen Tang,ENERGY,0,0,0,0,2
+31,3,Clements B,13,Stephen Tang,MATH,0,0,0,0,3
+31,3,Clements B,13,Stephen Tang,PHYSICS,0,0,0,0,3
+31,12,Miller,53,Arthur Stoecker,BIOLOGY,0,0,0,0,3
+31,12,Miller,53,Arthur Stoecker,CHEMISTRY,0,0,0,0,3
+31,12,Miller,53,Arthur Stoecker,EARTH_SPACE,0,0,0,0,3
+31,12,Miller,53,Arthur Stoecker,ENERGY,0,0,0,0,2
+31,12,Miller,53,Arthur Stoecker,MATH,0,0,0,0,3
+31,12,Miller,53,Arthur Stoecker,PHYSICS,0,1,0,-4,3
+31,12,Miller,54,Elainne Sun,BIOLOGY,0,0,0,0,3
+31,12,Miller,54,Elainne Sun,CHEMISTRY,0,0,0,0,3
+31,12,Miller,54,Elainne Sun,EARTH_SPACE,1,0,0,4,3
+31,12,Miller,54,Elainne Sun,ENERGY,0,0,0,0,2
+31,12,Miller,54,Elainne Sun,MATH,0,0,0,0,3
+31,12,Miller,54,Elainne Sun,PHYSICS,0,0,0,0,3
+31,12,Miller,55,Marianne Nguyen,BIOLOGY,2,0,0,8,3
+31,12,Miller,55,Marianne Nguyen,CHEMISTRY,1,0,0,4,3
+31,12,Miller,55,Marianne Nguyen,EARTH_SPACE,0,0,0,0,3
+31,12,Miller,55,Marianne Nguyen,ENERGY,0,0,0,0,2
+31,12,Miller,55,Marianne Nguyen,MATH,0,0,0,0,3
+31,12,Miller,55,Marianne Nguyen,PHYSICS,0,0,0,0,3
+31,12,Miller,56,Yizhou Huang,BIOLOGY,0,0,0,0,3
+31,12,Miller,56,Yizhou Huang,CHEMISTRY,0,0,0,0,3
+31,12,Miller,56,Yizhou Huang,EARTH_SPACE,0,0,0,0,3
+31,12,Miller,56,Yizhou Huang,ENERGY,0,0,0,0,2
+31,12,Miller,56,Yizhou Huang,MATH,2,0,0,8,3
+31,12,Miller,56,Yizhou Huang,PHYSICS,0,0,0,0,3
+32,4,Clements C,14,Ammar Ashary,BIOLOGY,0,0,0,0,4
+32,4,Clements C,14,Ammar Ashary,CHEMISTRY,0,0,0,0,4
+32,4,Clements C,14,Ammar Ashary,EARTH_SPACE,0,0,0,0,3
+32,4,Clements C,14,Ammar Ashary,ENERGY,1,0,0,4,3
+32,4,Clements C,14,Ammar Ashary,MATH,0,0,0,0,3
+32,4,Clements C,14,Ammar Ashary,PHYSICS,0,0,0,0,4
+32,4,Clements C,15,Augustya Varma,BIOLOGY,3,0,0,12,4
+32,4,Clements C,15,Augustya Varma,CHEMISTRY,0,0,0,0,4
+32,4,Clements C,15,Augustya Varma,EARTH_SPACE,0,0,0,0,3
+32,4,Clements C,15,Augustya Varma,ENERGY,0,0,0,0,3
+32,4,Clements C,15,Augustya Varma,MATH,0,0,0,0,3
+32,4,Clements C,15,Augustya Varma,PHYSICS,0,0,0,0,4
+32,4,Clements C,16,Ethan Zheng,BIOLOGY,0,0,0,0,2
+32,4,Clements C,16,Ethan Zheng,CHEMISTRY,0,0,0,0,2
+32,4,Clements C,16,Ethan Zheng,EARTH_SPACE,0,0,0,0,1
+32,4,Clements C,16,Ethan Zheng,ENERGY,0,0,0,0,2
+32,4,Clements C,16,Ethan Zheng,MATH,0,0,0,0,1
+32,4,Clements C,16,Ethan Zheng,PHYSICS,0,0,0,0,2
+32,4,Clements C,17,Matthew Fernandez,BIOLOGY,0,0,0,0,4
+32,4,Clements C,17,Matthew Fernandez,CHEMISTRY,0,0,0,0,4
+32,4,Clements C,17,Matthew Fernandez,EARTH_SPACE,0,0,0,0,3
+32,4,Clements C,17,Matthew Fernandez,ENERGY,0,0,0,0,3
+32,4,Clements C,17,Matthew Fernandez,MATH,0,0,0,0,3
+32,4,Clements C,17,Matthew Fernandez,PHYSICS,1,0,0,4,4
+32,4,Clements C,18,Rian Shankar,BIOLOGY,0,0,0,0,2
+32,4,Clements C,18,Rian Shankar,CHEMISTRY,0,0,0,0,2
+32,4,Clements C,18,Rian Shankar,EARTH_SPACE,0,0,0,0,2
+32,4,Clements C,18,Rian Shankar,ENERGY,0,0,0,0,1
+32,4,Clements C,18,Rian Shankar,MATH,0,0,0,0,2
+32,4,Clements C,18,Rian Shankar,PHYSICS,0,0,0,0,2
+32,7,Dulles B,29,Akshita Cheraku,BIOLOGY,0,0,0,0,4
+32,7,Dulles B,29,Akshita Cheraku,CHEMISTRY,0,0,0,0,4
+32,7,Dulles B,29,Akshita Cheraku,EARTH_SPACE,0,0,0,0,3
+32,7,Dulles B,29,Akshita Cheraku,ENERGY,1,0,0,4,3
+32,7,Dulles B,29,Akshita Cheraku,MATH,0,0,0,0,3
+32,7,Dulles B,29,Akshita Cheraku,PHYSICS,0,0,0,0,4
+32,7,Dulles B,30,Neel Singal,BIOLOGY,0,0,0,0,4
+32,7,Dulles B,30,Neel Singal,CHEMISTRY,0,0,0,0,4
+32,7,Dulles B,30,Neel Singal,EARTH_SPACE,0,0,0,0,3
+32,7,Dulles B,30,Neel Singal,ENERGY,0,0,0,0,3
+32,7,Dulles B,30,Neel Singal,MATH,1,0,0,4,3
+32,7,Dulles B,30,Neel Singal,PHYSICS,1,0,0,4,4
+32,7,Dulles B,32,Svar Koka,BIOLOGY,1,1,0,0,4
+32,7,Dulles B,32,Svar Koka,CHEMISTRY,0,0,0,0,4
+32,7,Dulles B,32,Svar Koka,EARTH_SPACE,0,0,0,0,3
+32,7,Dulles B,32,Svar Koka,ENERGY,1,0,0,4,3
+32,7,Dulles B,32,Svar Koka,MATH,2,0,0,8,3
+32,7,Dulles B,32,Svar Koka,PHYSICS,1,0,0,4,4
+32,7,Dulles B,33,Veeraj Sirivolu,BIOLOGY,0,0,0,0,4
+32,7,Dulles B,33,Veeraj Sirivolu,CHEMISTRY,2,1,0,4,4
+32,7,Dulles B,33,Veeraj Sirivolu,EARTH_SPACE,0,0,0,0,3
+32,7,Dulles B,33,Veeraj Sirivolu,ENERGY,0,0,0,0,3
+32,7,Dulles B,33,Veeraj Sirivolu,MATH,0,0,0,0,3
+32,7,Dulles B,33,Veeraj Sirivolu,PHYSICS,1,0,0,4,4
+33,5,College Park,19,Andrew Zhang,BIOLOGY,0,0,0,0,4
+33,5,College Park,19,Andrew Zhang,CHEMISTRY,0,0,0,0,4
+33,5,College Park,19,Andrew Zhang,EARTH_SPACE,0,0,0,0,4
+33,5,College Park,19,Andrew Zhang,ENERGY,0,0,0,0,3
+33,5,College Park,19,Andrew Zhang,MATH,0,0,0,0,3
+33,5,College Park,19,Andrew Zhang,PHYSICS,0,0,0,0,4
+33,5,College Park,20,Saketh Komaragiri,BIOLOGY,2,0,0,8,4
+33,5,College Park,20,Saketh Komaragiri,CHEMISTRY,0,0,0,0,4
+33,5,College Park,20,Saketh Komaragiri,EARTH_SPACE,0,0,0,0,4
+33,5,College Park,20,Saketh Komaragiri,ENERGY,1,0,0,4,3
+33,5,College Park,20,Saketh Komaragiri,MATH,0,0,0,0,3
+33,5,College Park,20,Saketh Komaragiri,PHYSICS,0,0,0,0,4
+33,5,College Park,21,Shaan Patel,BIOLOGY,0,0,0,0,4
+33,5,College Park,21,Shaan Patel,CHEMISTRY,0,0,0,0,4
+33,5,College Park,21,Shaan Patel,EARTH_SPACE,0,0,0,0,4
+33,5,College Park,21,Shaan Patel,ENERGY,0,0,0,0,3
+33,5,College Park,21,Shaan Patel,MATH,0,0,0,0,3
+33,5,College Park,21,Shaan Patel,PHYSICS,0,0,0,0,4
+33,5,College Park,22,Shubam Vennu,BIOLOGY,2,0,0,8,4
+33,5,College Park,22,Shubam Vennu,CHEMISTRY,3,0,0,12,4
+33,5,College Park,22,Shubam Vennu,EARTH_SPACE,2,1,0,4,4
+33,5,College Park,22,Shubam Vennu,ENERGY,0,1,0,-4,3
+33,5,College Park,22,Shubam Vennu,MATH,0,0,0,0,3
+33,5,College Park,22,Shubam Vennu,PHYSICS,3,1,0,8,4
+33,11,Lubbock B,48,Aditya Ramkumar,BIOLOGY,0,0,0,0,4
+33,11,Lubbock B,48,Aditya Ramkumar,CHEMISTRY,0,1,0,-4,4
+33,11,Lubbock B,48,Aditya Ramkumar,EARTH_SPACE,1,0,0,4,4
+33,11,Lubbock B,48,Aditya Ramkumar,ENERGY,2,0,0,8,3
+33,11,Lubbock B,48,Aditya Ramkumar,MATH,0,0,0,0,3
+33,11,Lubbock B,48,Aditya Ramkumar,PHYSICS,0,0,0,0,4
+33,11,Lubbock B,49,Eric Chen,BIOLOGY,0,0,0,0,4
+33,11,Lubbock B,49,Eric Chen,CHEMISTRY,0,0,0,0,4
+33,11,Lubbock B,49,Eric Chen,EARTH_SPACE,0,0,0,0,4
+33,11,Lubbock B,49,Eric Chen,ENERGY,0,0,0,0,3
+33,11,Lubbock B,49,Eric Chen,MATH,2,0,0,8,3
+33,11,Lubbock B,49,Eric Chen,PHYSICS,0,0,0,0,4
+33,11,Lubbock B,50,Leo Kim,BIOLOGY,0,0,0,0,2
+33,11,Lubbock B,50,Leo Kim,CHEMISTRY,0,0,0,0,2
+33,11,Lubbock B,50,Leo Kim,EARTH_SPACE,0,0,0,0,2
+33,11,Lubbock B,50,Leo Kim,ENERGY,0,0,0,0,1
+33,11,Lubbock B,50,Leo Kim,MATH,0,0,0,0,1
+33,11,Lubbock B,50,Leo Kim,PHYSICS,0,0,0,0,2
+33,11,Lubbock B,51,Nathan Herrera,BIOLOGY,0,0,0,0,2
+33,11,Lubbock B,51,Nathan Herrera,CHEMISTRY,0,0,0,0,2
+33,11,Lubbock B,51,Nathan Herrera,EARTH_SPACE,0,0,0,0,2
+33,11,Lubbock B,51,Nathan Herrera,ENERGY,0,0,0,0,2
+33,11,Lubbock B,51,Nathan Herrera,MATH,0,0,0,0,2
+33,11,Lubbock B,51,Nathan Herrera,PHYSICS,0,0,0,0,2
+33,11,Lubbock B,52,Ryan Phisitkul,BIOLOGY,0,0,0,0,4
+33,11,Lubbock B,52,Ryan Phisitkul,CHEMISTRY,0,0,0,0,4
+33,11,Lubbock B,52,Ryan Phisitkul,EARTH_SPACE,0,0,0,0,4
+33,11,Lubbock B,52,Ryan Phisitkul,ENERGY,0,0,0,0,3
+33,11,Lubbock B,52,Ryan Phisitkul,MATH,0,0,0,0,3
+33,11,Lubbock B,52,Ryan Phisitkul,PHYSICS,0,0,0,0,4
+34,6,Dulles A,24,Aastik Bhattacharjee,BIOLOGY,0,0,0,0,4
+34,6,Dulles A,24,Aastik Bhattacharjee,CHEMISTRY,0,0,0,0,4
+34,6,Dulles A,24,Aastik Bhattacharjee,EARTH_SPACE,2,1,0,4,4
+34,6,Dulles A,24,Aastik Bhattacharjee,ENERGY,1,0,0,4,3
+34,6,Dulles A,24,Aastik Bhattacharjee,MATH,0,0,0,0,4
+34,6,Dulles A,24,Aastik Bhattacharjee,PHYSICS,0,0,0,0,4
+34,6,Dulles A,25,Arnav Doshi,BIOLOGY,0,0,0,0,4
+34,6,Dulles A,25,Arnav Doshi,CHEMISTRY,1,0,0,4,4
+34,6,Dulles A,25,Arnav Doshi,EARTH_SPACE,0,0,0,0,4
+34,6,Dulles A,25,Arnav Doshi,ENERGY,0,0,0,0,3
+34,6,Dulles A,25,Arnav Doshi,MATH,2,0,0,8,4
+34,6,Dulles A,25,Arnav Doshi,PHYSICS,2,1,0,4,4
+34,6,Dulles A,26,Ronuk Gadamsetty,BIOLOGY,2,1,0,4,4
+34,6,Dulles A,26,Ronuk Gadamsetty,CHEMISTRY,0,0,0,0,4
+34,6,Dulles A,26,Ronuk Gadamsetty,EARTH_SPACE,0,0,0,0,4
+34,6,Dulles A,26,Ronuk Gadamsetty,ENERGY,1,0,0,4,3
+34,6,Dulles A,26,Ronuk Gadamsetty,MATH,0,0,0,0,4
+34,6,Dulles A,26,Ronuk Gadamsetty,PHYSICS,0,0,0,0,4
+34,6,Dulles A,28,Shruthi Ramkumar,BIOLOGY,0,0,0,0,4
+34,6,Dulles A,28,Shruthi Ramkumar,CHEMISTRY,0,0,0,0,4
+34,6,Dulles A,28,Shruthi Ramkumar,EARTH_SPACE,0,0,0,0,4
+34,6,Dulles A,28,Shruthi Ramkumar,ENERGY,0,0,0,0,3
+34,6,Dulles A,28,Shruthi Ramkumar,MATH,0,0,0,0,4
+34,6,Dulles A,28,Shruthi Ramkumar,PHYSICS,0,0,0,0,4
+34,8,Elkins,34,Abhinav Nambi,BIOLOGY,0,0,0,0,4
+34,8,Elkins,34,Abhinav Nambi,CHEMISTRY,0,0,0,0,4
+34,8,Elkins,34,Abhinav Nambi,EARTH_SPACE,0,0,0,0,4
+34,8,Elkins,34,Abhinav Nambi,ENERGY,0,0,0,0,3
+34,8,Elkins,34,Abhinav Nambi,MATH,0,0,0,0,4
+34,8,Elkins,34,Abhinav Nambi,PHYSICS,0,0,0,0,4
+34,8,Elkins,36,Eashan Shetty,BIOLOGY,0,0,0,0,4
+34,8,Elkins,36,Eashan Shetty,CHEMISTRY,0,0,0,0,4
+34,8,Elkins,36,Eashan Shetty,EARTH_SPACE,0,0,0,0,4
+34,8,Elkins,36,Eashan Shetty,ENERGY,0,0,0,0,3
+34,8,Elkins,36,Eashan Shetty,MATH,0,0,0,0,4
+34,8,Elkins,36,Eashan Shetty,PHYSICS,0,0,0,0,4
+34,8,Elkins,37,Krithik Manoharan,BIOLOGY,0,0,0,0,4
+34,8,Elkins,37,Krithik Manoharan,CHEMISTRY,0,0,0,0,4
+34,8,Elkins,37,Krithik Manoharan,EARTH_SPACE,0,0,0,0,4
+34,8,Elkins,37,Krithik Manoharan,ENERGY,0,0,0,0,3
+34,8,Elkins,37,Krithik Manoharan,MATH,2,0,0,8,4
+34,8,Elkins,37,Krithik Manoharan,PHYSICS,2,0,0,8,4
+34,8,Elkins,38,Varrun Athis Rajh,BIOLOGY,2,0,0,8,4
+34,8,Elkins,38,Varrun Athis Rajh,CHEMISTRY,2,0,0,8,4
+34,8,Elkins,38,Varrun Athis Rajh,EARTH_SPACE,2,0,0,8,4
+34,8,Elkins,38,Varrun Athis Rajh,ENERGY,0,1,0,-4,3
+34,8,Elkins,38,Varrun Athis Rajh,MATH,0,0,0,0,4
+34,8,Elkins,38,Varrun Athis Rajh,PHYSICS,0,0,0,0,4
+35,13,Strake Jesuit,57,Andrew Smith,BIOLOGY,0,0,0,0,2
+35,13,Strake Jesuit,57,Andrew Smith,CHEMISTRY,0,0,0,0,2
+35,13,Strake Jesuit,57,Andrew Smith,EARTH_SPACE,0,0,0,0,2
+35,13,Strake Jesuit,57,Andrew Smith,ENERGY,1,0,0,4,1
+35,13,Strake Jesuit,57,Andrew Smith,MATH,0,0,0,0,2
+35,13,Strake Jesuit,57,Andrew Smith,PHYSICS,0,0,0,0,1
+35,13,Strake Jesuit,58,Jeffrey Liu,BIOLOGY,0,0,0,0,4
+35,13,Strake Jesuit,58,Jeffrey Liu,CHEMISTRY,0,0,0,0,4
+35,13,Strake Jesuit,58,Jeffrey Liu,EARTH_SPACE,0,0,0,0,3
+35,13,Strake Jesuit,58,Jeffrey Liu,ENERGY,0,0,0,0,3
+35,13,Strake Jesuit,58,Jeffrey Liu,MATH,1,0,0,4,3
+35,13,Strake Jesuit,58,Jeffrey Liu,PHYSICS,0,0,0,0,4
+35,13,Strake Jesuit,59,Logan Wang,BIOLOGY,0,0,0,0,4
+35,13,Strake Jesuit,59,Logan Wang,CHEMISTRY,1,0,0,4,4
+35,13,Strake Jesuit,59,Logan Wang,EARTH_SPACE,0,0,0,0,3
+35,13,Strake Jesuit,59,Logan Wang,ENERGY,1,0,0,4,3
+35,13,Strake Jesuit,59,Logan Wang,MATH,1,0,0,4,3
+35,13,Strake Jesuit,59,Logan Wang,PHYSICS,1,0,0,4,4
+35,13,Strake Jesuit,60,Sean Boyle,BIOLOGY,0,0,0,0,4
+35,13,Strake Jesuit,60,Sean Boyle,CHEMISTRY,1,0,0,4,4
+35,13,Strake Jesuit,60,Sean Boyle,EARTH_SPACE,1,0,0,4,3
+35,13,Strake Jesuit,60,Sean Boyle,ENERGY,0,0,0,0,3
+35,13,Strake Jesuit,60,Sean Boyle,MATH,0,0,0,0,3
+35,13,Strake Jesuit,60,Sean Boyle,PHYSICS,0,0,0,0,4
+35,13,Strake Jesuit,61,Sebastian Leyton,BIOLOGY,0,0,0,0,2
+35,13,Strake Jesuit,61,Sebastian Leyton,CHEMISTRY,0,0,0,0,2
+35,13,Strake Jesuit,61,Sebastian Leyton,EARTH_SPACE,0,0,0,0,1
+35,13,Strake Jesuit,61,Sebastian Leyton,ENERGY,0,0,0,0,2
+35,13,Strake Jesuit,61,Sebastian Leyton,MATH,0,0,0,0,1
+35,13,Strake Jesuit,61,Sebastian Leyton,PHYSICS,0,0,0,0,3
+35,14,Tompkins,62,Aadi Dhagat,BIOLOGY,0,0,0,0,4
+35,14,Tompkins,62,Aadi Dhagat,CHEMISTRY,0,0,0,0,4
+35,14,Tompkins,62,Aadi Dhagat,EARTH_SPACE,0,0,0,0,3
+35,14,Tompkins,62,Aadi Dhagat,ENERGY,0,0,0,0,3
+35,14,Tompkins,62,Aadi Dhagat,MATH,1,0,0,4,3
+35,14,Tompkins,62,Aadi Dhagat,PHYSICS,0,0,0,0,4
+35,14,Tompkins,63,Harry Liu,BIOLOGY,0,0,0,0,4
+35,14,Tompkins,63,Harry Liu,CHEMISTRY,0,0,0,0,4
+35,14,Tompkins,63,Harry Liu,EARTH_SPACE,0,0,0,0,3
+35,14,Tompkins,63,Harry Liu,ENERGY,0,0,0,0,3
+35,14,Tompkins,63,Harry Liu,MATH,0,0,0,0,3
+35,14,Tompkins,63,Harry Liu,PHYSICS,0,0,0,0,4
+35,14,Tompkins,64,Hemachandra Myneni,BIOLOGY,0,0,0,0,4
+35,14,Tompkins,64,Hemachandra Myneni,CHEMISTRY,1,0,0,4,4
+35,14,Tompkins,64,Hemachandra Myneni,EARTH_SPACE,1,0,0,4,3
+35,14,Tompkins,64,Hemachandra Myneni,ENERGY,0,0,0,0,3
+35,14,Tompkins,64,Hemachandra Myneni,MATH,0,0,0,0,3
+35,14,Tompkins,64,Hemachandra Myneni,PHYSICS,1,0,0,4,4
+35,14,Tompkins,65,Nithin Narendra Kumar,BIOLOGY,2,1,0,4,4
+35,14,Tompkins,65,Nithin Narendra Kumar,CHEMISTRY,0,0,0,0,4
+35,14,Tompkins,65,Nithin Narendra Kumar,EARTH_SPACE,0,0,0,0,3
+35,14,Tompkins,65,Nithin Narendra Kumar,ENERGY,1,0,0,4,3
+35,14,Tompkins,65,Nithin Narendra Kumar,MATH,0,0,0,0,3
+35,14,Tompkins,65,Nithin Narendra Kumar,PHYSICS,0,0,0,0,4
