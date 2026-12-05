@@ -3,9 +3,9 @@
 Generate a passwords CSV for upload_tournament_packets.py.
 
 Each packet gets <prefix>-<word>-<word> (e.g. rice-gecko-swirl), with words from
-the EFF Short Wordlist #1 (scripts/wordlists/). --words 3 adds a third word.
-No word is used twice within one run, and the prefix keeps passwords from
-different tournaments apart.
+the EFF Short Wordlist #1, downloaded from eff.org on each run (needs internet
+access). --words 3 adds a third word. No word is used twice within one run, and
+the prefix keeps passwords from different tournaments apart.
 
 Usage:
     python scripts/generate_packet_passwords.py --prefix rice path/to/packets/ -o rice-passwords.csv [--words 3]
@@ -17,23 +17,31 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import re
 import secrets
 import sys
+import urllib.request
 from pathlib import Path
 
-WORDLIST = Path(__file__).resolve().parent / "wordlists" / "eff_short_wordlist_1.txt"
+
+WORDLIST_URL = "https://www.eff.org/files/2016/09/08/eff_short_wordlist_1.txt"
+# sha256 of the list as published; a different file stops the script rather than changing the passwords' words.
+WORDLIST_SHA256 = "8f5ca830b8bffb6fe39c9736c024a00a6a6411adb3f83a9be8bfeeb6e067ae69"
 
 
 def load_words() -> list[str]:
+    try:
+        with urllib.request.urlopen(WORDLIST_URL, timeout=30) as response:
+            data = response.read()
+    except OSError as e:
+        sys.exit(f"could not download the EFF word list from {WORDLIST_URL}: {e}")
+    if hashlib.sha256(data).hexdigest() != WORDLIST_SHA256:
+        sys.exit(f"the EFF word list at {WORDLIST_URL} has changed; check it and update WORDLIST_SHA256")
     # Lines are "<dice number>\t<word>". Skip words that aren't plain lowercase letters
     # (the list's only one is "yo-yo"), since hyphens separate the words of a password.
-    words = []
-    for line in WORDLIST.read_text(encoding="utf-8").splitlines():
-        word = line.split("\t")[-1].strip()
-        if re.fullmatch(r"[a-z]+", word):
-            words.append(word)
-    return words
+    words = (line.split("\t")[-1].strip() for line in data.decode("utf-8").splitlines())
+    return [w for w in words if re.fullmatch(r"[a-z]+", w)]
 
 
 def natural_key(name: str) -> list:

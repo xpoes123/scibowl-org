@@ -4,7 +4,7 @@ Repo-level scripts. Run them from the repo root unless noted.
 
 ## Tournament packets
 
-- **`generate_packet_passwords.py`**: writes the passwords CSV for a folder of packets, one `<prefix>-<word>-<word>` password per packet (e.g. `rice-gecko-swirl`), with words from the EFF Short Wordlist #1 in [`wordlists/`](./wordlists/) and no word used twice in a run. `--words 3` adds a third word. Refuses to overwrite.
+- **`generate_packet_passwords.py`**: writes the passwords CSV for a folder of packets, one `<prefix>-<word>-<word>` password per packet (e.g. `rice-gecko-swirl`), with words from the EFF Short Wordlist #1 and no word used twice in a run. `--words 3` adds a third word. Refuses to overwrite. Downloads the word list from eff.org on each run and checks it against a pinned checksum, so it needs internet access.
 
   ```bash
   python scripts/generate_packet_passwords.py --prefix rice path/to/packets/ -o rice-passwords.csv [--words 3]
