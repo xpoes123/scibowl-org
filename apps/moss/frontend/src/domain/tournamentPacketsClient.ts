@@ -2,6 +2,7 @@
 
 const ENDPOINT = "/api/tournament-packets";
 const NOT_DEPLOYED_MESSAGE = "Tournament packets are only available on deployed MoSS.";
+const TOO_MANY_ATTEMPTS_MESSAGE = "Too many unlock attempts. Wait a minute and try again.";
 
 export type TournamentPacketSummary = {
   id: string;
@@ -56,6 +57,8 @@ export async function unlockTournamentPacket(slug: string, packetId: string, pas
   });
   const contentType = response.headers.get("content-type") ?? "";
   if (response.ok && contentType.includes("application/json")) return response.text();
+  // Sent by the Vercel firewall's rate limit, whose body is not our JSON.
+  if (response.status === 429) throw new Error(TOO_MANY_ATTEMPTS_MESSAGE);
   await readJsonResponse(response);
   throw new Error(`Request failed (${response.status})`);
 }
