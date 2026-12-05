@@ -1,0 +1,62 @@
+rank,player_id,name,team,games_played,4s,-4s,0s,tossups_heard,tossup_points,points_per_game
+1,7,Eric Zang,Clements A,4,30,2,57,89,112,28.0
+2,33,Krithik Manoharan,Elkins,4,24,0,62,86,96,24.0
+3,23,Arnav Doshi,Dulles A,4,22,3,63,88,76,19.0
+4,44,Aditya Ramkumar,Lubbock B,4,22,4,59,85,72,18.0
+5,15,Augustya Varma,Clements C,4,17,1,59,77,64,16.0
+6,9,Shreyas Chittoor,Clements A,4,18,0,71,89,72,18.0
+7,39,Simon Zhang,Lexington,4,16,2,58,76,56,14.0
+8,37,Akshay Rao,Lexington,4,16,4,48,68,48,12.0
+9,41,Lishan Prado,Lubbock A,4,19,5,60,84,56,14.0
+10,55,Logan Wang,Strake Jesuit,4,13,0,65,78,52,13.0
+11,24,Ronuk Gadamsetty,Dulles A,4,19,5,64,88,56,14.0
+12,30,Veeraj Sirivolu,Dulles B,4,15,2,68,85,52,13.0
+13,34,Varrun Athis Rajh,Elkins,4,20,7,59,86,52,13.0
+14,45,Eric Chen,Lubbock B,4,13,1,71,85,48,12.0
+15,36,Adam Ge,Lexington,4,10,1,55,66,36,9.0
+16,52,Yizhou Huang,Miller,4,13,3,64,80,40,10.0
+17,60,Hemachandra Myneni,Tompkins,4,11,1,69,81,40,10.0
+18,12,Ronit Chheda,Clements B,4,10,1,64,75,36,9.0
+19,29,Svar Koka,Dulles B,4,10,0,75,85,40,10.0
+20,22,Aastik Bhattacharjee,Dulles A,4,13,3,72,88,40,10.0
+21,13,Stephen Tang,Clements B,4,12,4,59,75,32,8.0
+22,56,Sean Boyle,Strake Jesuit,4,8,0,70,78,32,8.0
+23,42,Raaghav Nandana,Lubbock A,4,8,0,76,84,32,8.0
+24,11,Luke Shan,Clements B,4,7,0,68,75,28,7.0
+25,35,Aarin Mugundu,Lexington,3,6,1,51,58,20,6.666666666666667
+26,38,Ayaan Iyer,Lexington,2,4,1,31,36,12,6.0
+27,40,Hansong Zuo,Lubbock A,4,8,2,74,84,24,6.0
+28,6,Annabelle Xue,Clements A,4,5,0,84,89,20,5.0
+29,10,Andrew Chen,Clements B,4,4,0,71,75,16,4.0
+30,14,Ammar Ashary,Clements C,4,3,0,55,58,12,3.0
+31,20,Shaan Patel,College Park,4,9,5,64,78,16,4.0
+32,21,Varun Venkataraman,College Park,4,5,1,72,78,16,4.0
+33,18,Rian Shankar,Clements C,3,2,0,37,39,8,2.6666666666666665
+34,49,Arthur Stoecker,Miller,4,5,1,74,80,16,4.0
+35,61,Nithin Narendra Kumar,Tompkins,4,7,3,71,81,16,4.0
+36,4,Lalitha Pachigolla,BASIS Pflugerville,4,5,1,78,84,16,4.0
+37,43,Seonho Choi,Lubbock A,4,5,1,78,84,16,4.0
+38,32,Eashan Shetty,Elkins,4,4,0,82,86,16,4.0
+39,16,Ethan Zheng,Clements C,4,3,0,63,66,12,3.0
+40,54,Jeffrey Liu,Strake Jesuit,4,2,0,49,51,8,2.0
+41,19,Saketh Komaragiri,College Park,4,3,0,75,78,12,3.0
+42,50,Elainne Sun,Miller,4,3,0,77,80,12,3.0
+43,1,Aahana Hampapur,BASIS Pflugerville,2,1,0,27,28,4,2.0
+44,48,Ryan Phisitkul,Lubbock B,4,3,0,82,85,12,3.0
+45,53,Andrew Smith,Strake Jesuit,4,2,0,56,58,8,2.0
+46,58,Aadi Dhagat,Tompkins,4,2,0,79,81,8,2.0
+47,2,Abhiram Kommuri,BASIS Pflugerville,4,3,1,80,84,8,2.0
+48,31,Anirudh Mohan,Elkins,4,2,0,84,86,8,2.0
+49,25,Shivansh Shukla,Dulles A,2,1,0,45,46,4,2.0
+50,57,Sebastian Leyton,Strake Jesuit,4,1,0,46,47,4,1.0
+51,47,Nathan Herrera,Lubbock B,3,2,1,47,50,4,1.3333333333333333
+52,51,Marianne Nguyen,Miller,4,8,7,65,80,4,1.0
+53,59,Harry Liu,Tompkins,4,1,0,80,81,4,1.0
+54,27,Neel Singal,Dulles B,4,1,0,84,85,4,1.0
+55,8,Matthew Chen,Clements A,4,3,2,84,89,4,1.0
+56,3,Anagha Krishnaraj,BASIS Pflugerville,3,0,0,56,56,0,0.0
+57,46,Leo Kim,Lubbock B,2,0,0,35,35,0,0.0
+58,26,Shruthi Ramkumar,Dulles A,2,0,0,42,42,0,0.0
+59,5,Tanush Chittem,BASIS Pflugerville,4,1,1,82,84,0,0.0
+60,17,Matthew Fernandez,Clements C,4,1,2,65,68,-4,-1.0
+61,28,Soham Mittal,Dulles B,4,0,2,83,85,-8,-2.0
