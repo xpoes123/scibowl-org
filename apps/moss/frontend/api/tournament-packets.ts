@@ -11,6 +11,7 @@ type VercelRequest = {
   method?: string;
   query?: Record<string, string | string[] | undefined>;
   body?: unknown;
+  headers?: Record<string, string | string[] | undefined>;
 };
 
 type VercelResponse = {
@@ -148,7 +149,7 @@ async function handleList(config: S3Config, slug: string): Promise<string> {
   });
 }
 
-async function handleUnlock(config: S3Config, body: unknown): Promise<string> {
+async function handleUnlock(config: S3Config, body: unknown, clientIp: string): Promise<string> {
   const rec = (typeof body === "string" ? JSON.parse(body) : body) as Record<string, unknown> | null;
   if (!rec || typeof rec !== "object") throw new HttpError(400, "Request body must be an object.");
   const slug = requireSlug(rec.slug);
@@ -162,7 +163,13 @@ async function handleUnlock(config: S3Config, body: unknown): Promise<string> {
   const manifest = await loadManifest(config, slug);
   const entry = manifest.packets.find((p) => p.id === packetId);
   if (!entry) throw new HttpError(404, "Packet not found.");
-  if (!(await verifyPassword(password, entry.password))) throw new HttpError(401, "Incorrect password.");
+  if (!(await verifyPassword(password, entry.password))) {
+    // Searchable in Vercel's logs, to spot guessing. Never log the attempted password.
+    console.warn(
+      JSON.stringify({ event: "tournament_packet_unlock_failed", slug, packet_id: packetId, ip: clientIp }),
+    );
+    throw new HttpError(401, "Incorrect password.");
+  }
 
   if (!entry.object_key.startsWith(`${slug}/`)) throw new HttpError(502, "Packet manifest has an invalid object key.");
   const packetBytes = await s3GetBytes(config, entry.object_key);
@@ -171,6 +178,13 @@ async function handleUnlock(config: S3Config, body: unknown): Promise<string> {
     throw new HttpError(502, "Packet file does not match its manifest checksum.");
   }
   return new TextDecoder("utf-8").decode(packetBytes);
+}
+
+// Vercel sets both headers to the caller's address, overwriting any the caller sent.
+function clientIpOf(req: VercelRequest): string {
+  const header = req.headers?.["x-real-ip"] ?? req.headers?.["x-forwarded-for"];
+  const value = Array.isArray(header) ? header[0] : header;
+  return value?.split(",")[0].trim() || "unknown";
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -184,7 +198,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const slug = Array.isArray(rawSlug) ? rawSlug[0] : rawSlug;
       payload = slug === undefined ? await handleIndex(config) : await handleList(config, requireSlug(slug));
     } else if (req.method === "POST") {
-      payload = await handleUnlock(readS3Config(), req.body);
+      payload = await handleUnlock(readS3Config(), req.body, clientIpOf(req));
     } else {
       res.setHeader("Allow", "GET, POST");
       throw new HttpError(405, "Method not allowed");
