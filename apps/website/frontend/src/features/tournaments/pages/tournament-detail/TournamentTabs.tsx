@@ -17,6 +17,7 @@ import { PlayerDetailView } from "./PlayerDetailView";
 import { BuzzpointsView } from "./BuzzpointsView";
 import { tuhScaleFromManifest } from "./statsRates";
 import { buildRoundOptions } from "./roundOptions";
+import { ResultsViewHeader } from "./ResultsViewHeader";
 
 type TournamentTabsProps = {
   tournament: TournamentDetail;
@@ -706,9 +707,6 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
 
       {showRoundSubnav && (
         <div className="sbTabSubNav sbTabSubNavWrap" role="navigation" aria-label="Rounds">
-          <span className="sbMuted sbSmall shrink-0 py-2 pl-2 pr-1 leading-none" aria-hidden="true">
-            Round:
-          </span>
           {roundSubnavOptions.map((o) => (
             <button
               key={o.value}
@@ -883,7 +881,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
                     ) : hasStandings && standings ? (
                       standingsView === "individuals" ? (
                         <div>
-                          <h3 className="m-0 text-sm font-semibold">Individual Standings ({standingsLabel})</h3>
+                          <ResultsViewHeader title={`Individual Standings (${standingsLabel})`} />
                           <div className="sbTopSpace">
                             {standings.individual_standings.length > 0 ? (
                               <IndividualStandingsTable
@@ -905,7 +903,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
                         </div>
                       ) : (
                         <div>
-                          <h3 className="m-0 text-sm font-semibold">Team Standings ({standingsLabel})</h3>
+                          <ResultsViewHeader title={`Team Standings (${standingsLabel})`} />
                           <div className="sbTopSpace">
                             <TeamStandingsTable
                               rows={standings.team_standings}

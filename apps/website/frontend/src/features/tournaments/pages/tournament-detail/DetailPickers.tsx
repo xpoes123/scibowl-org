@@ -1,6 +1,7 @@
 import { ChevronRightIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { useMemo, useState } from "react";
 import type { PickerPlayer, PickerTeam } from "./detailPickerData";
+import { ResultsViewHeader } from "./ResultsViewHeader";
 
 export function DetailBackLink({ label, onClick }: { label: string; onClick: () => void }) {
   return (
@@ -11,13 +12,21 @@ export function DetailBackLink({ label, onClick }: { label: string; onClick: () 
 }
 
 // Rows follow the Packets list (PacketSetRow); player tiles follow the Field tab roster.
-export function TeamPicker({ teams, onSelect }: { teams: PickerTeam[]; onSelect: (teamId: number) => void }) {
+export function TeamPicker({
+  teams,
+  scopeLabel,
+  onSelect,
+}: {
+  teams: PickerTeam[];
+  scopeLabel: string;
+  onSelect: (teamId: number) => void;
+}) {
   if (teams.length === 0) return <p className="sbMuted">No teams were found for this report.</p>;
 
   return (
-    <div className="sbTabStack">
-      <p className="sbMuted sbSmall">Choose a team to see its games and player statistics.</p>
-      <div className="sbTeamList">
+    <div>
+      <ResultsViewHeader title={`Teams (${scopeLabel})`} />
+      <div className="sbTeamList sbTopSpace">
         <div className="sbRows" aria-label="Teams">
           {teams.map((t) => (
             <button key={t.id} type="button" className="sbTournamentRow text-left" onClick={() => onSelect(t.id)}>
@@ -48,10 +57,12 @@ export function TeamPicker({ teams, onSelect }: { teams: PickerTeam[]; onSelect:
 export function PlayerPicker({
   teams,
   players,
+  scopeLabel,
   onSelect,
 }: {
   teams: PickerTeam[];
   players: PickerPlayer[];
+  scopeLabel: string;
   onSelect: (playerId: number) => void;
 }) {
   const [query, setQuery] = useState("");
@@ -80,44 +91,47 @@ export function PlayerPicker({
   if (players.length === 0) return <p className="sbMuted">No players were found for this report.</p>;
 
   return (
-    <div className="sbTabStack">
-      <div className="sbListingControls">
-        <label className="sbField">
-          <span className="sbFieldLabel">Find a player</span>
-          <div className="sbInputWithIcon">
+    <div>
+      <ResultsViewHeader
+        title={`Players (${scopeLabel})`}
+        control={
+          <div className="sbInputWithIcon w-60 max-w-full">
             <MagnifyingGlassIcon className="sbInputIcon" aria-hidden="true" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="sbInput sbInputPadded"
-              placeholder={"Player or team…"}
+              placeholder={"Find a player or team…"}
+              aria-label="Find a player or team"
             />
           </div>
-        </label>
-      </div>
+        }
+      />
 
-      {groups.length === 0 ? (
-        <div className="sbEmptyState">
-          <p className="sbMuted">No players match your search.</p>
-          <button type="button" className="sbPageButton sbTopSpace" onClick={() => setQuery("")}>
-            Clear search
-          </button>
-        </div>
-      ) : (
-        groups.map((g) => (
-          <div key={g.key}>
-            <h3 className="m-0 text-sm font-semibold">{g.teamName}</h3>
-            <div className="sbRosterGrid sbTopSpace">
-              {g.players.map((p) => (
-                <button key={p.id} type="button" className="sbRosterRow text-left" onClick={() => onSelect(p.id)}>
-                  <div className="sbStrong sbMinW0 sbRosterName">{p.name}</div>
-                </button>
-              ))}
-            </div>
+      <div className="sbTabStack sbTopSpace">
+        {groups.length === 0 ? (
+          <div className="sbEmptyState">
+            <p className="sbMuted">No players match your search.</p>
+            <button type="button" className="sbPageButton sbTopSpace" onClick={() => setQuery("")}>
+              Clear search
+            </button>
           </div>
-        ))
-      )}
+        ) : (
+          groups.map((g) => (
+            <div key={g.key}>
+              <h4 className="m-0 text-sm font-semibold">{g.teamName}</h4>
+              <div className="sbRosterGrid sbTopSpace">
+                {g.players.map((p) => (
+                  <button key={p.id} type="button" className="sbRosterRow text-left" onClick={() => onSelect(p.id)}>
+                    <div className="sbStrong sbMinW0 sbRosterName">{p.name}</div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))
+        )}
+      </div>
     </div>
   );
 }

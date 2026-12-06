@@ -3,6 +3,7 @@ import { formatPacketOrRoundLabel } from "./statsText";
 import { comparePointsPerTuh, formatPointsPerTuh, pointsPerTuh, pointsPerTuhLabel } from "./statsRates";
 import { DetailBackLink, TeamPicker } from "./DetailPickers";
 import { buildPickerTeams } from "./detailPickerData";
+import { ResultsViewHeader } from "./ResultsViewHeader";
 import type { TeamStandingsRow } from "../../types";
 
 type TeamDetailViewProps = {
@@ -45,13 +46,17 @@ function formatFixedNumber(value: number, digits = 2): string {
 function DataTable({
   headers,
   rows,
+  caption,
 }: {
   headers: Array<{ key: string; label: string; numeric?: boolean }>;
   rows: Array<Record<string, ReactNode> & { __key?: string }>;
+  // Screen-reader name, for a table whose visible title is the view header.
+  caption?: string;
 }) {
   return (
     <div className="sbDataTableWrap">
       <table className="sbDataTable">
+        {caption ? <caption className="sr-only">{caption}</caption> : null}
         <thead>
           <tr>
             {headers.map((h) => (
@@ -411,24 +416,27 @@ export function TeamDetailView({
     return out;
   }, [categoryKey, gamePlayers, gamePlayersByCategory, isCategoryMode, onPlayerSelect, selectedTeamId, tuhScale]);
 
+  const scopeLabel = isCategoryMode ? (categoryLabel ?? categoryKey) : "Overall";
+
   if (!selectedTeam) {
-    return <TeamPicker teams={pickerTeams} onSelect={(teamId) => onTeamChange(String(teamId))} />;
+    return <TeamPicker teams={pickerTeams} scopeLabel={scopeLabel} onSelect={(teamId) => onTeamChange(String(teamId))} />;
   }
 
   return (
     <div className="sbTabStack">
-      <div className="flex flex-col items-start gap-1.5">
-        <DetailBackLink label="All teams" onClick={() => onTeamChange("")} />
-        <h3 className="m-0 text-base font-semibold">
-          {selectedTeam.name}
-          {selectedTeam.record ? <span className="sbMuted sbSmall font-normal tabular-nums"> {selectedTeam.record}</span> : null}
-        </h3>
-      </div>
-
       <div>
-        <h3 className="m-0 text-sm font-semibold">{isCategoryMode ? `Games (${categoryLabel ?? categoryKey})` : "Games"}</h3>
+        <ResultsViewHeader
+          title={
+            <>
+              {selectedTeam.name}
+              {selectedTeam.record ? <span className="sbMuted font-normal tabular-nums"> · {selectedTeam.record}</span> : null} ({scopeLabel})
+            </>
+          }
+          control={<DetailBackLink label="All teams" onClick={() => onTeamChange("")} />}
+        />
         <div className="sbTopSpace">
           <DataTable
+            caption={`Games (${scopeLabel})`}
             headers={
               isCategoryMode
                 ? [

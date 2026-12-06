@@ -2,6 +2,7 @@ import { useMemo, type ReactNode } from "react";
 import { formatPacketOrRoundLabel } from "./statsText";
 import { DetailBackLink, PlayerPicker } from "./DetailPickers";
 import { buildPickerPlayers, buildPickerTeams } from "./detailPickerData";
+import { ResultsViewHeader } from "./ResultsViewHeader";
 import type { TeamStandingsRow } from "../../types";
 
 type PlayerDetailViewProps = {
@@ -37,13 +38,17 @@ function formatRoundLabel(roundNumber: number | null, roundName: string, packetN
 function DataTable({
   headers,
   rows,
+  caption,
 }: {
   headers: Array<{ key: string; label: string; numeric?: boolean }>;
   rows: Array<Record<string, ReactNode> & { __key?: string }>;
+  // Screen-reader name, for a table whose visible title is the view header.
+  caption?: string;
 }) {
   return (
     <div className="sbDataTableWrap">
       <table className="sbDataTable">
+        {caption ? <caption className="sr-only">{caption}</caption> : null}
         <thead>
           <tr>
             {headers.map((h) => (
@@ -256,41 +261,51 @@ export function PlayerDetailView({
     return (selectedPlayerRows[0].player_name ?? "").trim();
   }, [selectedPlayerRows]);
 
+  const scopeLabel = isCategoryMode ? (categoryLabel ?? categoryKey) : "Overall";
+
   if (selectedPlayerId === null) {
-    return <PlayerPicker teams={pickerTeams} players={pickerPlayers} onSelect={(playerId) => onPlayerChange(String(playerId))} />;
+    return (
+      <PlayerPicker
+        teams={pickerTeams}
+        players={pickerPlayers}
+        scopeLabel={scopeLabel}
+        onSelect={(playerId) => onPlayerChange(String(playerId))}
+      />
+    );
   }
 
   return (
     <div className="sbTabStack">
-      <div className="flex flex-col items-start gap-1.5">
-        <DetailBackLink label="All players" onClick={() => onPlayerChange("")} />
-        <h3 className="m-0 text-base font-semibold">
-          {playerName}
-          {teamName ? (
-            <>
-              {" ("}
-              {onTeamSelect && teamId !== null ? (
-                <button
-                  type="button"
-                  className="sbInlineLink"
-                  style={{ background: "none", border: "none", padding: 0, cursor: "pointer" }}
-                  onClick={() => onTeamSelect(teamId)}
-                >
-                  {teamName}
-                </button>
-              ) : (
-                teamName
-              )}
-              {")"}
-            </>
-          ) : null}
-        </h3>
-      </div>
-
       <div>
-        <h3 className="m-0 text-sm font-semibold">{isCategoryMode ? `Games (${categoryLabel ?? categoryKey})` : "Games"}</h3>
+        <ResultsViewHeader
+          title={
+            <>
+              {playerName}
+              {teamName ? (
+                <>
+                  {" · "}
+                  {onTeamSelect && teamId !== null ? (
+                    <button
+                      type="button"
+                      className="sbInlineLink"
+                      style={{ background: "none", border: "none", padding: 0, cursor: "pointer" }}
+                      onClick={() => onTeamSelect(teamId)}
+                    >
+                      {teamName}
+                    </button>
+                  ) : (
+                    teamName
+                  )}
+                </>
+              ) : null}{" "}
+              ({scopeLabel})
+            </>
+          }
+          control={<DetailBackLink label="All players" onClick={() => onPlayerChange("")} />}
+        />
         <div className="sbTopSpace">
           <DataTable
+            caption={`Games (${scopeLabel})`}
             headers={
               isCategoryMode
                 ? [
