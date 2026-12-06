@@ -134,6 +134,23 @@ function scrollChildIntoViewX(container: HTMLElement, child: HTMLElement, behavi
   container.scrollTo({ left: Math.max(0, targetLeft), behavior });
 }
 
+// Tab rows hide their scroll bars, so a plain (vertical) mouse wheel over a row that overflows
+// scrolls it sideways. At either end of the row the wheel scrolls the page as usual.
+function scrollTabRowOnWheel(e: WheelEvent) {
+  if (e.shiftKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+  const row = (e.target as Element | null)?.closest<HTMLElement>(".sbTabNav, .sbTabSubNav");
+  if (!row) return;
+
+  const maxLeft = row.scrollWidth - row.clientWidth;
+  if (maxLeft <= 0) return;
+  if (e.deltaY < 0 && row.scrollLeft <= 0) return;
+  if (e.deltaY > 0 && row.scrollLeft >= maxLeft - 1) return;
+
+  e.preventDefault();
+  const lineHeight = 16;
+  row.scrollLeft += e.deltaMode === WheelEvent.DOM_DELTA_LINE ? e.deltaY * lineHeight : e.deltaY;
+}
+
 function OverviewSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="py-6 first:pt-0 border-t border-[var(--sb-border)] first:border-t-0">
@@ -164,6 +181,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
   const [reportKeyTouched, setReportKeyTouched] = useState<boolean>(false);
 
   const [activeTab, setActiveTab] = useState<TabId>("overview");
+  const tabsCardRef = useRef<HTMLDivElement | null>(null);
   const tabNavRef = useRef<HTMLDivElement | null>(null);
   const statsReportsSubNavRef = useRef<HTMLDivElement | null>(null);
   const standingsModeSubNavRef = useRef<HTMLDivElement | null>(null);
@@ -574,13 +592,22 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
     scrollChildIntoViewX(nav, activeButton, reducedMotion ? "auto" : "smooth");
   }, [showStandingsSubnav, standingsCategoryKey]);
 
+  // One listener on the card covers every tab row, including rows that mount later.
+  // Non-passive so the handler can stop the page from scrolling while a row scrolls.
+  useEffect(() => {
+    const card = tabsCardRef.current;
+    if (!card) return;
+    card.addEventListener("wheel", scrollTabRowOnWheel, { passive: false });
+    return () => card.removeEventListener("wheel", scrollTabRowOnWheel);
+  }, []);
+
   // The round row wraps instead of scrolling, so it needs no scroll-into-view effect.
   const showRoundSubnav = !isUpcoming && isGamesOrRoundsTab && roundOptions.length > 0;
   const roundSubnavOptions = activeTab === "games" ? gamesRoundOptions : compactRounds.options;
   const roundSubnavValue = activeTab === "games" ? gamesRoundValue : roundReportValue;
 
   return (
-    <div className="card sbTabsCard" aria-label="Tournament details">
+    <div ref={tabsCardRef} className="card sbTabsCard" aria-label="Tournament details">
       <div ref={tabNavRef} className="sbTabNav" role="tablist" aria-label="Tournament sections">
         {tabs.map((tab) => (
           <button

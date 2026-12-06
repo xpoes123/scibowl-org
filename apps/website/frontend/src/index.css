@@ -1237,6 +1237,17 @@ img {
   border-bottom: 0;
 }
 
+/* Tab rows still scroll sideways (swipe, trackpad, mouse wheel via TournamentTabs) but show no scroll bar */
+.sbTabNav,
+.sbTabSubNav {
+  scrollbar-width: none;
+}
+
+.sbTabNav::-webkit-scrollbar,
+.sbTabSubNav::-webkit-scrollbar {
+  display: none;
+}
+
 .sbTabSubNav {
   display: flex;
   gap: 4px;
