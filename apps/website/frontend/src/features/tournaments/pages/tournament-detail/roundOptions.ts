@@ -1,12 +1,18 @@
 import { formatPacketOrRoundLabel } from "./statsText";
 
-// `label` is what the tab shows; `fullLabel` is the round's full name (for screen readers and tooltips).
+// `label` is what the tab shows (the round number); `fullLabel` is the round's full name,
+// e.g. "Round 6: Double Elimination 1" (for screen readers, tooltips and the section heading).
 export type RoundOption = { value: string; label: string; fullLabel: string };
 
 function toIntOrNull(raw: string | undefined): number | null {
   if (!raw) return null;
   const n = Number.parseInt(raw, 10);
   return Number.isFinite(n) ? n : null;
+}
+
+function fullRoundLabel(roundNumber: number, name: string): string {
+  const numbered = `Round ${roundNumber}`;
+  return name.toLowerCase() === numbered.toLowerCase() ? numbered : `${numbered}: ${name}`;
 }
 
 // Rounds that have at least one game, in round order, then "Unassigned" if any game has no round.
@@ -31,25 +37,9 @@ export function buildRoundOptions(games: Array<Record<string, string>> | null, r
     .sort((a, b) => a - b)
     .map((roundNumber) => {
       const m = meta.get(roundNumber);
-      const label = formatPacketOrRoundLabel(roundNumber, m?.round_name ?? "", m?.packet_name ?? "");
-      return { value: String(roundNumber), label, fullLabel: label };
+      const name = formatPacketOrRoundLabel(roundNumber, m?.round_name ?? "", m?.packet_name ?? "");
+      return { value: String(roundNumber), label: String(roundNumber), fullLabel: fullRoundLabel(roundNumber, name) };
     });
   if (hasUnassigned) out.push({ value: "_unassigned", label: "Unassigned", fullLabel: "Unassigned" });
   return out;
-}
-
-// When every round is "<same name> <number>" (e.g. "Double Elimination 1" … "Double Elimination 9"),
-// returns that name and options labeled by number only, so the row fits without scrolling.
-// Otherwise returns the options unchanged and no prefix.
-export function compactRoundOptions(options: RoundOption[]): { prefix: string | null; options: RoundOption[] } {
-  const numbered = options.filter((o) => o.value !== "_unassigned");
-  const parts = numbered.map((o) => o.fullLabel.match(/^(.*\S)\s+(\d+)$/));
-  const prefixes = new Set(parts.map((p) => p?.[1].toLowerCase()));
-  if (numbered.length < 2 || parts.some((p) => !p) || prefixes.size !== 1) return { prefix: null, options };
-
-  const shortLabel = new Map(numbered.map((o, i) => [o.value, parts[i]![2]]));
-  return {
-    prefix: parts[0]![1],
-    options: options.map((o) => ({ ...o, label: shortLabel.get(o.value) ?? o.label })),
-  };
 }

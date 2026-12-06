@@ -16,7 +16,7 @@ import { TeamDetailView } from "./TeamDetailView";
 import { PlayerDetailView } from "./PlayerDetailView";
 import { BuzzpointsView } from "./BuzzpointsView";
 import { tuhScaleFromManifest } from "./statsRates";
-import { buildRoundOptions, compactRoundOptions } from "./roundOptions";
+import { buildRoundOptions } from "./roundOptions";
 
 type TournamentTabsProps = {
   tournament: TournamentDetail;
@@ -201,19 +201,14 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
     if (next !== reportKey) setReportKey(next);
   }, [defaultReportKey, reportKey, reportKeyTouched, reports, standingsEnabled]);
 
-  // Games and Rounds are split by phase (every report except Combined) when there are at least two phases.
-  const phaseReports = useMemo(() => (reports ?? []).filter((r) => r.key !== "combined"), [reports]);
-  const gamesByPhase = hasCombinedReport && phaseReports.length >= 2;
   const isGamesOrRoundsTab = activeTab === "games" || activeTab === "rounds";
 
+  // Games and Rounds use the Combined report when there is one, so their round numbers run across the whole tournament.
   const effectiveReportKey = useMemo(() => {
     if (!hasCombinedReport) return reportKey;
     if (activeTab === "results") return reportKey;
-    if (gamesByPhase && isGamesOrRoundsTab) {
-      return phaseReports.some((r) => r.key === reportKey) ? reportKey : phaseReports[0].key;
-    }
     return "combined";
-  }, [activeTab, gamesByPhase, hasCombinedReport, isGamesOrRoundsTab, phaseReports, reportKey]);
+  }, [activeTab, hasCombinedReport, reportKey]);
 
   const selectedReport = useMemo(() => {
     if (!reports) return null;
@@ -263,11 +258,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
   const [roundValue, setRoundValue] = useState<string>("all");
 
   const roundOptions = useMemo(() => buildRoundOptions(gameRows, roundRows), [gameRows, roundRows]);
-  const compactRounds = useMemo(() => compactRoundOptions(roundOptions), [roundOptions]);
-  const gamesRoundOptions = useMemo(
-    () => [{ value: "all", label: compactRounds.prefix ? "All" : "All Rounds", fullLabel: "All Rounds" }, ...compactRounds.options],
-    [compactRounds],
-  );
+  const gamesRoundOptions = useMemo(() => [{ value: "all", label: "All", fullLabel: "All Rounds" }, ...roundOptions], [roundOptions]);
   // Games falls back to all rounds; Rounds has no "all" view, so it falls back to the first round.
   const gamesRoundValue = gamesRoundOptions.some((o) => o.value === roundValue) ? roundValue : "all";
   const roundReportValue = roundOptions.some((o) => o.value === roundValue) ? roundValue : (roundOptions[0]?.value ?? roundValue);
@@ -447,10 +438,9 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
 
     const next = new URLSearchParams(searchParams);
 
-    if (activeTab === "results" || !hasCombinedReport || (gamesByPhase && isGamesOrRoundsTab)) {
+    if (activeTab === "results" || !hasCombinedReport) {
       const defaultForUrl = statsReportsIndex?.default_report_key ?? reports?.[0]?.key ?? "combined";
-      // Round numbers are per phase, so Games and Rounds always record the phase they show.
-      if (effectiveReportKey && effectiveReportKey !== defaultForUrl) next.set("statsReport", effectiveReportKey);
+      if (reportKey && reportKey !== defaultForUrl) next.set("statsReport", reportKey);
       else next.delete("statsReport");
     } else {
       next.delete("statsReport");
@@ -504,10 +494,8 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
     setSearchParams(next, { replace: true });
   }, [
     activeTab,
-    effectiveReportKey,
-    gamesByPhase,
-    isGamesOrRoundsTab,
     playerValue,
+    reportKey,
     roundValue,
     reports,
     searchParams,
@@ -549,10 +537,8 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
     (reports?.length ?? 0) > 1 &&
     (
       activeTab === "results" ||
-      (!hasCombinedReport && isGamesOrRoundsTab) ||
-      (gamesByPhase && isGamesOrRoundsTab)
+      (!hasCombinedReport && isGamesOrRoundsTab)
     );
-  const subnavReports = gamesByPhase && isGamesOrRoundsTab ? phaseReports : reports;
   const showStandingsModeSubnav = activeTab === "results" && standingsEnabled;
   const showStandingsSubnav = activeTab === "results" && categories.length > 0;
 
@@ -603,8 +589,10 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
 
   // The round row wraps instead of scrolling, so it needs no scroll-into-view effect.
   const showRoundSubnav = !isUpcoming && isGamesOrRoundsTab && roundOptions.length > 0;
-  const roundSubnavOptions = activeTab === "games" ? gamesRoundOptions : compactRounds.options;
+  const roundSubnavOptions = activeTab === "games" ? gamesRoundOptions : roundOptions;
   const roundSubnavValue = activeTab === "games" ? gamesRoundValue : roundReportValue;
+  // Shown as the Games / Rounds heading, so the full round name is visible (not only in tooltips).
+  const roundHeading = showRoundSubnav ? (roundSubnavOptions.find((o) => o.value === roundSubnavValue)?.fullLabel ?? null) : null;
 
   return (
     <div ref={tabsCardRef} className="card sbTabsCard" aria-label="Tournament details">
@@ -629,9 +617,9 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
         ))}
       </div>
 
-      {showStatsReportsSubnav && subnavReports && (
+      {showStatsReportsSubnav && reports && (
         <div ref={statsReportsSubNavRef} className="sbTabSubNav" role="navigation" aria-label="Stats reports">
-          {subnavReports.map((r) => (
+          {reports.map((r) => (
             <button
               key={r.key}
               type="button"
@@ -640,8 +628,6 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
               onClick={() => {
                 setReportKey(r.key);
                 setReportKeyTouched(true);
-                // Round numbers restart in each phase, so a new phase starts on its first view.
-                if (isGamesOrRoundsTab && r.key !== effectiveReportKey) setRoundValue("all");
               }}
             >
               {r.label}
@@ -717,7 +703,9 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
 
       {showRoundSubnav && (
         <div className="sbTabSubNav sbTabSubNavWrap" role="navigation" aria-label="Rounds">
-          {compactRounds.prefix ? <span className="sbMuted sbSmall shrink-0 py-2 pl-2 pr-1 leading-none">{compactRounds.prefix}:</span> : null}
+          <span className="sbMuted sbSmall shrink-0 py-2 pl-2 pr-1 leading-none" aria-hidden="true">
+            Round:
+          </span>
           {roundSubnavOptions.map((o) => (
             <button
               key={o.value}
@@ -949,7 +937,12 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
         {activeTab === "games" && (
           <div role="tabpanel" id="tab-panel-games" aria-labelledby="tab-games">
             <section className="sbTabSection">
-              <div className="sbTabSectionBody" style={{ marginTop: 0 }}>
+              {roundHeading ? (
+                <header className="sbSectionHeader">
+                  <h2 className="sbSectionTitle">{roundHeading}</h2>
+                </header>
+              ) : null}
+              <div className="sbTabSectionBody" style={roundHeading ? undefined : { marginTop: 0 }}>
                 {isUpcoming ? (
                   <p className="sbMuted">Games will be available after the tournament.</p>
                 ) : (
@@ -975,7 +968,12 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
         {activeTab === "rounds" && (
           <div role="tabpanel" id="tab-panel-rounds" aria-labelledby="tab-rounds">
             <section className="sbTabSection">
-              <div className="sbTabSectionBody" style={{ marginTop: 0 }}>
+              {roundHeading ? (
+                <header className="sbSectionHeader">
+                  <h2 className="sbSectionTitle">{roundHeading}</h2>
+                </header>
+              ) : null}
+              <div className="sbTabSectionBody" style={roundHeading ? undefined : { marginTop: 0 }}>
                 {isUpcoming ? (
                   <p className="sbMuted">Rounds will be available after the tournament.</p>
                 ) : (
