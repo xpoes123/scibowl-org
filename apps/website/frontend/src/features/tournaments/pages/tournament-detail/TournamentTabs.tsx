@@ -184,11 +184,19 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
     if (next !== reportKey) setReportKey(next);
   }, [defaultReportKey, reportKey, reportKeyTouched, reports, standingsEnabled]);
 
+  // Games and Rounds are split by phase (every report except Combined) when there are at least two phases.
+  const phaseReports = useMemo(() => (reports ?? []).filter((r) => r.key !== "combined"), [reports]);
+  const gamesByPhase = hasCombinedReport && phaseReports.length >= 2;
+  const isGamesOrRoundsTab = activeTab === "games" || activeTab === "rounds";
+
   const effectiveReportKey = useMemo(() => {
     if (!hasCombinedReport) return reportKey;
     if (activeTab === "results") return reportKey;
+    if (gamesByPhase && isGamesOrRoundsTab) {
+      return phaseReports.some((r) => r.key === reportKey) ? reportKey : phaseReports[0].key;
+    }
     return "combined";
-  }, [activeTab, hasCombinedReport, reportKey]);
+  }, [activeTab, gamesByPhase, hasCombinedReport, isGamesOrRoundsTab, phaseReports, reportKey]);
 
   const selectedReport = useMemo(() => {
     if (!reports) return null;
@@ -418,9 +426,10 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
 
     const next = new URLSearchParams(searchParams);
 
-    if (activeTab === "results" || !hasCombinedReport) {
+    if (activeTab === "results" || !hasCombinedReport || (gamesByPhase && isGamesOrRoundsTab)) {
       const defaultForUrl = statsReportsIndex?.default_report_key ?? reports?.[0]?.key ?? "combined";
-      if (reportKey && reportKey !== defaultForUrl) next.set("statsReport", reportKey);
+      // Round numbers are per phase, so Games and Rounds always record the phase they show.
+      if (effectiveReportKey && effectiveReportKey !== defaultForUrl) next.set("statsReport", effectiveReportKey);
       else next.delete("statsReport");
     } else {
       next.delete("statsReport");
@@ -474,8 +483,10 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
     setSearchParams(next, { replace: true });
   }, [
     activeTab,
+    effectiveReportKey,
+    gamesByPhase,
+    isGamesOrRoundsTab,
     playerValue,
-    reportKey,
     roundValue,
     reports,
     searchParams,
@@ -517,8 +528,10 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
     (reports?.length ?? 0) > 1 &&
     (
       activeTab === "results" ||
-      (!hasCombinedReport && (activeTab === "games" || activeTab === "rounds"))
+      (!hasCombinedReport && isGamesOrRoundsTab) ||
+      (gamesByPhase && isGamesOrRoundsTab)
     );
+  const subnavReports = gamesByPhase && isGamesOrRoundsTab ? phaseReports : reports;
   const showStandingsModeSubnav = activeTab === "results" && standingsEnabled;
   const showStandingsSubnav = activeTab === "results" && categories.length > 0;
 
@@ -597,9 +610,9 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
         ))}
       </div>
 
-      {showStatsReportsSubnav && reports && (
+      {showStatsReportsSubnav && subnavReports && (
         <div ref={statsReportsSubNavRef} className="sbTabSubNav" role="navigation" aria-label="Stats reports">
-          {reports.map((r) => (
+          {subnavReports.map((r) => (
             <button
               key={r.key}
               type="button"
@@ -608,6 +621,8 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
               onClick={() => {
                 setReportKey(r.key);
                 setReportKeyTouched(true);
+                // Round numbers restart in each phase, so a new phase starts on its first view.
+                if (isGamesOrRoundsTab && r.key !== effectiveReportKey) setRoundValue("all");
               }}
             >
               {r.label}
