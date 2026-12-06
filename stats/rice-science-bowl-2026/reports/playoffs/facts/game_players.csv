@@ -1,0 +1,229 @@
+game_id,team_id,team_name,player_id,player_name,pairs_heard,tossups_correct,tossups_incorrect,tossups_no_penalty,tossup_points
+1,2,Clements A,6,Annabelle Xue,23,0,0,23,0
+1,2,Clements A,7,Eric Zang,23,5,0,18,20
+1,2,Clements A,8,Matthew Chen,23,1,0,22,4
+1,2,Clements A,9,Shreyas Chittoor,23,1,0,22,4
+1,11,Lubbock B,49,Aditya Ramkumar,23,1,1,21,0
+1,11,Lubbock B,50,Eric Chen,23,1,0,22,4
+1,11,Lubbock B,51,Leo Kim,11,1,0,10,4
+1,11,Lubbock B,52,Nathan Herrera,12,0,0,12,0
+1,11,Lubbock B,53,Ryan Phisitkul,23,0,0,23,0
+2,6,Dulles A,24,Aastik Bhattacharjee,19,1,0,18,4
+2,6,Dulles A,25,Arnav Doshi,19,0,3,16,-12
+2,6,Dulles A,26,Ronuk Gadamsetty,19,1,2,16,-4
+2,6,Dulles A,27,Shivansh Shukla,11,0,0,11,0
+2,6,Dulles A,28,Shruthi Ramkumar,8,0,0,8,0
+2,9,Lexington,39,Aarin Mugundu,19,1,0,18,4
+2,9,Lexington,40,Adam Ge,19,1,0,18,4
+2,9,Lexington,41,Akshay Rao,19,0,0,19,0
+2,9,Lexington,43,Simon Zhang,19,5,0,14,20
+3,2,Clements A,6,Annabelle Xue,23,0,0,23,0
+3,2,Clements A,7,Eric Zang,23,4,0,19,16
+3,2,Clements A,8,Matthew Chen,23,0,0,23,0
+3,2,Clements A,9,Shreyas Chittoor,23,0,0,23,0
+3,9,Lexington,39,Aarin Mugundu,23,0,0,23,0
+3,9,Lexington,40,Adam Ge,23,2,0,21,8
+3,9,Lexington,41,Akshay Rao,11,0,0,11,0
+3,9,Lexington,42,Ayaan Iyer,12,0,0,12,0
+3,9,Lexington,43,Simon Zhang,23,1,1,21,0
+4,8,Elkins,35,Anirudh Mohan,18,0,0,18,0
+4,8,Elkins,36,Eashan Shetty,18,1,0,17,4
+4,8,Elkins,37,Krithik Manoharan,18,4,0,14,16
+4,8,Elkins,38,Varrun Athis Rajh,18,4,0,14,16
+4,10,Lubbock A,45,Hansong Zuo,18,0,0,18,0
+4,10,Lubbock A,46,Lishan Prado,18,1,1,16,0
+4,10,Lubbock A,47,Raaghav Nandana,18,1,1,16,0
+4,10,Lubbock A,48,Seonho Choi,18,1,0,17,4
+5,9,Lexington,39,Aarin Mugundu,21,1,0,20,4
+5,9,Lexington,40,Adam Ge,21,0,0,21,0
+5,9,Lexington,41,Akshay Rao,21,1,0,20,4
+5,9,Lexington,43,Simon Zhang,21,2,1,18,4
+5,10,Lubbock A,45,Hansong Zuo,21,0,0,21,0
+5,10,Lubbock A,46,Lishan Prado,21,4,0,17,16
+5,10,Lubbock A,47,Raaghav Nandana,21,0,0,21,0
+5,10,Lubbock A,48,Seonho Choi,21,3,0,18,12
+6,8,Elkins,34,Abhinav Nambi,12,0,0,12,0
+6,8,Elkins,35,Anirudh Mohan,11,0,0,11,0
+6,8,Elkins,36,Eashan Shetty,23,2,0,21,8
+6,8,Elkins,37,Krithik Manoharan,23,4,0,19,16
+6,8,Elkins,38,Varrun Athis Rajh,23,1,0,22,4
+6,10,Lubbock A,44,Aaron He,11,0,0,11,0
+6,10,Lubbock A,45,Hansong Zuo,12,0,0,12,0
+6,10,Lubbock A,46,Lishan Prado,23,1,1,21,0
+6,10,Lubbock A,47,Raaghav Nandana,23,2,0,21,8
+6,10,Lubbock A,48,Seonho Choi,23,0,0,23,0
+7,1,BASIS Pflugerville,1,Aahana Hampapur,22,0,0,22,0
+7,1,BASIS Pflugerville,2,Abhiram Kommuri,22,2,0,20,8
+7,1,BASIS Pflugerville,3,Anagha Krishnaraj,10,1,0,9,4
+7,1,BASIS Pflugerville,4,Lalitha Pachigolla,22,1,0,21,4
+7,1,BASIS Pflugerville,5,Tanush Chittem,12,0,0,12,0
+7,8,Elkins,34,Abhinav Nambi,22,0,0,22,0
+7,8,Elkins,35,Anirudh Mohan,22,0,0,22,0
+7,8,Elkins,37,Krithik Manoharan,22,1,1,20,0
+7,8,Elkins,38,Varrun Athis Rajh,22,5,1,16,16
+8,3,Clements B,10,Andrew Chen,21,1,0,20,4
+8,3,Clements B,11,Luke Shan,21,3,0,18,12
+8,3,Clements B,12,Ronit Chheda,21,2,0,19,8
+8,3,Clements B,13,Stephen Tang,21,1,2,18,-4
+8,13,Strake Jesuit,58,Andrew Smith,10,1,0,9,4
+8,13,Strake Jesuit,59,Jeffrey Liu,21,0,0,21,0
+8,13,Strake Jesuit,60,Logan Wang,21,5,0,16,20
+8,13,Strake Jesuit,61,Sean Boyle,21,0,0,21,0
+8,13,Strake Jesuit,62,Sebastian Leyton,11,0,1,10,-4
+9,4,Clements C,14,Ammar Ashary,9,0,0,9,0
+9,4,Clements C,15,Augustya Varma,21,1,0,20,4
+9,4,Clements C,16,Ethan Zheng,21,0,0,21,0
+9,4,Clements C,17,Matthew Fernandez,21,1,0,20,4
+9,4,Clements C,18,Rian Shankar,12,0,0,12,0
+9,10,Lubbock A,45,Hansong Zuo,21,1,2,18,-4
+9,10,Lubbock A,46,Lishan Prado,21,3,2,16,4
+9,10,Lubbock A,47,Raaghav Nandana,21,1,0,20,4
+9,10,Lubbock A,48,Seonho Choi,21,5,0,16,20
+10,5,College Park,19,Andrew Zhang,16,0,0,16,0
+10,5,College Park,20,Saketh Komaragiri,16,2,1,13,4
+10,5,College Park,22,Shubam Vennu,16,2,3,11,-4
+10,5,College Park,23,Varun Venkataraman,16,0,0,16,0
+10,11,Lubbock B,49,Aditya Ramkumar,16,4,1,11,12
+10,11,Lubbock B,50,Eric Chen,16,1,1,14,0
+10,11,Lubbock B,52,Nathan Herrera,16,0,1,15,-4
+10,11,Lubbock B,53,Ryan Phisitkul,16,0,0,16,0
+11,7,Dulles B,29,Akshita Cheraku,11,0,0,11,0
+11,7,Dulles B,30,Neel Singal,23,1,0,22,4
+11,7,Dulles B,31,Soham Mittal,12,0,0,12,0
+11,7,Dulles B,32,Svar Koka,23,4,0,19,16
+11,7,Dulles B,33,Veeraj Sirivolu,23,4,0,19,16
+11,12,Miller,54,Arthur Stoecker,23,1,0,22,4
+11,12,Miller,55,Elainne Sun,23,2,1,20,4
+11,12,Miller,56,Marianne Nguyen,23,0,2,21,-8
+11,12,Miller,57,Yizhou Huang,23,1,2,20,-4
+12,9,Lexington,39,Aarin Mugundu,16,2,0,14,8
+12,9,Lexington,41,Akshay Rao,16,3,1,12,8
+12,9,Lexington,42,Ayaan Iyer,16,2,0,14,8
+12,9,Lexington,43,Simon Zhang,16,2,1,13,4
+12,14,Tompkins,63,Aadi Dhagat,16,1,1,14,0
+12,14,Tompkins,64,Harry Liu,16,1,0,15,4
+12,14,Tompkins,65,Hemachandra Myneni,16,2,0,14,8
+12,14,Tompkins,66,Nithin Narendra Kumar,16,1,1,14,0
+13,1,BASIS Pflugerville,1,Aahana Hampapur,23,0,0,23,0
+13,1,BASIS Pflugerville,2,Abhiram Kommuri,23,0,1,22,-4
+13,1,BASIS Pflugerville,3,Anagha Krishnaraj,10,0,0,10,0
+13,1,BASIS Pflugerville,4,Lalitha Pachigolla,23,0,0,23,0
+13,1,BASIS Pflugerville,5,Tanush Chittem,13,0,0,13,0
+13,11,Lubbock B,49,Aditya Ramkumar,23,2,0,21,8
+13,11,Lubbock B,50,Eric Chen,23,4,0,19,16
+13,11,Lubbock B,52,Nathan Herrera,23,3,1,19,8
+13,11,Lubbock B,53,Ryan Phisitkul,23,1,1,21,0
+14,2,Clements A,6,Annabelle Xue,20,0,0,20,0
+14,2,Clements A,7,Eric Zang,20,8,1,11,28
+14,2,Clements A,8,Matthew Chen,20,2,1,17,4
+14,2,Clements A,9,Shreyas Chittoor,20,3,0,17,12
+14,3,Clements B,10,Andrew Chen,20,2,0,18,8
+14,3,Clements B,11,Luke Shan,20,0,2,18,-8
+14,3,Clements B,12,Ronit Chheda,20,0,0,20,0
+14,3,Clements B,13,Stephen Tang,20,0,1,19,-4
+15,4,Clements C,14,Ammar Ashary,10,0,0,10,0
+15,4,Clements C,15,Augustya Varma,20,2,0,18,8
+15,4,Clements C,16,Ethan Zheng,20,1,0,19,4
+15,4,Clements C,17,Matthew Fernandez,10,1,0,9,4
+15,4,Clements C,18,Rian Shankar,20,0,1,19,-4
+15,14,Tompkins,63,Aadi Dhagat,20,2,0,18,8
+15,14,Tompkins,64,Harry Liu,20,1,0,19,4
+15,14,Tompkins,65,Hemachandra Myneni,20,2,0,18,8
+15,14,Tompkins,66,Nithin Narendra Kumar,20,1,0,19,4
+16,5,College Park,19,Andrew Zhang,21,0,0,21,0
+16,5,College Park,20,Saketh Komaragiri,21,0,0,21,0
+16,5,College Park,21,Shaan Patel,21,0,0,21,0
+16,5,College Park,22,Shubam Vennu,21,5,7,9,-8
+16,8,Elkins,35,Anirudh Mohan,21,0,0,21,0
+16,8,Elkins,36,Eashan Shetty,21,1,0,20,4
+16,8,Elkins,37,Krithik Manoharan,21,7,0,14,28
+16,8,Elkins,38,Varrun Athis Rajh,21,3,0,18,12
+17,6,Dulles A,24,Aastik Bhattacharjee,20,3,2,15,4
+17,6,Dulles A,25,Arnav Doshi,20,4,1,15,12
+17,6,Dulles A,26,Ronuk Gadamsetty,20,2,2,16,0
+17,6,Dulles A,27,Shivansh Shukla,10,0,1,9,-4
+17,6,Dulles A,28,Shruthi Ramkumar,10,0,0,10,0
+17,7,Dulles B,29,Akshita Cheraku,10,1,0,9,4
+17,7,Dulles B,30,Neel Singal,20,0,0,20,0
+17,7,Dulles B,31,Soham Mittal,10,0,0,10,0
+17,7,Dulles B,32,Svar Koka,20,2,0,18,8
+17,7,Dulles B,33,Veeraj Sirivolu,20,4,2,14,8
+18,9,Lexington,40,Adam Ge,19,1,0,18,4
+18,9,Lexington,41,Akshay Rao,19,2,1,16,4
+18,9,Lexington,42,Ayaan Iyer,19,3,1,15,8
+18,9,Lexington,43,Simon Zhang,19,1,1,17,0
+18,10,Lubbock A,45,Hansong Zuo,19,0,0,19,0
+18,10,Lubbock A,46,Lishan Prado,19,4,0,15,16
+18,10,Lubbock A,47,Raaghav Nandana,19,2,0,17,8
+18,10,Lubbock A,48,Seonho Choi,19,1,0,18,4
+19,3,Clements B,10,Andrew Chen,18,2,0,16,8
+19,3,Clements B,11,Luke Shan,18,0,0,18,0
+19,3,Clements B,12,Ronit Chheda,18,0,0,18,0
+19,3,Clements B,13,Stephen Tang,18,2,1,15,4
+19,14,Tompkins,63,Aadi Dhagat,18,3,0,15,12
+19,14,Tompkins,64,Harry Liu,18,0,1,17,-4
+19,14,Tompkins,65,Hemachandra Myneni,18,2,0,16,8
+19,14,Tompkins,66,Nithin Narendra Kumar,18,1,0,17,4
+20,5,College Park,19,Andrew Zhang,22,1,0,21,4
+20,5,College Park,20,Saketh Komaragiri,22,0,0,22,0
+20,5,College Park,21,Shaan Patel,10,0,0,10,0
+20,5,College Park,22,Shubam Vennu,22,8,1,13,28
+20,5,College Park,23,Varun Venkataraman,12,1,0,11,4
+20,12,Miller,54,Arthur Stoecker,22,0,1,21,-4
+20,12,Miller,55,Elainne Sun,22,0,0,22,0
+20,12,Miller,56,Marianne Nguyen,22,0,3,19,-12
+20,12,Miller,57,Yizhou Huang,22,1,0,21,4
+21,7,Dulles B,29,Akshita Cheraku,12,0,0,12,0
+21,7,Dulles B,30,Neel Singal,23,0,0,23,0
+21,7,Dulles B,31,Soham Mittal,11,0,0,11,0
+21,7,Dulles B,32,Svar Koka,23,2,1,20,4
+21,7,Dulles B,33,Veeraj Sirivolu,23,1,0,22,4
+21,11,Lubbock B,49,Aditya Ramkumar,23,3,1,19,8
+21,11,Lubbock B,50,Eric Chen,23,1,0,22,4
+21,11,Lubbock B,52,Nathan Herrera,23,2,0,21,8
+21,11,Lubbock B,53,Ryan Phisitkul,23,0,0,23,0
+22,9,Lexington,39,Aarin Mugundu,20,1,0,19,4
+22,9,Lexington,40,Adam Ge,9,0,2,7,-8
+22,9,Lexington,41,Akshay Rao,20,1,0,19,4
+22,9,Lexington,42,Ayaan Iyer,11,3,0,8,12
+22,9,Lexington,43,Simon Zhang,20,2,1,17,4
+22,13,Strake Jesuit,58,Andrew Smith,20,2,0,18,8
+22,13,Strake Jesuit,59,Jeffrey Liu,11,0,0,11,0
+22,13,Strake Jesuit,60,Logan Wang,20,3,0,17,12
+22,13,Strake Jesuit,61,Sean Boyle,20,1,0,19,4
+22,13,Strake Jesuit,62,Sebastian Leyton,9,1,0,8,4
+23,2,Clements A,6,Annabelle Xue,21,0,0,21,0
+23,2,Clements A,7,Eric Zang,21,0,1,20,-4
+23,2,Clements A,8,Matthew Chen,21,2,0,19,8
+23,2,Clements A,9,Shreyas Chittoor,21,0,0,21,0
+23,10,Lubbock A,45,Hansong Zuo,21,1,1,19,0
+23,10,Lubbock A,46,Lishan Prado,21,3,1,17,8
+23,10,Lubbock A,47,Raaghav Nandana,21,0,1,20,-4
+23,10,Lubbock A,48,Seonho Choi,21,3,0,18,12
+24,3,Clements B,10,Andrew Chen,23,0,0,23,0
+24,3,Clements B,11,Luke Shan,23,0,0,23,0
+24,3,Clements B,12,Ronit Chheda,23,2,0,21,8
+24,3,Clements B,13,Stephen Tang,23,1,1,21,0
+24,9,Lexington,39,Aarin Mugundu,23,1,0,22,4
+24,9,Lexington,40,Adam Ge,10,1,0,9,4
+24,9,Lexington,41,Akshay Rao,23,3,2,18,4
+24,9,Lexington,42,Ayaan Iyer,13,1,0,12,4
+24,9,Lexington,43,Simon Zhang,23,2,0,21,8
+25,5,College Park,19,Andrew Zhang,21,0,0,21,0
+25,5,College Park,20,Saketh Komaragiri,21,0,0,21,0
+25,5,College Park,21,Shaan Patel,10,0,0,10,0
+25,5,College Park,22,Shubam Vennu,21,4,1,16,12
+25,5,College Park,23,Varun Venkataraman,11,0,0,11,0
+25,11,Lubbock B,49,Aditya Ramkumar,21,3,0,18,12
+25,11,Lubbock B,50,Eric Chen,21,1,1,19,0
+25,11,Lubbock B,52,Nathan Herrera,21,0,0,21,0
+25,11,Lubbock B,53,Ryan Phisitkul,21,1,0,20,4
+26,6,Dulles A,24,Aastik Bhattacharjee,16,1,1,14,0
+26,6,Dulles A,25,Arnav Doshi,16,1,1,14,0
+26,6,Dulles A,26,Ronuk Gadamsetty,16,3,1,12,8
+26,6,Dulles A,27,Shivansh Shukla,7,0,0,7,0
+26,6,Dulles A,28,Shruthi Ramkumar,9,0,0,9,0
+26,8,Elkins,35,Anirudh Mohan,16,1,0,15,4
+26,8,Elkins,36,Eashan Shetty,16,0,0,16,0
+26,8,Elkins,37,Krithik Manoharan,16,5,0,11,20
+26,8,Elkins,38,Varrun Athis Rajh,16,2,1,13,4
