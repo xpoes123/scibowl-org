@@ -11,7 +11,7 @@ import { useRosterIndex } from "../../hooks/useRosterIndex";
 import { IndividualStandingsTable, TeamStandingsTable } from "./StandingsTables";
 import { FieldTab } from "./FieldTab";
 import { ScoreboardView } from "./ScoreboardView";
-import { RoundReportView } from "./RoundReportView";
+import { RoundReportView, type RoundStatsView } from "./RoundReportView";
 import { TeamDetailView } from "./TeamDetailView";
 import { PlayerDetailView } from "./PlayerDetailView";
 import { BuzzpointsView } from "./BuzzpointsView";
@@ -257,6 +257,8 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
   const gameDataError = gamesError || gameTeamsError || gamePlayersError || roundsError;
 
   const [roundValue, setRoundValue] = useState<string>("all");
+  // Which table the Rounds tab shows (statsRoundView URL param; "team" is the default and stays out of the URL).
+  const [roundStatsView, setRoundStatsView] = useState<RoundStatsView>("team");
 
   const roundOptions = useMemo(() => buildRoundOptions(gameRows, roundRows), [gameRows, roundRows]);
   // Games and Rounds show one round at a time; without a valid round (e.g. no statsRound in the URL) they show the first.
@@ -387,13 +389,14 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
     const viewParam = searchParams.get("statsView");
     const catParam = searchParams.get("statsCat");
     const roundParam = searchParams.get("statsRound");
+    const roundViewParam = searchParams.get("statsRoundView");
     const teamParam = searchParams.get("statsTeam");
     const playerParam = searchParams.get("statsPlayer");
 
-    const hasAnyStatsParams = !!(reportParam || viewParam || catParam || roundParam || teamParam || playerParam);
+    const hasAnyStatsParams = !!(reportParam || viewParam || catParam || roundParam || roundViewParam || teamParam || playerParam);
 
     const inferredTabFromStats: TabId | null =
-      viewParam === "round_report"
+      viewParam === "round_report" || roundViewParam
         ? "rounds"
         : viewParam === "scoreboard" || roundParam
           ? "games"
@@ -429,6 +432,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
 
     setStandingsCategoryKey(catParam ?? "overall");
     setRoundValue(roundParam ?? "all");
+    setRoundStatsView(roundViewParam === "individuals" ? "individuals" : "team");
     setTeamValue(teamParam ?? "");
     setPlayerValue(playerParam ?? "");
 
@@ -465,6 +469,9 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
       next.delete("statsRound");
     }
 
+    if (activeTab === "rounds" && roundStatsView !== "team") next.set("statsRoundView", roundStatsView);
+    else next.delete("statsRoundView");
+
     if (standingsView === "team") {
       if (teamValue) next.set("statsTeam", teamValue);
       else next.delete("statsTeam");
@@ -484,6 +491,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
       next.get("statsView") ||
       next.get("statsCat") ||
       next.get("statsRound") ||
+      next.get("statsRoundView") ||
       next.get("statsTeam") ||
       next.get("statsPlayer")
     );
@@ -498,6 +506,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
     activeTab,
     playerValue,
     reportKey,
+    roundStatsView,
     roundValue,
     reports,
     searchParams,
@@ -716,6 +725,27 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
               {o.label}
             </button>
           ))}
+        </div>
+      )}
+
+      {showRoundSubnav && activeTab === "rounds" && (
+        <div className="sbTabSubNav" role="navigation" aria-label="Round statistics">
+          <button
+            type="button"
+            className={roundStatsView === "team" ? "sbTabSubButton sbTabSubButtonActive" : "sbTabSubButton"}
+            aria-pressed={roundStatsView === "team"}
+            onClick={() => setRoundStatsView("team")}
+          >
+            Team Statistics
+          </button>
+          <button
+            type="button"
+            className={roundStatsView === "individuals" ? "sbTabSubButton sbTabSubButtonActive" : "sbTabSubButton"}
+            aria-pressed={roundStatsView === "individuals"}
+            onClick={() => setRoundStatsView("individuals")}
+          >
+            Individual Statistics
+          </button>
         </div>
       )}
 
@@ -965,12 +995,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
         {activeTab === "rounds" && (
           <div role="tabpanel" id="tab-panel-rounds" aria-labelledby="tab-rounds">
             <section className="sbTabSection">
-              {roundHeading ? (
-                <header className="sbSectionHeader">
-                  <h2 className="sbSectionTitle">{roundHeading}</h2>
-                </header>
-              ) : null}
-              <div className="sbTabSectionBody" style={roundHeading ? undefined : { marginTop: 0 }}>
+              <div className="sbTabSectionBody" style={{ marginTop: 0 }}>
                 {isUpcoming ? (
                   <p className="sbMuted">Rounds will be available after the tournament.</p>
                 ) : (
@@ -982,13 +1007,19 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
                     ) : gameDataLoading || statsManifestLoading || statsReportsLoading ? (
                       <p className="sbMuted">Loading rounds…</p>
                     ) : gameRows && gameTeamRows && gamePlayerRows && roundRows ? (
-                      <RoundReportView
-                        games={gameRows}
-                        gameTeams={gameTeamRows}
-                        gamePlayers={gamePlayerRows}
-                        roundValue={selectedRoundValue}
-                        tuhScale={tuhScale}
-                      />
+                      <div>
+                        {roundHeading ? <ResultsViewHeader title={roundHeading} /> : null}
+                        <div className={roundHeading ? "sbTopSpace" : undefined}>
+                          <RoundReportView
+                            games={gameRows}
+                            gameTeams={gameTeamRows}
+                            gamePlayers={gamePlayerRows}
+                            roundValue={selectedRoundValue}
+                            view={roundStatsView}
+                            tuhScale={tuhScale}
+                          />
+                        </div>
+                      </div>
                     ) : (
                       <p className="sbMuted">Rounds data files were not found.</p>
                     )}

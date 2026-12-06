@@ -7,8 +7,11 @@ type RoundReportViewProps = {
   gamePlayers: Array<Record<string, string>> | null;
   // A round number or "_unassigned"; the caller resolves it to a round that has games.
   roundValue: string;
+  view: RoundStatsView;
   tuhScale: number;
 };
+
+export type RoundStatsView = "team" | "individuals";
 
 function toIntOrNull(raw: string | undefined): number | null {
   if (!raw) return null;
@@ -60,7 +63,7 @@ function DataTable({
   );
 }
 
-export function RoundReportView({ games, gameTeams, gamePlayers, roundValue, tuhScale }: RoundReportViewProps) {
+export function RoundReportView({ games, gameTeams, gamePlayers, roundValue, view, tuhScale }: RoundReportViewProps) {
   const parsedGames = useMemo(() => {
     return (games ?? []).map((g) => ({
       game_id: toInt(g.game_id),
@@ -236,46 +239,38 @@ export function RoundReportView({ games, gameTeams, gamePlayers, roundValue, tuh
     return out.map((entry) => entry.row);
   }, [gamePlayers, selectedGameIds, tuhScale]);
 
-  return (
-    <div className="sbTabStack">
-      <div>
-        <h3 className="m-0 text-sm font-semibold">Team Statistics</h3>
-        <div className="sbTopSpace">
-          <DataTable
-            headers={[
-              { key: "team", label: "Team" },
-              ...(showGp ? [{ key: "gp", label: "GP", numeric: true }] : []),
-              { key: "pptuh", label: pointsPerTuhLabel(tuhScale), numeric: true },
-              { key: "4s", label: "4s", numeric: true },
-              { key: "-4s", label: "-4s", numeric: true },
-              { key: "tuh", label: "TUH", numeric: true },
-              { key: "bh", label: "BH", numeric: true },
-              { key: "bpts", label: "BPTS", numeric: true },
-              { key: "ppb", label: "PPB", numeric: true },
-            ]}
-            rows={teamRows}
-          />
-        </div>
-      </div>
+  if (view === "individuals") {
+    return (
+      <DataTable
+        headers={[
+          { key: "player", label: "Player" },
+          { key: "team", label: "Team" },
+          ...(showGp ? [{ key: "gp", label: "GP", numeric: true }] : []),
+          { key: "pptuh", label: pointsPerTuhLabel(tuhScale), numeric: true },
+          { key: "4s", label: "4s", numeric: true },
+          { key: "-4s", label: "-4s", numeric: true },
+          { key: "tuh", label: "TUH", numeric: true },
+          { key: "tu_pts", label: "TU Pts", numeric: true },
+        ]}
+        rows={playerRows}
+      />
+    );
+  }
 
-      <div>
-        <h3 className="m-0 text-sm font-semibold">Individual Statistics</h3>
-        <div className="sbTopSpace">
-          <DataTable
-            headers={[
-              { key: "player", label: "Player" },
-              { key: "team", label: "Team" },
-              ...(showGp ? [{ key: "gp", label: "GP", numeric: true }] : []),
-              { key: "pptuh", label: pointsPerTuhLabel(tuhScale), numeric: true },
-              { key: "4s", label: "4s", numeric: true },
-              { key: "-4s", label: "-4s", numeric: true },
-              { key: "tuh", label: "TUH", numeric: true },
-              { key: "tu_pts", label: "TU Pts", numeric: true },
-            ]}
-            rows={playerRows}
-          />
-        </div>
-      </div>
-    </div>
+  return (
+    <DataTable
+      headers={[
+        { key: "team", label: "Team" },
+        ...(showGp ? [{ key: "gp", label: "GP", numeric: true }] : []),
+        { key: "pptuh", label: pointsPerTuhLabel(tuhScale), numeric: true },
+        { key: "4s", label: "4s", numeric: true },
+        { key: "-4s", label: "-4s", numeric: true },
+        { key: "tuh", label: "TUH", numeric: true },
+        { key: "bh", label: "BH", numeric: true },
+        { key: "bpts", label: "BPTS", numeric: true },
+        { key: "ppb", label: "PPB", numeric: true },
+      ]}
+      rows={teamRows}
+    />
   );
 }
