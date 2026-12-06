@@ -1,14 +1,12 @@
-import { useEffect, useMemo } from "react";
-import { formatPacketOrRoundLabel } from "./statsText";
+import { useMemo } from "react";
 import { comparePointsPerTuh, formatPointsPerTuh, pointsPerTuh, pointsPerTuhLabel } from "./statsRates";
 
 type RoundReportViewProps = {
   games: Array<Record<string, string>> | null;
   gameTeams: Array<Record<string, string>> | null;
   gamePlayers: Array<Record<string, string>> | null;
-  rounds: Array<Record<string, string>> | null;
+  // A round number or "_unassigned"; the caller resolves it to a round that has games.
   roundValue: string;
-  onRoundChange: (value: string) => void;
   tuhScale: number;
 };
 
@@ -62,19 +60,7 @@ function DataTable({
   );
 }
 
-export function RoundReportView({ games, gameTeams, gamePlayers, rounds, roundValue, onRoundChange, tuhScale }: RoundReportViewProps) {
-  const parsedRounds = useMemo(() => {
-    const list = (rounds ?? []).map((r) => {
-      const roundNumber = toIntOrNull(r.round_number);
-      return {
-        round_number: roundNumber,
-        round_name: r.round_name ?? "",
-        packet_name: r.packet_name ?? "",
-      };
-    });
-    return list.filter((r) => r.round_number !== null).sort((a, b) => (a.round_number ?? 0) - (b.round_number ?? 0));
-  }, [rounds]);
-
+export function RoundReportView({ games, gameTeams, gamePlayers, roundValue, tuhScale }: RoundReportViewProps) {
   const parsedGames = useMemo(() => {
     return (games ?? []).map((g) => ({
       game_id: toInt(g.game_id),
@@ -82,58 +68,13 @@ export function RoundReportView({ games, gameTeams, gamePlayers, rounds, roundVa
     }));
   }, [games]);
 
-  const hasUnassigned = useMemo(() => parsedGames.some((g) => g.round_number === null), [parsedGames]);
-
-  const gameCounts = useMemo(() => {
-    const byRound = new Map<number, number>();
-    let unassigned = 0;
-    for (const g of parsedGames) {
-      if (g.round_number === null) {
-        unassigned += 1;
-        continue;
-      }
-      byRound.set(g.round_number, (byRound.get(g.round_number) ?? 0) + 1);
-    }
-    return { total: parsedGames.length, byRound, unassigned };
-  }, [parsedGames]);
-
-  const roundSelectOptions = useMemo(() => {
-    const gameWord = (n: number) => (n === 1 ? "game" : "games");
-    const opts: Array<{ value: string; label: string }> = [];
-    for (const r of parsedRounds) {
-      if (r.round_number === null) continue;
-      const count = gameCounts.byRound.get(r.round_number) ?? 0;
-      if (count === 0) continue;
-      opts.push({
-        value: String(r.round_number),
-        label: `${formatPacketOrRoundLabel(r.round_number, r.round_name, r.packet_name)} (${count} ${gameWord(count)})`,
-      });
-    }
-    if (hasUnassigned) opts.push({ value: "_unassigned", label: `Unassigned (${gameCounts.unassigned} ${gameWord(gameCounts.unassigned)})` });
-    return opts;
-  }, [gameCounts, hasUnassigned, parsedRounds]);
-
-  useEffect(() => {
-    if (roundSelectOptions.length === 0) return;
-    const available = new Set(roundSelectOptions.map((o) => o.value));
-    if (available.has(roundValue)) return;
-    onRoundChange(roundSelectOptions[0].value);
-  }, [onRoundChange, roundSelectOptions, roundValue]);
-
-  const effectiveRoundValue = useMemo(() => {
-    if (roundSelectOptions.length === 0) return roundValue;
-    const available = new Set(roundSelectOptions.map((o) => o.value));
-    if (available.has(roundValue)) return roundValue;
-    return roundSelectOptions[0].value;
-  }, [roundSelectOptions, roundValue]);
-
   const selectedGameIds = useMemo(() => {
-    if (effectiveRoundValue === "_unassigned") return new Set(parsedGames.filter((g) => g.round_number === null).map((g) => g.game_id));
+    if (roundValue === "_unassigned") return new Set(parsedGames.filter((g) => g.round_number === null).map((g) => g.game_id));
 
-    const selected = Number.parseInt(effectiveRoundValue, 10);
+    const selected = Number.parseInt(roundValue, 10);
     if (!Number.isFinite(selected)) return new Set(parsedGames.map((g) => g.game_id));
     return new Set(parsedGames.filter((g) => g.round_number === selected).map((g) => g.game_id));
-  }, [effectiveRoundValue, parsedGames]);
+  }, [roundValue, parsedGames]);
 
   const showGp = false;
 
@@ -297,25 +238,6 @@ export function RoundReportView({ games, gameTeams, gamePlayers, rounds, roundVa
 
   return (
     <div className="sbTabStack">
-      <div className="sbListingControls">
-        <div className="sbField" style={{ flex: "0 1 340px", minWidth: "240px" }}>
-          <select
-            id="round-report-round"
-            aria-label="Round"
-            className="sbSelect"
-            value={effectiveRoundValue}
-            onChange={(e) => onRoundChange(e.target.value)}
-            disabled={roundSelectOptions.length === 0}
-          >
-            {roundSelectOptions.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
       <div>
         <h3 className="m-0 text-sm font-semibold">Team Statistics</h3>
         <div className="sbTopSpace">
