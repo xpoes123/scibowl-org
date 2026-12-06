@@ -21,7 +21,7 @@ python scripts/generate_stats.py --tournament-slug <slug> [--tournament-name "<n
 
 - `stats/<slug>/reports.json` (index of available reports and their `manifest.json` paths; only written by the Django command, otherwise by hand)
   - The website lists reports in file order, so keep `combined` first and phases in tournament order (Prelims before Playoffs). The Django command writes them in that order.
-  - When there are at least two reports besides `combined`, the website's Games and Rounds tabs show those phase reports (not `combined`). Each report numbers its rounds from 1.
+  - The website's Results tab can show any report. Games and Rounds always use `combined` when it exists, so their round numbers run across the whole tournament (phase reports number their rounds from 1).
 - For the default `combined` report:
   - `stats/<slug>/manifest.json` (source of truth for what exists + filenames)
   - `stats/<slug>/team_standings.csv`, `stats/<slug>/individual_standings.csv`
