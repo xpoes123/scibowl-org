@@ -175,7 +175,7 @@ export function ScoreboardView({ games, gameTeams, gamePlayers, roundValue }: Sc
 
             return (
               <div key={g.game_id} className="sbTabStack">
-                <h3 className="m-0 text-sm font-semibold">{gameTitle}</h3>
+                <h4 className="m-0 text-sm font-semibold">{gameTitle}</h4>
 
                 <div>
                   <div className="sbTopSpace">
@@ -196,7 +196,7 @@ export function ScoreboardView({ games, gameTeams, gamePlayers, roundValue }: Sc
 
                 {playerTables.map((pt) => (
                   <div key={`${g.game_id}-${pt.teamName}`}>
-                    <h4 className="m-0 text-xs font-semibold">{pt.teamName}</h4>
+                    <h5 className="m-0 text-xs font-semibold">{pt.teamName}</h5>
                     <div className="sbTopSpace">
                       <DataTable
                         headers={[

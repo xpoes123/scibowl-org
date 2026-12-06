@@ -259,10 +259,8 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
   const [roundValue, setRoundValue] = useState<string>("all");
 
   const roundOptions = useMemo(() => buildRoundOptions(gameRows, roundRows), [gameRows, roundRows]);
-  const gamesRoundOptions = useMemo(() => [{ value: "all", label: "All", fullLabel: "All Rounds" }, ...roundOptions], [roundOptions]);
-  // Games falls back to all rounds; Rounds has no "all" view, so it falls back to the first round.
-  const gamesRoundValue = gamesRoundOptions.some((o) => o.value === roundValue) ? roundValue : "all";
-  const roundReportValue = roundOptions.some((o) => o.value === roundValue) ? roundValue : (roundOptions[0]?.value ?? roundValue);
+  // Games and Rounds show one round at a time; without a valid round (e.g. no statsRound in the URL) they show the first.
+  const selectedRoundValue = roundOptions.some((o) => o.value === roundValue) ? roundValue : (roundOptions[0]?.value ?? roundValue);
 
   const [teamValue, setTeamValue] = useState<string>("");
 
@@ -593,10 +591,8 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
 
   // The round row wraps instead of scrolling, so it needs no scroll-into-view effect.
   const showRoundSubnav = !isUpcoming && isGamesOrRoundsTab && roundOptions.length > 0;
-  const roundSubnavOptions = activeTab === "games" ? gamesRoundOptions : roundOptions;
-  const roundSubnavValue = activeTab === "games" ? gamesRoundValue : roundReportValue;
   // Shown as the Games / Rounds heading, so the full round name is visible (not only in tooltips).
-  const roundHeading = showRoundSubnav ? (roundSubnavOptions.find((o) => o.value === roundSubnavValue)?.fullLabel ?? null) : null;
+  const roundHeading = showRoundSubnav ? (roundOptions.find((o) => o.value === selectedRoundValue)?.fullLabel ?? null) : null;
 
   return (
     <div ref={tabsCardRef} className="card sbTabsCard" aria-label="Tournament details">
@@ -707,12 +703,12 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
 
       {showRoundSubnav && (
         <div className="sbTabSubNav sbTabSubNavWrap" role="navigation" aria-label="Rounds">
-          {roundSubnavOptions.map((o) => (
+          {roundOptions.map((o) => (
             <button
               key={o.value}
               type="button"
-              className={roundSubnavValue === o.value ? "sbTabSubButton sbTabSubButtonActive" : "sbTabSubButton"}
-              aria-pressed={roundSubnavValue === o.value}
+              className={selectedRoundValue === o.value ? "sbTabSubButton sbTabSubButtonActive" : "sbTabSubButton"}
+              aria-pressed={selectedRoundValue === o.value}
               aria-label={o.label !== o.fullLabel ? o.fullLabel : undefined}
               title={o.label !== o.fullLabel ? o.fullLabel : undefined}
               onClick={() => setRoundValue(o.value)}
@@ -938,12 +934,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
         {activeTab === "games" && (
           <div role="tabpanel" id="tab-panel-games" aria-labelledby="tab-games">
             <section className="sbTabSection">
-              {roundHeading ? (
-                <header className="sbSectionHeader">
-                  <h2 className="sbSectionTitle">{roundHeading}</h2>
-                </header>
-              ) : null}
-              <div className="sbTabSectionBody" style={roundHeading ? undefined : { marginTop: 0 }}>
+              <div className="sbTabSectionBody" style={{ marginTop: 0 }}>
                 {isUpcoming ? (
                   <p className="sbMuted">Games will be available after the tournament.</p>
                 ) : (
@@ -955,7 +946,12 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
                     ) : gameDataLoading || statsManifestLoading || statsReportsLoading ? (
                       <p className="sbMuted">Loading games…</p>
                     ) : gameRows && gameTeamRows && gamePlayerRows && roundRows ? (
-                      <ScoreboardView games={gameRows} gameTeams={gameTeamRows} gamePlayers={gamePlayerRows} roundValue={gamesRoundValue} />
+                      <div>
+                        {roundHeading ? <ResultsViewHeader title={roundHeading} /> : null}
+                        <div className={roundHeading ? "sbTopSpace" : undefined}>
+                          <ScoreboardView games={gameRows} gameTeams={gameTeamRows} gamePlayers={gamePlayerRows} roundValue={selectedRoundValue} />
+                        </div>
+                      </div>
                     ) : (
                       <p className="sbMuted">Games data files were not found.</p>
                     )}
@@ -990,7 +986,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
                         games={gameRows}
                         gameTeams={gameTeamRows}
                         gamePlayers={gamePlayerRows}
-                        roundValue={roundReportValue}
+                        roundValue={selectedRoundValue}
                         tuhScale={tuhScale}
                       />
                     ) : (
