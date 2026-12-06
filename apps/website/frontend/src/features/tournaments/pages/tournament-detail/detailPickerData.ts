@@ -1,13 +1,8 @@
+import { toIntOrNull } from "./statsNumbers";
 import type { TeamStandingsRow } from "../../types";
 
 export type PickerTeam = { id: number; name: string; rank: number | null; record: string | null };
 export type PickerPlayer = { id: number; name: string; teamId: number | null };
-
-function toIntOrNull(raw: string | undefined): number | null {
-  if (!raw) return null;
-  const n = Number.parseInt(raw, 10);
-  return Number.isFinite(n) ? n : null;
-}
 
 // Teams that played in this report, in overall standings order; teams missing from standings go last, alphabetically.
 export function buildPickerTeams(gameTeams: Array<Record<string, string>> | null, teamStandings: TeamStandingsRow[] | null): PickerTeam[] {

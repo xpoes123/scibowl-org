@@ -1,9 +1,11 @@
-import { useMemo, type ReactNode } from "react";
+import { useMemo } from "react";
 import { formatPacketOrRoundLabel } from "./statsText";
 import { comparePointsPerTuh, formatPointsPerTuh, pointsPerTuh, pointsPerTuhLabel } from "./statsRates";
 import { DetailBackLink, TeamPicker } from "./DetailPickers";
 import { buildPickerTeams } from "./detailPickerData";
 import { StatsViewHeader } from "./StatsViewHeader";
+import { DataTable } from "./DataTable";
+import { toIntOrNull, toInt, formatFixedNumber } from "./statsNumbers";
 import type { TeamStandingsRow } from "../../types";
 
 type TeamDetailViewProps = {
@@ -23,63 +25,9 @@ type TeamDetailViewProps = {
   tuhScale: number;
 };
 
-function toIntOrNull(raw: string | undefined): number | null {
-  if (!raw) return null;
-  const n = Number.parseInt(raw, 10);
-  return Number.isFinite(n) ? n : null;
-}
-
-function toInt(raw: string | undefined): number {
-  return toIntOrNull(raw) ?? 0;
-}
-
 function formatRoundLabel(roundNumber: number | null, roundName: string, packetName: string): string {
   if (roundNumber === null) return "Unassigned";
   return formatPacketOrRoundLabel(roundNumber, roundName, packetName);
-}
-
-function formatFixedNumber(value: number, digits = 2): string {
-  if (!Number.isFinite(value)) return (0).toFixed(digits);
-  return value.toFixed(digits);
-}
-
-function DataTable({
-  headers,
-  rows,
-  caption,
-}: {
-  headers: Array<{ key: string; label: string; numeric?: boolean }>;
-  rows: Array<Record<string, ReactNode> & { __key?: string }>;
-  // Screen-reader name, for a table whose visible title is the view header.
-  caption?: string;
-}) {
-  return (
-    <div className="sbDataTableWrap">
-      <table className="sbDataTable">
-        {caption ? <caption className="sr-only">{caption}</caption> : null}
-        <thead>
-          <tr>
-            {headers.map((h) => (
-              <th key={h.key} className={h.numeric ? "sbNum" : undefined}>
-                {h.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, idx) => (
-            <tr key={row.__key ?? idx}>
-              {headers.map((h) => (
-                <td key={h.key} className={h.numeric ? "sbNum" : undefined}>
-                  {row[h.key]}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
 }
 
 export function TeamDetailView({

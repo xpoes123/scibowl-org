@@ -1,5 +1,7 @@
 import { useMemo } from "react";
 import { comparePointsPerTuh, formatPointsPerTuh, pointsPerTuh, pointsPerTuhLabel } from "./statsRates";
+import { DataTable } from "./DataTable";
+import { toIntOrNull, toInt, formatFixedNumber } from "./statsNumbers";
 
 type RoundReportViewProps = {
   games: Array<Record<string, string>> | null;
@@ -12,56 +14,6 @@ type RoundReportViewProps = {
 };
 
 export type RoundStatsView = "team" | "individuals";
-
-function toIntOrNull(raw: string | undefined): number | null {
-  if (!raw) return null;
-  const n = Number.parseInt(raw, 10);
-  return Number.isFinite(n) ? n : null;
-}
-
-function toInt(raw: string | undefined): number {
-  return toIntOrNull(raw) ?? 0;
-}
-
-function formatFixedNumber(value: number, digits = 2): string {
-  if (!Number.isFinite(value)) return (0).toFixed(digits);
-  return value.toFixed(digits);
-}
-
-function DataTable({
-  headers,
-  rows,
-}: {
-  headers: Array<{ key: string; label: string; numeric?: boolean }>;
-  rows: Array<Record<string, string | number> & { __key?: string }>;
-}) {
-  return (
-    <div className="sbDataTableWrap">
-      <table className="sbDataTable">
-        <thead>
-          <tr>
-            {headers.map((h) => (
-              <th key={h.key} className={h.numeric ? "sbNum" : undefined}>
-                {h.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, idx) => (
-            <tr key={row.__key ?? idx}>
-              {headers.map((h) => (
-                <td key={h.key} className={h.numeric ? "sbNum" : undefined}>
-                  {row[h.key]}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
 
 export function RoundReportView({ games, gameTeams, gamePlayers, roundValue, view, tuhScale }: RoundReportViewProps) {
   const parsedGames = useMemo(() => {

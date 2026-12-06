@@ -1,14 +1,9 @@
 import { formatPacketOrRoundLabel } from "./statsText";
+import { toIntOrNull } from "./statsNumbers";
 
 // `label` is what the tab shows (the round number); `fullLabel` is the round's full name,
 // e.g. "Round 6: Double Elimination 1" (for screen readers, tooltips and the section heading).
 export type RoundOption = { value: string; label: string; fullLabel: string };
-
-function toIntOrNull(raw: string | undefined): number | null {
-  if (!raw) return null;
-  const n = Number.parseInt(raw, 10);
-  return Number.isFinite(n) ? n : null;
-}
 
 function fullRoundLabel(roundNumber: number, name: string): string {
   const numbered = `Round ${roundNumber}`;

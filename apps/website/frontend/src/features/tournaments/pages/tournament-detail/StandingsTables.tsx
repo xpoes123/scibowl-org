@@ -1,40 +1,7 @@
-import type { ReactNode } from "react";
-import type { IndividualStandingsRow, TeamStandingsRow } from "../../types";
 import { comparePointsPerTuh, formatPointsPerTuh, pointsPerTuh, pointsPerTuhLabel } from "./statsRates";
-
-function formatFixedNumber(value: number, digits = 2): string {
-  if (!Number.isFinite(value)) return (0).toFixed(digits);
-  return value.toFixed(digits);
-}
-
-function DataTable({ headers, rows }: { headers: Array<{ key: string; label: string; numeric?: boolean }>; rows: Array<Record<string, ReactNode>> }) {
-  return (
-    <div className="sbDataTableWrap">
-      <table className="sbDataTable">
-        <thead>
-          <tr>
-            {headers.map((h) => (
-              <th key={h.key} className={h.numeric ? "sbNum" : undefined}>
-                {h.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, idx) => (
-            <tr key={idx}>
-              {headers.map((h) => (
-                <td key={h.key} className={h.numeric ? "sbNum" : undefined}>
-                  {row[h.key]}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
+import { DataTable } from "./DataTable";
+import { formatFixedNumber } from "./statsNumbers";
+import type { IndividualStandingsRow, TeamStandingsRow } from "../../types";
 
 export function TeamStandingsTable({
   rows,
