@@ -26,7 +26,7 @@ python scripts/generate_stats.py --tournament-slug <slug> [--tournament-name "<n
   - `stats/<slug>/manifest.json` (source of truth for what exists + filenames)
   - `stats/<slug>/team_standings.csv`, `stats/<slug>/individual_standings.csv`
   - Optional per-category CSVs: `team_standings__<category>.csv`, `individual_standings__<category>.csv`
-  - Optional per-game “facts” CSVs (used by selector-driven views like Scoreboard / Round report / Team / Player):
+  - Optional per-game “facts” CSVs (used by the website's Games, Rounds, Team Detail and Player Detail views):
     - `stats/<slug>/facts/games.csv`
     - `stats/<slug>/facts/game_teams.csv`, `stats/<slug>/facts/game_players.csv`
     - `stats/<slug>/facts/teams.csv`, `stats/<slug>/facts/players.csv`, `stats/<slug>/facts/rounds.csv`
