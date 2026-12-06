@@ -1,38 +1,45 @@
-import { ArrowLeftIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
-import { useMemo, useState, type ReactNode } from "react";
+import { ChevronRightIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import { useMemo, useState } from "react";
 import type { PickerPlayer, PickerTeam } from "./detailPickerData";
 
 export function DetailBackLink({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button type="button" className="sbInlineLink sbPickerBack" onClick={onClick}>
-      <ArrowLeftIcon className="sbPickerBackIcon" aria-hidden="true" />
-      {label}
+    <button type="button" className="sbInlineLink sbBuzzBackBtn" onClick={onClick}>
+      ← {label}
     </button>
   );
 }
 
-function PickerItem({ onClick, children }: { onClick: () => void; children: ReactNode }) {
-  return (
-    <button type="button" className="sbPickerItem" onClick={onClick}>
-      {children}
-    </button>
-  );
-}
-
+// Rows follow the Packets list (PacketSetRow); player tiles follow the Field tab roster.
 export function TeamPicker({ teams, onSelect }: { teams: PickerTeam[]; onSelect: (teamId: number) => void }) {
   if (teams.length === 0) return <p className="sbMuted">No teams were found for this report.</p>;
 
   return (
     <div className="sbTabStack">
       <p className="sbMuted sbSmall">Choose a team to see its games and player statistics.</p>
-      <div className="sbPickerGrid" aria-label="Teams">
-        {teams.map((t) => (
-          <PickerItem key={t.id} onClick={() => onSelect(t.id)}>
-            {t.rank !== null ? <span className="sbPickerRank">{t.rank}</span> : null}
-            <span className="sbPickerName">{t.name}</span>
-            {t.record ? <span className="sbPickerMeta">{t.record}</span> : null}
-          </PickerItem>
-        ))}
+      <div className="sbTeamList">
+        <div className="sbRows" aria-label="Teams">
+          {teams.map((t) => (
+            <button key={t.id} type="button" className="sbTournamentRow text-left" onClick={() => onSelect(t.id)}>
+              <div className="sbPacketRowContent">
+                <div className="sbRowMain">
+                  {t.rank !== null ? <span className="sbMuted w-6 shrink-0 tabular-nums">{t.rank}</span> : null}
+                  <div className="sbMinW0">
+                    <div className="sbRowNameLine">
+                      <span className="sbRowName">{t.name}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <span className="sbMuted sbSmall tabular-nums">{t.record ?? ""}</span>
+
+                <div className="sbRowRight">
+                  <ChevronRightIcon className="sbRowChevron" aria-hidden="true" />
+                </div>
+              </div>
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -75,7 +82,7 @@ export function PlayerPicker({
   return (
     <div className="sbTabStack">
       <div className="sbListingControls">
-        <label className="sbField" style={{ flex: "0 1 340px" }}>
+        <label className="sbField">
           <span className="sbFieldLabel">Find a player</span>
           <div className="sbInputWithIcon">
             <MagnifyingGlassIcon className="sbInputIcon" aria-hidden="true" />
@@ -101,11 +108,11 @@ export function PlayerPicker({
         groups.map((g) => (
           <div key={g.key}>
             <h3 className="m-0 text-sm font-semibold">{g.teamName}</h3>
-            <div className="sbPickerGrid sbTopSpace">
+            <div className="sbRosterGrid sbTopSpace">
               {g.players.map((p) => (
-                <PickerItem key={p.id} onClick={() => onSelect(p.id)}>
-                  <span className="sbPickerName">{p.name}</span>
-                </PickerItem>
+                <button key={p.id} type="button" className="sbRosterRow text-left" onClick={() => onSelect(p.id)}>
+                  <div className="sbStrong sbMinW0 sbRosterName">{p.name}</div>
+                </button>
               ))}
             </div>
           </div>

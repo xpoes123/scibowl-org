@@ -417,11 +417,11 @@ export function TeamDetailView({
 
   return (
     <div className="sbTabStack">
-      <div className="sbPickerHeader">
+      <div className="flex flex-col items-start gap-1.5">
         <DetailBackLink label="All teams" onClick={() => onTeamChange("")} />
         <h3 className="m-0 text-base font-semibold">
           {selectedTeam.name}
-          {selectedTeam.record ? <span className="sbPickerMeta"> {selectedTeam.record}</span> : null}
+          {selectedTeam.record ? <span className="sbMuted sbSmall font-normal tabular-nums"> {selectedTeam.record}</span> : null}
         </h3>
       </div>
 

@@ -262,7 +262,7 @@ export function PlayerDetailView({
 
   return (
     <div className="sbTabStack">
-      <div className="sbPickerHeader">
+      <div className="flex flex-col items-start gap-1.5">
         <DetailBackLink label="All players" onClick={() => onPlayerChange("")} />
         <h3 className="m-0 text-base font-semibold">
           {playerName}

@@ -1708,6 +1708,17 @@ details[open] > .sbDetailsSummary::after {
   margin-top: 2px;
 }
 
+/* Clickable roster tiles (Results tab player picker) */
+button.sbRosterRow:hover {
+  background: var(--sb-soft);
+  border-color: var(--sb-soft-border);
+}
+
+button.sbRosterRow:focus-visible {
+  outline: 2px solid var(--sb-focus);
+  outline-offset: 2px;
+}
+
 .sbFieldTabHeader {
   display: flex;
   align-items: baseline;
@@ -1721,77 +1732,6 @@ details[open] > .sbDetailsSummary::after {
   border-radius: 14px;
   overflow: hidden;
   background: white;
-}
-
-/* Team / player pickers on the Results tab's detail views */
-.sbPickerGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 8px;
-}
-
-.sbPickerItem {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  width: 100%;
-  min-height: var(--sb-control-height);
-  padding: 10px 12px;
-  border: 1px solid var(--sb-border);
-  border-radius: 12px;
-  background: white;
-  color: var(--sb-text);
-  font-size: 14px;
-  text-align: left;
-  cursor: pointer;
-}
-
-.sbPickerItem:hover {
-  background: var(--sb-soft);
-  border-color: var(--sb-soft-border);
-}
-
-.sbPickerItem:focus-visible {
-  outline: 2px solid var(--sb-focus);
-  outline-offset: 2px;
-}
-
-.sbPickerRank {
-  min-width: 1.5em;
-  color: var(--sb-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.sbPickerName {
-  flex: 1;
-  min-width: 0;
-  font-weight: 600;
-}
-
-.sbPickerMeta {
-  color: var(--sb-muted);
-  font-size: 13px;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-}
-
-.sbPickerHeader {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-}
-
-.sbPickerBack {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
-.sbPickerBackIcon {
-  width: 14px;
-  height: 14px;
 }
 
 .sbDataTableWrap {
