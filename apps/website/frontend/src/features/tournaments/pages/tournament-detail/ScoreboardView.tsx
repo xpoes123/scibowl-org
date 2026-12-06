@@ -1,13 +1,10 @@
 import { useMemo } from "react";
-import { formatPacketOrRoundLabel } from "./statsText";
 
 type ScoreboardViewProps = {
   games: Array<Record<string, string>> | null;
   gameTeams: Array<Record<string, string>> | null;
   gamePlayers: Array<Record<string, string>> | null;
-  rounds: Array<Record<string, string>> | null;
   roundValue: string;
-  onRoundChange: (value: string) => void;
 };
 
 function toIntOrNull(raw: string | undefined): number | null {
@@ -60,19 +57,7 @@ function DataTable({
   );
 }
 
-export function ScoreboardView({ games, gameTeams, gamePlayers, rounds, roundValue, onRoundChange }: ScoreboardViewProps) {
-  const parsedRounds = useMemo(() => {
-    const list = (rounds ?? []).map((r) => {
-      const roundNumber = toIntOrNull(r.round_number);
-      return {
-        round_number: roundNumber,
-        round_name: r.round_name ?? "",
-        packet_name: r.packet_name ?? "",
-      };
-    });
-    return list.filter((r) => r.round_number !== null).sort((a, b) => (a.round_number ?? 0) - (b.round_number ?? 0));
-  }, [rounds]);
-
+export function ScoreboardView({ games, gameTeams, gamePlayers, roundValue }: ScoreboardViewProps) {
   const parsedGames = useMemo(() => {
     return (games ?? []).map((g) => ({
       game_id: toInt(g.game_id),
@@ -84,30 +69,6 @@ export function ScoreboardView({ games, gameTeams, gamePlayers, rounds, roundVal
       pairs_played: toIntOrNull(g.pairs_played),
     }));
   }, [games]);
-
-  const hasUnassigned = useMemo(() => parsedGames.some((g) => g.round_number === null), [parsedGames]);
-
-  const gameCounts = useMemo(() => {
-    const byRound = new Map<number, number>();
-    let unassigned = 0;
-    for (const g of parsedGames) {
-      if (g.round_number === null) {
-        unassigned += 1;
-        continue;
-      }
-      byRound.set(g.round_number, (byRound.get(g.round_number) ?? 0) + 1);
-    }
-    return { total: parsedGames.length, byRound, unassigned };
-  }, [parsedGames]);
-
-  const roundsByNumber = useMemo(() => {
-    const map = new Map<number, { round_name: string; packet_name: string }>();
-    for (const r of parsedRounds) {
-      if (r.round_number === null) continue;
-      map.set(r.round_number, { round_name: r.round_name, packet_name: r.packet_name });
-    }
-    return map;
-  }, [parsedRounds]);
 
   const gameTeamsByGameId = useMemo(() => {
     const map = new Map<number, Array<Record<string, string>>>();
@@ -168,38 +129,8 @@ export function ScoreboardView({ games, gameTeams, gamePlayers, rounds, roundVal
     });
   }, [filteredGames]);
 
-  const roundSelectOptions = useMemo(() => {
-    const gameWord = (n: number) => (n === 1 ? "game" : "games");
-    const roundNumbers = Array.from(gameCounts.byRound.keys()).sort((a, b) => a - b);
-
-    const opts: Array<{ value: string; label: string }> = [{ value: "all", label: `All Rounds (${gameCounts.total} ${gameWord(gameCounts.total)})` }];
-    for (const roundNumber of roundNumbers) {
-      const count = gameCounts.byRound.get(roundNumber) ?? 0;
-      if (count === 0) continue;
-      const meta = roundsByNumber.get(roundNumber);
-      opts.push({
-        value: String(roundNumber),
-        label: `${formatPacketOrRoundLabel(roundNumber, meta?.round_name ?? "", meta?.packet_name ?? "")} (${count} ${gameWord(count)})`,
-      });
-    }
-    if (hasUnassigned) opts.push({ value: "_unassigned", label: `Unassigned (${gameCounts.unassigned} ${gameWord(gameCounts.unassigned)})` });
-    return opts;
-  }, [gameCounts, hasUnassigned, roundsByNumber]);
-
   return (
     <div className="sbTabStack">
-      <div className="sbListingControls">
-        <div className="sbField" style={{ flex: "0 1 340px", minWidth: "240px" }}>
-          <select id="scoreboard-round" aria-label="Round" className="sbSelect" value={roundValue} onChange={(e) => onRoundChange(e.target.value)}>
-            {roundSelectOptions.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
       {sortedGames.length === 0 ? (
         <p className="sbMuted m-0">No games found for this round.</p>
       ) : (

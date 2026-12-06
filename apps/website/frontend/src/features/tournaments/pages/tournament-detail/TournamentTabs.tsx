@@ -16,6 +16,7 @@ import { TeamDetailView } from "./TeamDetailView";
 import { PlayerDetailView } from "./PlayerDetailView";
 import { BuzzpointsView } from "./BuzzpointsView";
 import { tuhScaleFromManifest } from "./statsRates";
+import { buildRoundOptions } from "./roundOptions";
 
 type TournamentTabsProps = {
   tournament: TournamentDetail;
@@ -167,6 +168,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
   const statsReportsSubNavRef = useRef<HTMLDivElement | null>(null);
   const standingsModeSubNavRef = useRef<HTMLDivElement | null>(null);
   const standingsSubNavRef = useRef<HTMLDivElement | null>(null);
+  const roundSubNavRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!standingsEnabled) return;
@@ -234,6 +236,12 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
   const gameDataError = gamesError || gameTeamsError || gamePlayersError || roundsError;
 
   const [roundValue, setRoundValue] = useState<string>("all");
+
+  const roundOptions = useMemo(() => buildRoundOptions(gameRows, roundRows), [gameRows, roundRows]);
+  const gamesRoundOptions = useMemo(() => [{ value: "all", label: "All Rounds" }, ...roundOptions], [roundOptions]);
+  // Games falls back to all rounds; Rounds has no "all" view, so it falls back to the first round.
+  const gamesRoundValue = gamesRoundOptions.some((o) => o.value === roundValue) ? roundValue : "all";
+  const roundReportValue = roundOptions.some((o) => o.value === roundValue) ? roundValue : (roundOptions[0]?.value ?? roundValue);
 
   const [teamValue, setTeamValue] = useState<string>("");
 
@@ -597,6 +605,22 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
     scrollChildIntoViewX(nav, activeButton, reducedMotion ? "auto" : "smooth");
   }, [showStandingsSubnav, standingsCategoryKey]);
 
+  const showRoundSubnav = !isUpcoming && (activeTab === "games" || activeTab === "rounds") && roundOptions.length > 0;
+  const roundSubnavOptions = activeTab === "games" ? gamesRoundOptions : roundOptions;
+  const roundSubnavValue = activeTab === "games" ? gamesRoundValue : roundReportValue;
+
+  useEffect(() => {
+    if (!showRoundSubnav) return;
+    const nav = roundSubNavRef.current;
+    if (!nav) return;
+
+    const activeButton = nav.querySelector<HTMLElement>('button[aria-pressed="true"]');
+    if (!activeButton) return;
+
+    const reducedMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    scrollChildIntoViewX(nav, activeButton, reducedMotion ? "auto" : "smooth");
+  }, [roundSubnavValue, showRoundSubnav]);
+
   return (
     <div className="card sbTabsCard" aria-label="Tournament details">
       <div ref={tabNavRef} className="sbTabNav" role="tablist" aria-label="Tournament sections">
@@ -699,6 +723,22 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
               onClick={() => setStandingsCategoryKey(c.key)}
             >
               {humanizeCategoryLabel(c.label)}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {showRoundSubnav && (
+        <div ref={roundSubNavRef} className="sbTabSubNav" role="navigation" aria-label="Rounds">
+          {roundSubnavOptions.map((o) => (
+            <button
+              key={o.value}
+              type="button"
+              className={roundSubnavValue === o.value ? "sbTabSubButton sbTabSubButtonActive" : "sbTabSubButton"}
+              aria-pressed={roundSubnavValue === o.value}
+              onClick={() => setRoundValue(o.value)}
+            >
+              {o.label}
             </button>
           ))}
         </div>
@@ -929,14 +969,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
                     ) : gameDataLoading || statsManifestLoading || statsReportsLoading ? (
                       <p className="sbMuted">Loading games…</p>
                     ) : gameRows && gameTeamRows && gamePlayerRows && roundRows ? (
-                      <ScoreboardView
-                        games={gameRows}
-                        gameTeams={gameTeamRows}
-                        gamePlayers={gamePlayerRows}
-                        rounds={roundRows}
-                        roundValue={roundValue}
-                        onRoundChange={setRoundValue}
-                      />
+                      <ScoreboardView games={gameRows} gameTeams={gameTeamRows} gamePlayers={gamePlayerRows} roundValue={gamesRoundValue} />
                     ) : (
                       <p className="sbMuted">Games data files were not found.</p>
                     )}
@@ -966,9 +999,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
                         games={gameRows}
                         gameTeams={gameTeamRows}
                         gamePlayers={gamePlayerRows}
-                        rounds={roundRows}
-                        roundValue={roundValue}
-                        onRoundChange={setRoundValue}
+                        roundValue={roundReportValue}
                         tuhScale={tuhScale}
                       />
                     ) : (
