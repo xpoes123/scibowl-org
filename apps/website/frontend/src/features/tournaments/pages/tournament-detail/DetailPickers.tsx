@@ -1,7 +1,7 @@
 import { ChevronRightIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { useMemo, useState } from "react";
 import type { PickerPlayer, PickerTeam } from "./detailPickerData";
-import { ResultsViewHeader } from "./ResultsViewHeader";
+import { StatsViewHeader } from "./StatsViewHeader";
 
 export function DetailBackLink({ label, onClick }: { label: string; onClick: () => void }) {
   return (
@@ -25,9 +25,9 @@ export function TeamPicker({
 
   return (
     <div>
-      <ResultsViewHeader title={`Teams (${scopeLabel})`} />
+      <StatsViewHeader title="Teams" scope={scopeLabel} />
       <div className="sbTeamList sbTopSpace">
-        <div className="sbRows" aria-label="Teams">
+        <div className="sbRows">
           {teams.map((t) => (
             <button key={t.id} type="button" className="sbTournamentRow text-left" onClick={() => onSelect(t.id)}>
               <div className="sbPacketRowContent">
@@ -92,8 +92,9 @@ export function PlayerPicker({
 
   return (
     <div>
-      <ResultsViewHeader
-        title={`Players (${scopeLabel})`}
+      <StatsViewHeader
+        title="Players"
+        scope={scopeLabel}
         control={
           <div className="sbInputWithIcon w-60 max-w-full">
             <MagnifyingGlassIcon className="sbInputIcon" aria-hidden="true" />
@@ -102,7 +103,7 @@ export function PlayerPicker({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="sbInput sbInputPadded sbInputCompact"
-              placeholder={"Find a player or team…"}
+              placeholder="Find a player or team…"
               aria-label="Find a player or team"
             />
           </div>

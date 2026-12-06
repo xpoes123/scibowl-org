@@ -112,7 +112,6 @@ export function ScoreboardView({ games, gameTeams, gamePlayers, roundValue }: Sc
   }, [gamePlayers]);
 
   const filteredGames = useMemo(() => {
-    if (roundValue === "all") return parsedGames;
     if (roundValue === "_unassigned") return parsedGames.filter((g) => g.round_number === null);
 
     const selected = Number.parseInt(roundValue, 10);

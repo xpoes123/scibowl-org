@@ -3,7 +3,7 @@ import { formatPacketOrRoundLabel } from "./statsText";
 import { comparePointsPerTuh, formatPointsPerTuh, pointsPerTuh, pointsPerTuhLabel } from "./statsRates";
 import { DetailBackLink, TeamPicker } from "./DetailPickers";
 import { buildPickerTeams } from "./detailPickerData";
-import { ResultsViewHeader } from "./ResultsViewHeader";
+import { StatsViewHeader } from "./StatsViewHeader";
 import type { TeamStandingsRow } from "../../types";
 
 type TeamDetailViewProps = {
@@ -425,13 +425,14 @@ export function TeamDetailView({
   return (
     <div className="sbTabStack">
       <div>
-        <ResultsViewHeader
+        <StatsViewHeader
           title={
             <>
               {selectedTeam.name}
-              {selectedTeam.record ? <span className="sbMuted font-normal tabular-nums"> · {selectedTeam.record}</span> : null} ({scopeLabel})
+              {selectedTeam.record ? <span className="sbMuted font-normal tabular-nums"> · {selectedTeam.record}</span> : null}
             </>
           }
+          scope={scopeLabel}
           control={<DetailBackLink label="All teams" onClick={() => onTeamChange("")} />}
         />
         <div className="sbTopSpace">

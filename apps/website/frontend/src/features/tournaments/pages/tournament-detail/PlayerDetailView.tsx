@@ -2,7 +2,7 @@ import { useMemo, type ReactNode } from "react";
 import { formatPacketOrRoundLabel } from "./statsText";
 import { DetailBackLink, PlayerPicker } from "./DetailPickers";
 import { buildPickerPlayers, buildPickerTeams } from "./detailPickerData";
-import { ResultsViewHeader } from "./ResultsViewHeader";
+import { StatsViewHeader } from "./StatsViewHeader";
 import type { TeamStandingsRow } from "../../types";
 
 type PlayerDetailViewProps = {
@@ -277,30 +277,21 @@ export function PlayerDetailView({
   return (
     <div className="sbTabStack">
       <div>
-        <ResultsViewHeader
+        <StatsViewHeader
           title={
             <>
               {playerName}
-              {teamName ? (
-                <>
-                  {" · "}
-                  {onTeamSelect && teamId !== null ? (
-                    <button
-                      type="button"
-                      className="sbInlineLink"
-                      style={{ background: "none", border: "none", padding: 0, cursor: "pointer" }}
-                      onClick={() => onTeamSelect(teamId)}
-                    >
-                      {teamName}
-                    </button>
-                  ) : (
-                    teamName
-                  )}
-                </>
-              ) : null}{" "}
-              ({scopeLabel})
+              {teamName ? " · " : null}
+              {teamName && onTeamSelect && teamId !== null ? (
+                <button type="button" className="sbInlineLink" onClick={() => onTeamSelect(teamId)}>
+                  {teamName}
+                </button>
+              ) : (
+                teamName
+              )}
             </>
           }
+          scope={scopeLabel}
           control={<DetailBackLink label="All players" onClick={() => onPlayerChange("")} />}
         />
         <div className="sbTopSpace">

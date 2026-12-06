@@ -17,7 +17,7 @@ import { PlayerDetailView } from "./PlayerDetailView";
 import { BuzzpointsView } from "./BuzzpointsView";
 import { tuhScaleFromManifest } from "./statsRates";
 import { buildRoundOptions } from "./roundOptions";
-import { ResultsViewHeader } from "./ResultsViewHeader";
+import { StatsViewHeader } from "./StatsViewHeader";
 
 type TournamentTabsProps = {
   tournament: TournamentDetail;
@@ -256,7 +256,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
   const gameDataLoading = gamesLoading || gameTeamsLoading || gamePlayersLoading || roundsLoading;
   const gameDataError = gamesError || gameTeamsError || gamePlayersError || roundsError;
 
-  const [roundValue, setRoundValue] = useState<string>("all");
+  const [roundValue, setRoundValue] = useState<string>("");
   // Which table the Rounds tab shows (statsRoundView URL param; "team" is the default and stays out of the URL).
   const [roundStatsView, setRoundStatsView] = useState<RoundStatsView>("team");
 
@@ -431,7 +431,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
     else setStandingsView("standings");
 
     setStandingsCategoryKey(catParam ?? "overall");
-    setRoundValue(roundParam ?? "all");
+    setRoundValue(roundParam ?? "");
     setRoundStatsView(roundViewParam === "individuals" ? "individuals" : "team");
     setTeamValue(teamParam ?? "");
     setPlayerValue(playerParam ?? "");
@@ -463,7 +463,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
     else next.delete("statsCat");
 
     if (activeTab === "games" || activeTab === "rounds") {
-      if (roundValue && roundValue !== "all") next.set("statsRound", roundValue);
+      if (roundValue) next.set("statsRound", roundValue);
       else next.delete("statsRound");
     } else {
       next.delete("statsRound");
@@ -907,7 +907,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
                     ) : hasStandings && standings ? (
                       standingsView === "individuals" ? (
                         <div>
-                          <ResultsViewHeader title={`Individual Standings (${standingsLabel})`} />
+                          <StatsViewHeader title="Individual Standings" scope={standingsLabel} />
                           <div className="sbTopSpace">
                             {standings.individual_standings.length > 0 ? (
                               <IndividualStandingsTable
@@ -929,7 +929,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
                         </div>
                       ) : (
                         <div>
-                          <ResultsViewHeader title={`Team Standings (${standingsLabel})`} />
+                          <StatsViewHeader title="Team Standings" scope={standingsLabel} />
                           <div className="sbTopSpace">
                             <TeamStandingsTable
                               rows={standings.team_standings}
@@ -977,7 +977,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
                       <p className="sbMuted">Loading games…</p>
                     ) : gameRows && gameTeamRows && gamePlayerRows && roundRows ? (
                       <div>
-                        {roundHeading ? <ResultsViewHeader title={roundHeading} /> : null}
+                        {roundHeading ? <StatsViewHeader title={roundHeading} /> : null}
                         <div className={roundHeading ? "sbTopSpace" : undefined}>
                           <ScoreboardView games={gameRows} gameTeams={gameTeamRows} gamePlayers={gamePlayerRows} roundValue={selectedRoundValue} />
                         </div>
@@ -1008,7 +1008,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
                       <p className="sbMuted">Loading rounds…</p>
                     ) : gameRows && gameTeamRows && gamePlayerRows && roundRows ? (
                       <div>
-                        {roundHeading ? <ResultsViewHeader title={roundHeading} /> : null}
+                        {roundHeading ? <StatsViewHeader title={roundHeading} /> : null}
                         <div className={roundHeading ? "sbTopSpace" : undefined}>
                           <RoundReportView
                             games={gameRows}
