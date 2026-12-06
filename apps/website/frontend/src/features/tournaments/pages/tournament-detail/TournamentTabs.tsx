@@ -199,7 +199,8 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
   const { data: statsManifest, loading: statsManifestLoading } = useTournamentStatsManifest(tournament.slug, standingsEnabled, manifestPath);
   const tuhScale = tuhScaleFromManifest(statsManifest);
 
-  type StandingsViewId = "standings" | "team" | "player";
+  // "standings" is the team standings view; it keeps that id so existing links without statsView still land there.
+  type StandingsViewId = "standings" | "individuals" | "team" | "player";
   const [standingsView, setStandingsView] = useState<StandingsViewId>("standings");
 
   const scoreboardDatasets = statsManifest?.datasets ?? null;
@@ -216,7 +217,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
   useEffect(() => {
     if (statsManifestLoading) return;
     if (scoreboardAvailable) return;
-    if (standingsView !== "standings") setStandingsView("standings");
+    if (standingsView === "team" || standingsView === "player") setStandingsView("standings");
   }, [scoreboardAvailable, standingsView, statsManifestLoading]);
 
   const gamesPath = scoreboardDatasets?.games ? joinStatsPath(reportBaseDir, scoreboardDatasets.games) : null;
@@ -416,7 +417,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
         ? "rounds"
         : viewParam === "scoreboard" || roundParam
           ? "games"
-          : viewParam === "team" || viewParam === "player" || teamParam || playerParam || catParam
+          : viewParam === "individuals" || viewParam === "team" || viewParam === "player" || teamParam || playerParam || catParam
             ? "results"
             : null;
 
@@ -440,6 +441,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
 
     if (viewParam === "team" || teamParam) setStandingsView("team");
     else if (viewParam === "player" || playerParam) setStandingsView("player");
+    else if (viewParam === "individuals") setStandingsView("individuals");
     else setStandingsView("standings");
 
     setStandingsCategoryKey(catParam ?? "overall");
@@ -645,7 +647,15 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
             aria-pressed={standingsView === "standings"}
             onClick={() => setStandingsView("standings")}
           >
-            Standings
+            Team Standings
+          </button>
+          <button
+            type="button"
+            className={standingsView === "individuals" ? "sbTabSubButton sbTabSubButtonActive" : "sbTabSubButton"}
+            aria-pressed={standingsView === "individuals"}
+            onClick={() => setStandingsView("individuals")}
+          >
+            Individual Standings
           </button>
           <button
             type="button"
@@ -848,7 +858,29 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
                     ) : standingsLoading || statsManifestLoading || statsReportsLoading ? (
                       <p className="sbMuted">Loading standings…</p>
                     ) : hasStandings && standings ? (
-                      <div className="sbTabStack">
+                      standingsView === "individuals" ? (
+                        <div>
+                          <h3 className="m-0 text-sm font-semibold">Individual Standings ({standingsLabel})</h3>
+                          <div className="sbTopSpace">
+                            {standings.individual_standings.length > 0 ? (
+                              <IndividualStandingsTable
+                                rows={standings.individual_standings}
+                                tuhScale={tuhScale}
+                                onPlayerSelect={
+                                  scoreboardAvailable
+                                    ? (playerId) => {
+                                        setPlayerValue(String(playerId));
+                                        setStandingsView("player");
+                                      }
+                                    : undefined
+                                }
+                              />
+                            ) : (
+                              <p className="sbMuted">Individual standings are not available.</p>
+                            )}
+                          </div>
+                        </div>
+                      ) : (
                         <div>
                           <h3 className="m-0 text-sm font-semibold">Team Standings ({standingsLabel})</h3>
                           <div className="sbTopSpace">
@@ -867,24 +899,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
                             />
                           </div>
                         </div>
-                        <div>
-                          <h3 className="m-0 text-sm font-semibold">Individual Standings ({standingsLabel})</h3>
-                          <div className="sbTopSpace">
-                            <IndividualStandingsTable
-                              rows={standings.individual_standings}
-                              tuhScale={tuhScale}
-                              onPlayerSelect={
-                                scoreboardAvailable
-                                  ? (playerId) => {
-                                      setPlayerValue(String(playerId));
-                                      setStandingsView("player");
-                                    }
-                                  : undefined
-                              }
-                            />
-                          </div>
-                        </div>
-                      </div>
+                      )
                     ) : resultsLink ? (
                       <GoogleSheetEmbed url={resultsLink.url} />
                     ) : isLive ? (
