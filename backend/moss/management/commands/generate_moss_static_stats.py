@@ -224,9 +224,15 @@ def _update_reports_index(
     # Choose a default that exists.
     default_key = "combined" if "combined" in reports_by_key else report_key
 
+    # Combined first, then phases in tournament order (Prelims before Playoffs), then by key.
+    # The website shows reports in this order.
     reports_sorted = sorted(
         reports_by_key.values(),
-        key=lambda r: (0 if r["key"] == "combined" else 1, r["key"]),
+        key=lambda r: (
+            0 if r["key"] == "combined" else 1,
+            _report_phase_rank(r["label"]),
+            r["key"],
+        ),
     )
 
     payload = {
