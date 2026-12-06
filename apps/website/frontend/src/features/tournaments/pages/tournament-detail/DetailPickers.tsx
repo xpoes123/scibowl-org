@@ -101,7 +101,7 @@ export function PlayerPicker({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="sbInput sbInputPadded"
+              className="sbInput sbInputPadded sbInputCompact"
               placeholder={"Find a player or team…"}
               aria-label="Find a player or team"
             />

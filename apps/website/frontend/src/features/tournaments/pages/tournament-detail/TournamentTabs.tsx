@@ -787,7 +787,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
         {activeTab === "results" && (
           <div role="tabpanel" id="tab-panel-results" aria-labelledby="tab-results">
             <section className="sbTabSection">
-              <div className="sbTabSectionBody">
+              <div className="sbTabSectionBody" style={{ marginTop: 0 }}>
                 {isUpcoming ? (
                   <p className="sbMuted">Standings will be available after the tournament.</p>
                 ) : (

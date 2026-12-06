@@ -1658,6 +1658,13 @@ details[open] > .sbDetailsSummary::after {
   padding-left: 44px;
 }
 
+/* 32px instead of --sb-control-height, for a search box inside a stats view header row */
+.sbInputCompact {
+  min-height: 32px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
 .sbIconButton {
   border: 1px solid transparent;
   background: transparent;
