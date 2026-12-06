@@ -10,7 +10,8 @@ and how long since its last update. It shows no question text, so it has no pass
 ## `status.json`
 
 Each snapshot upload that carries a `status` also writes `status.json` next to the game's `latest.json` in the
-snapshots bucket: `<tournament>/<year_packet>/<teamA__teamB>/<game_instance_id>/status.json`. The upload
+snapshots bucket (`scibowl-live-moss-export-backups`, us-east-2; set as `MOSS_SNAPSHOTS_BUCKET`):
+`<tournament>/<year_packet>/<teamA__teamB>/<game_instance_id>/status.json`. The upload
 function builds it field by field, so it holds only numbers, booleans, timestamps and names, never packet text.
 A malformed `status` is skipped (the response says why in `status_error`); the snapshot is still saved.
 
