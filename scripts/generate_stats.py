@@ -535,8 +535,13 @@ def write_facts(
         if cs and cs not in checksum_to_packet_name:
             checksum_to_packet_name[cs] = pname
 
-    # Sort checksums by packet name for stable round assignment.
-    sorted_checksums = sorted(checksum_to_packet_name.items(), key=lambda x: x[1].casefold())
+    # Sort checksums by packet name for stable round assignment, comparing numbers by value
+    # so that "Round 10" comes after "Round 9", not after "Round 1".
+    def _natural_key(name: str) -> list[tuple[int, int | str]]:
+        return [(0, int(part)) if part.isdigit() else (1, part)
+                for part in re.split(r"(\d+)", name.casefold()) if part]
+
+    sorted_checksums = sorted(checksum_to_packet_name.items(), key=lambda x: _natural_key(x[1]))
     for idx, (cs, _) in enumerate(sorted_checksums, 1):
         checksum_to_round[cs] = idx
 
