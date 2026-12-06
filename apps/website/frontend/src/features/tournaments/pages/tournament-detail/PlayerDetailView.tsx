@@ -1,11 +1,16 @@
 import { useMemo, type ReactNode } from "react";
 import { formatPacketOrRoundLabel } from "./statsText";
+import { DetailBackLink, PlayerPicker } from "./DetailPickers";
+import { buildPickerPlayers, buildPickerTeams } from "./detailPickerData";
+import type { TeamStandingsRow } from "../../types";
 
 type PlayerDetailViewProps = {
   games: Array<Record<string, string>> | null;
   gameTeams: Array<Record<string, string>> | null;
   gamePlayers: Array<Record<string, string>> | null;
   rounds: Array<Record<string, string>> | null;
+  // Overall team standings, used to order the player list's team groups.
+  teamStandings: TeamStandingsRow[] | null;
   playerValue: string;
   onPlayerChange: (value: string) => void;
   onTeamSelect?: (teamId: number) => void;
@@ -69,6 +74,7 @@ export function PlayerDetailView({
   gameTeams,
   gamePlayers,
   rounds,
+  teamStandings,
   playerValue,
   onPlayerChange,
   onTeamSelect,
@@ -76,42 +82,15 @@ export function PlayerDetailView({
   categoryLabel,
   gamePlayersByCategory,
 }: PlayerDetailViewProps) {
-  const playerOptions = useMemo(() => {
-    type Entry = { player_id: number; player_name: string; team_name: string };
-    const map = new Map<number, Entry>();
+  const pickerTeams = useMemo(() => buildPickerTeams(gameTeams, teamStandings), [gameTeams, teamStandings]);
+  const pickerPlayers = useMemo(() => buildPickerPlayers(gamePlayers), [gamePlayers]);
 
-    for (const row of gamePlayers ?? []) {
-      const playerId = toIntOrNull(row.player_id);
-      if (playerId === null) continue;
-      if (map.has(playerId)) continue;
-      map.set(playerId, {
-        player_id: playerId,
-        player_name: row.player_name ?? `Player ${playerId}`,
-        team_name: row.team_name ?? "",
-      });
-    }
-
-    const out = Array.from(map.values()).map((p) => ({
-      value: String(p.player_id),
-      label: p.team_name ? `${p.player_name} (${p.team_name})` : p.player_name,
-      player_name: p.player_name,
-      team_name: p.team_name,
-    }));
-
-    out.sort((a, b) => {
-      const name = a.player_name.localeCompare(b.player_name);
-      if (name !== 0) return name;
-      return a.team_name.localeCompare(b.team_name);
-    });
-
-    return out;
-  }, [gamePlayers]);
-
+  // An id that is not in this report (e.g. a stale link) falls back to the player list.
   const selectedPlayerId = useMemo(() => {
     const parsed = Number.parseInt(playerValue, 10);
     if (!Number.isFinite(parsed)) return null;
-    return parsed;
-  }, [playerValue]);
+    return pickerPlayers.some((p) => p.id === parsed) ? parsed : null;
+  }, [pickerPlayers, playerValue]);
 
   const isCategoryMode = categoryKey !== null;
 
@@ -277,55 +256,39 @@ export function PlayerDetailView({
     return (selectedPlayerRows[0].player_name ?? "").trim();
   }, [selectedPlayerRows]);
 
+  if (selectedPlayerId === null) {
+    return <PlayerPicker teams={pickerTeams} players={pickerPlayers} onSelect={(playerId) => onPlayerChange(String(playerId))} />;
+  }
+
   return (
     <div className="sbTabStack">
-      <div className="sbListingControls">
-        <div className="sbField" style={{ flex: "0 1 340px", minWidth: "240px" }}>
-          <select
-            id="player-detail-player"
-            aria-label="Player"
-            className="sbSelect"
-            value={playerValue}
-            onChange={(e) => onPlayerChange(e.target.value)}
-          >
-            {playerOptions.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-      </div>
-
-      <div>
-        <h3 className="m-0 text-sm font-semibold">
-          {isCategoryMode ? `Games (${categoryLabel ?? categoryKey})` : "Games"}
-          {playerName ? (
+      <div className="sbPickerHeader">
+        <DetailBackLink label="All players" onClick={() => onPlayerChange("")} />
+        <h3 className="m-0 text-base font-semibold">
+          {playerName}
+          {teamName ? (
             <>
-              {" — "}
-              {playerName}
-              {teamName ? (
-                <>
-                  {" ("}
-                  {onTeamSelect && teamId !== null ? (
-                    <button
-                      type="button"
-                      className="sbInlineLink"
-                      style={{ background: "none", border: "none", padding: 0, cursor: "pointer" }}
-                      onClick={() => onTeamSelect(teamId)}
-                    >
-                      {teamName}
-                    </button>
-                  ) : (
-                    teamName
-                  )}
-                  {")"}
-                </>
-              ) : null}
+              {" ("}
+              {onTeamSelect && teamId !== null ? (
+                <button
+                  type="button"
+                  className="sbInlineLink"
+                  style={{ background: "none", border: "none", padding: 0, cursor: "pointer" }}
+                  onClick={() => onTeamSelect(teamId)}
+                >
+                  {teamName}
+                </button>
+              ) : (
+                teamName
+              )}
+              {")"}
             </>
           ) : null}
         </h3>
+      </div>
+
+      <div>
+        <h3 className="m-0 text-sm font-semibold">{isCategoryMode ? `Games (${categoryLabel ?? categoryKey})` : "Games"}</h3>
         <div className="sbTopSpace">
           <DataTable
             headers={

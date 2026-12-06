@@ -1,12 +1,17 @@
 import { useMemo, type ReactNode } from "react";
 import { formatPacketOrRoundLabel } from "./statsText";
 import { comparePointsPerTuh, formatPointsPerTuh, pointsPerTuh, pointsPerTuhLabel } from "./statsRates";
+import { DetailBackLink, TeamPicker } from "./DetailPickers";
+import { buildPickerTeams } from "./detailPickerData";
+import type { TeamStandingsRow } from "../../types";
 
 type TeamDetailViewProps = {
   games: Array<Record<string, string>> | null;
   gameTeams: Array<Record<string, string>> | null;
   gamePlayers: Array<Record<string, string>> | null;
   rounds: Array<Record<string, string>> | null;
+  // Overall team standings, used to order the team list and show records.
+  teamStandings: TeamStandingsRow[] | null;
   teamValue: string;
   onTeamChange: (value: string) => void;
   onPlayerSelect?: (playerId: number) => void;
@@ -77,6 +82,7 @@ export function TeamDetailView({
   gameTeams,
   gamePlayers,
   rounds,
+  teamStandings,
   teamValue,
   onTeamChange,
   onPlayerSelect,
@@ -86,26 +92,15 @@ export function TeamDetailView({
   gamePlayersByCategory,
   tuhScale,
 }: TeamDetailViewProps) {
-  const teamOptions = useMemo(() => {
-    const map = new Map<number, string>();
-    for (const row of gameTeams ?? []) {
-      const teamId = toIntOrNull(row.team_id);
-      if (teamId === null) continue;
-      map.set(teamId, row.team_name ?? `Team ${teamId}`);
-    }
-    const out = Array.from(map.entries()).map(([teamId, teamName]) => ({
-      value: String(teamId),
-      label: teamName,
-    }));
-    out.sort((a, b) => a.label.localeCompare(b.label));
-    return out;
-  }, [gameTeams]);
+  const pickerTeams = useMemo(() => buildPickerTeams(gameTeams, teamStandings), [gameTeams, teamStandings]);
 
-  const selectedTeamId = useMemo(() => {
+  // An id that is not in this report (e.g. a stale link) falls back to the team list.
+  const selectedTeam = useMemo(() => {
     const parsed = Number.parseInt(teamValue, 10);
     if (!Number.isFinite(parsed)) return null;
-    return parsed;
-  }, [teamValue]);
+    return pickerTeams.find((t) => t.id === parsed) ?? null;
+  }, [pickerTeams, teamValue]);
+  const selectedTeamId = selectedTeam?.id ?? null;
 
   const roundsByNumber = useMemo(() => {
     const map = new Map<number, { round_name: string; packet_name: string }>();
@@ -416,24 +411,18 @@ export function TeamDetailView({
     return out;
   }, [categoryKey, gamePlayers, gamePlayersByCategory, isCategoryMode, onPlayerSelect, selectedTeamId, tuhScale]);
 
+  if (!selectedTeam) {
+    return <TeamPicker teams={pickerTeams} onSelect={(teamId) => onTeamChange(String(teamId))} />;
+  }
+
   return (
     <div className="sbTabStack">
-      <div className="sbListingControls">
-        <div className="sbField" style={{ flex: "0 1 340px", minWidth: "240px" }}>
-          <select
-            id="team-detail-team"
-            aria-label="Team"
-            className="sbSelect"
-            value={teamValue}
-            onChange={(e) => onTeamChange(e.target.value)}
-          >
-            {teamOptions.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </div>
+      <div className="sbPickerHeader">
+        <DetailBackLink label="All teams" onClick={() => onTeamChange("")} />
+        <h3 className="m-0 text-base font-semibold">
+          {selectedTeam.name}
+          {selectedTeam.record ? <span className="sbPickerMeta"> {selectedTeam.record}</span> : null}
+        </h3>
       </div>
 
       <div>

@@ -239,53 +239,6 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
 
   const [playerValue, setPlayerValue] = useState<string>("");
 
-  const availableTeamValues = useMemo(() => {
-    const map = new Map<number, string>();
-    for (const row of gameTeamRows ?? []) {
-      const raw = row.team_id;
-      const teamId = raw ? Number.parseInt(raw, 10) : NaN;
-      if (!Number.isFinite(teamId)) continue;
-      map.set(teamId, row.team_name ?? `Team ${teamId}`);
-    }
-    const out = Array.from(map.entries()).map(([id, label]) => ({ value: String(id), label }));
-    out.sort((a, b) => a.label.localeCompare(b.label));
-    return out;
-  }, [gameTeamRows]);
-
-  useEffect(() => {
-    if (activeTab !== "results") return;
-    if (standingsView !== "team") return;
-    if (availableTeamValues.length === 0) return;
-    if (availableTeamValues.some((t) => t.value === teamValue)) return;
-    setTeamValue(availableTeamValues[0].value);
-  }, [activeTab, availableTeamValues, standingsView, teamValue]);
-
-  const availablePlayerValues = useMemo(() => {
-    const map = new Map<number, { player_name: string; team_name: string }>();
-    for (const row of gamePlayerRows ?? []) {
-      const raw = row.player_id;
-      const playerId = raw ? Number.parseInt(raw, 10) : NaN;
-      if (!Number.isFinite(playerId)) continue;
-      if (map.has(playerId)) continue;
-      map.set(playerId, { player_name: row.player_name ?? `Player ${playerId}`, team_name: row.team_name ?? "" });
-    }
-    const out = Array.from(map.entries()).map(([id, meta]) => ({
-      value: String(id),
-      label: meta.team_name ? `${meta.player_name} (${meta.team_name})` : meta.player_name,
-      player_name: meta.player_name,
-      team_name: meta.team_name,
-    }));
-    out.sort((a, b) => a.player_name.localeCompare(b.player_name) || a.team_name.localeCompare(b.team_name));
-    return out;
-  }, [gamePlayerRows]);
-
-  useEffect(() => {
-    if (activeTab !== "results") return;
-    if (standingsView !== "player") return;
-    if (availablePlayerValues.length === 0) return;
-    if (availablePlayerValues.some((p) => p.value === playerValue)) return;
-    setPlayerValue(availablePlayerValues[0].value);
-  }, [activeTab, availablePlayerValues, playerValue, standingsView]);
   const overallFiles = useMemo(() => {
     if (!statsManifest) return null;
     return {
@@ -794,6 +747,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
                             gameTeams={gameTeamRows}
                             gamePlayers={gamePlayerRows}
                             rounds={roundRows}
+                            teamStandings={overallStandings?.team_standings ?? null}
                             teamValue={teamValue}
                             onTeamChange={setTeamValue}
                             onPlayerSelect={(playerId) => {
@@ -835,6 +789,7 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
                             gameTeams={gameTeamRows}
                             gamePlayers={gamePlayerRows}
                             rounds={roundRows}
+                            teamStandings={overallStandings?.team_standings ?? null}
                             playerValue={playerValue}
                             onPlayerChange={setPlayerValue}
                             onTeamSelect={(teamId) => {
