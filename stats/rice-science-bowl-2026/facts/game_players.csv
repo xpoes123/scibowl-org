@@ -19,11 +19,11 @@ game_id,team_id,team_name,player_id,player_name,pairs_heard,tossups_correct,toss
 3,3,Clements B,11,Luke Shan,19,4,0,15,16
 3,3,Clements B,12,Ronit Chheda,19,4,1,14,12
 3,3,Clements B,13,Stephen Tang,19,4,0,15,16
-3,13,Strake Jesuit,57,Andrew Smith,19,1,0,18,4
+3,13,Strake Jesuit,57,Andrew Smith,10,0,0,10,0
 3,13,Strake Jesuit,58,Jeffrey Liu,9,0,0,9,0
 3,13,Strake Jesuit,59,Logan Wang,19,1,0,18,4
 3,13,Strake Jesuit,60,Sean Boyle,19,4,0,15,16
-3,13,Strake Jesuit,61,Sebastian Leyton,10,0,0,10,0
+3,13,Strake Jesuit,61,Sebastian Leyton,19,1,0,18,4
 4,4,Clements C,14,Ammar Ashary,19,1,0,18,4
 4,4,Clements C,15,Augustya Varma,19,3,0,16,12
 4,4,Clements C,16,Ethan Zheng,19,0,0,19,0
@@ -39,10 +39,10 @@ game_id,team_id,team_name,player_id,player_name,pairs_heard,tossups_correct,toss
 5,9,Lexington,41,Akshay Rao,18,4,0,14,16
 5,9,Lexington,42,Ayaan Iyer,18,4,1,13,12
 5,9,Lexington,43,Simon Zhang,18,4,1,13,12
-6,10,Lubbock A,44,Hansong Zuo,18,4,0,14,16
+6,10,Lubbock A,44,Hansong Zuo,18,3,0,15,12
 6,10,Lubbock A,45,Lishan Prado,18,4,0,14,16
-6,10,Lubbock A,46,Raaghav Nandana,18,3,0,15,12
-6,10,Lubbock A,47,Seonho Choi,18,3,1,14,8
+6,10,Lubbock A,46,Raaghav Nandana,18,3,1,14,8
+6,10,Lubbock A,47,Seonho Choi,18,4,0,14,16
 6,14,Tompkins,62,Aadi Dhagat,18,1,0,17,4
 6,14,Tompkins,63,Harry Liu,18,0,0,18,0
 6,14,Tompkins,64,Hemachandra Myneni,18,1,0,17,4
