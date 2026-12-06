@@ -16,7 +16,7 @@ import { TeamDetailView } from "./TeamDetailView";
 import { PlayerDetailView } from "./PlayerDetailView";
 import { BuzzpointsView } from "./BuzzpointsView";
 import { tuhScaleFromManifest } from "./statsRates";
-import { buildRoundOptions } from "./roundOptions";
+import { buildRoundOptions, compactRoundOptions } from "./roundOptions";
 
 type TournamentTabsProps = {
   tournament: TournamentDetail;
@@ -168,7 +168,6 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
   const statsReportsSubNavRef = useRef<HTMLDivElement | null>(null);
   const standingsModeSubNavRef = useRef<HTMLDivElement | null>(null);
   const standingsSubNavRef = useRef<HTMLDivElement | null>(null);
-  const roundSubNavRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!standingsEnabled) return;
@@ -246,7 +245,11 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
   const [roundValue, setRoundValue] = useState<string>("all");
 
   const roundOptions = useMemo(() => buildRoundOptions(gameRows, roundRows), [gameRows, roundRows]);
-  const gamesRoundOptions = useMemo(() => [{ value: "all", label: "All Rounds" }, ...roundOptions], [roundOptions]);
+  const compactRounds = useMemo(() => compactRoundOptions(roundOptions), [roundOptions]);
+  const gamesRoundOptions = useMemo(
+    () => [{ value: "all", label: compactRounds.prefix ? "All" : "All Rounds", fullLabel: "All Rounds" }, ...compactRounds.options],
+    [compactRounds],
+  );
   // Games falls back to all rounds; Rounds has no "all" view, so it falls back to the first round.
   const gamesRoundValue = gamesRoundOptions.some((o) => o.value === roundValue) ? roundValue : "all";
   const roundReportValue = roundOptions.some((o) => o.value === roundValue) ? roundValue : (roundOptions[0]?.value ?? roundValue);
@@ -571,21 +574,10 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
     scrollChildIntoViewX(nav, activeButton, reducedMotion ? "auto" : "smooth");
   }, [showStandingsSubnav, standingsCategoryKey]);
 
-  const showRoundSubnav = !isUpcoming && (activeTab === "games" || activeTab === "rounds") && roundOptions.length > 0;
-  const roundSubnavOptions = activeTab === "games" ? gamesRoundOptions : roundOptions;
+  // The round row wraps instead of scrolling, so it needs no scroll-into-view effect.
+  const showRoundSubnav = !isUpcoming && isGamesOrRoundsTab && roundOptions.length > 0;
+  const roundSubnavOptions = activeTab === "games" ? gamesRoundOptions : compactRounds.options;
   const roundSubnavValue = activeTab === "games" ? gamesRoundValue : roundReportValue;
-
-  useEffect(() => {
-    if (!showRoundSubnav) return;
-    const nav = roundSubNavRef.current;
-    if (!nav) return;
-
-    const activeButton = nav.querySelector<HTMLElement>('button[aria-pressed="true"]');
-    if (!activeButton) return;
-
-    const reducedMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    scrollChildIntoViewX(nav, activeButton, reducedMotion ? "auto" : "smooth");
-  }, [roundSubnavValue, showRoundSubnav]);
 
   return (
     <div className="card sbTabsCard" aria-label="Tournament details">
@@ -697,13 +689,16 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
       )}
 
       {showRoundSubnav && (
-        <div ref={roundSubNavRef} className="sbTabSubNav" role="navigation" aria-label="Rounds">
+        <div className="sbTabSubNav sbTabSubNavWrap" role="navigation" aria-label="Rounds">
+          {compactRounds.prefix ? <span className="sbMuted sbSmall shrink-0 py-2 pl-2 pr-1 leading-none">{compactRounds.prefix}:</span> : null}
           {roundSubnavOptions.map((o) => (
             <button
               key={o.value}
               type="button"
               className={roundSubnavValue === o.value ? "sbTabSubButton sbTabSubButtonActive" : "sbTabSubButton"}
               aria-pressed={roundSubnavValue === o.value}
+              aria-label={o.label !== o.fullLabel ? o.fullLabel : undefined}
+              title={o.label !== o.fullLabel ? o.fullLabel : undefined}
               onClick={() => setRoundValue(o.value)}
             >
               {o.label}

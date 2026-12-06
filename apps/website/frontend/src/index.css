@@ -1250,6 +1250,12 @@ img {
   overscroll-behavior-x: contain;
 }
 
+/* Wraps onto more lines instead of scrolling (Games / Rounds round row) */
+.sbTabSubNavWrap {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
 .sbTabSubButton {
   padding: 8px 16px;
   background: none;
