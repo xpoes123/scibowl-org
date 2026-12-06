@@ -405,7 +405,10 @@ export function TournamentTabs({ tournament, variant }: TournamentTabsProps) {
     if (tabParam === "overview" || tabParam === "field" || tabParam === "statistics") {
       setActiveTab(tabParam);
     } else if (tabParam === "results" || tabParam === "games" || tabParam === "rounds") {
-      setActiveTab(inferredTabFromStats ?? tabParam);
+      // Trust the tab, except for old links that had Games and Rounds under Results.
+      const legacyTab: TabId | null =
+        viewParam === "round_report" ? "rounds" : viewParam === "scoreboard" || (tabParam === "results" && roundParam) ? "games" : null;
+      setActiveTab(legacyTab ?? tabParam);
     } else if (hasAnyStatsParams) {
       setActiveTab(inferredTabFromStats ?? "results");
     } else {
