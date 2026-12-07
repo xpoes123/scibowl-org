@@ -19,12 +19,14 @@ python scripts/generate_stats.py --tournament-slug <slug> [--tournament-name "<n
 
 ## Layout
 
-- `stats/<slug>/reports.json` (index of available reports and their `manifest.json` paths; only written by the Django command)
+- `stats/<slug>/reports.json` (index of available reports and their `manifest.json` paths; only written by the Django command, otherwise by hand)
+  - The website lists reports in file order, so keep `combined` first and phases in tournament order (Prelims before Playoffs). The Django command writes them in that order.
+  - The website's Results tab can show any report. Games and Rounds always use `combined` when it exists, so their round numbers run across the whole tournament (phase reports number their rounds from 1).
 - For the default `combined` report:
   - `stats/<slug>/manifest.json` (source of truth for what exists + filenames)
   - `stats/<slug>/team_standings.csv`, `stats/<slug>/individual_standings.csv`
   - Optional per-category CSVs: `team_standings__<category>.csv`, `individual_standings__<category>.csv`
-  - Optional per-game “facts” CSVs (used by selector-driven views like Scoreboard / Round report / Team / Player):
+  - Optional per-game “facts” CSVs (used by the website's Games, Rounds, Team Detail and Player Detail views):
     - `stats/<slug>/facts/games.csv`
     - `stats/<slug>/facts/game_teams.csv`, `stats/<slug>/facts/game_players.csv`
     - `stats/<slug>/facts/teams.csv`, `stats/<slug>/facts/players.csv`, `stats/<slug>/facts/rounds.csv`

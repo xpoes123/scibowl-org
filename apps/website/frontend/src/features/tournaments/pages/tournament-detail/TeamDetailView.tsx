@@ -1,12 +1,20 @@
-import { useMemo, type ReactNode } from "react";
+import { useMemo } from "react";
 import { formatPacketOrRoundLabel } from "./statsText";
 import { comparePointsPerTuh, formatPointsPerTuh, pointsPerTuh, pointsPerTuhLabel } from "./statsRates";
+import { DetailBackLink, TeamPicker } from "./DetailPickers";
+import { buildPickerTeams } from "./detailPickerData";
+import { StatsViewHeader } from "./StatsViewHeader";
+import { DataTable } from "./DataTable";
+import { toIntOrNull, toInt, formatFixedNumber } from "./statsNumbers";
+import type { TeamStandingsRow } from "../../types";
 
 type TeamDetailViewProps = {
   games: Array<Record<string, string>> | null;
   gameTeams: Array<Record<string, string>> | null;
   gamePlayers: Array<Record<string, string>> | null;
   rounds: Array<Record<string, string>> | null;
+  // Overall team standings, used to order the team list and show records.
+  teamStandings: TeamStandingsRow[] | null;
   teamValue: string;
   onTeamChange: (value: string) => void;
   onPlayerSelect?: (playerId: number) => void;
@@ -17,59 +25,9 @@ type TeamDetailViewProps = {
   tuhScale: number;
 };
 
-function toIntOrNull(raw: string | undefined): number | null {
-  if (!raw) return null;
-  const n = Number.parseInt(raw, 10);
-  return Number.isFinite(n) ? n : null;
-}
-
-function toInt(raw: string | undefined): number {
-  return toIntOrNull(raw) ?? 0;
-}
-
 function formatRoundLabel(roundNumber: number | null, roundName: string, packetName: string): string {
   if (roundNumber === null) return "Unassigned";
   return formatPacketOrRoundLabel(roundNumber, roundName, packetName);
-}
-
-function formatFixedNumber(value: number, digits = 2): string {
-  if (!Number.isFinite(value)) return (0).toFixed(digits);
-  return value.toFixed(digits);
-}
-
-function DataTable({
-  headers,
-  rows,
-}: {
-  headers: Array<{ key: string; label: string; numeric?: boolean }>;
-  rows: Array<Record<string, ReactNode> & { __key?: string }>;
-}) {
-  return (
-    <div className="sbDataTableWrap">
-      <table className="sbDataTable">
-        <thead>
-          <tr>
-            {headers.map((h) => (
-              <th key={h.key} className={h.numeric ? "sbNum" : undefined}>
-                {h.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, idx) => (
-            <tr key={row.__key ?? idx}>
-              {headers.map((h) => (
-                <td key={h.key} className={h.numeric ? "sbNum" : undefined}>
-                  {row[h.key]}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
 }
 
 export function TeamDetailView({
@@ -77,6 +35,7 @@ export function TeamDetailView({
   gameTeams,
   gamePlayers,
   rounds,
+  teamStandings,
   teamValue,
   onTeamChange,
   onPlayerSelect,
@@ -86,26 +45,15 @@ export function TeamDetailView({
   gamePlayersByCategory,
   tuhScale,
 }: TeamDetailViewProps) {
-  const teamOptions = useMemo(() => {
-    const map = new Map<number, string>();
-    for (const row of gameTeams ?? []) {
-      const teamId = toIntOrNull(row.team_id);
-      if (teamId === null) continue;
-      map.set(teamId, row.team_name ?? `Team ${teamId}`);
-    }
-    const out = Array.from(map.entries()).map(([teamId, teamName]) => ({
-      value: String(teamId),
-      label: teamName,
-    }));
-    out.sort((a, b) => a.label.localeCompare(b.label));
-    return out;
-  }, [gameTeams]);
+  const pickerTeams = useMemo(() => buildPickerTeams(gameTeams, teamStandings), [gameTeams, teamStandings]);
 
-  const selectedTeamId = useMemo(() => {
+  // An id that is not in this report (e.g. a stale link) falls back to the team list.
+  const selectedTeam = useMemo(() => {
     const parsed = Number.parseInt(teamValue, 10);
     if (!Number.isFinite(parsed)) return null;
-    return parsed;
-  }, [teamValue]);
+    return pickerTeams.find((t) => t.id === parsed) ?? null;
+  }, [pickerTeams, teamValue]);
+  const selectedTeamId = selectedTeam?.id ?? null;
 
   const roundsByNumber = useMemo(() => {
     const map = new Map<number, { round_name: string; packet_name: string }>();
@@ -416,30 +364,28 @@ export function TeamDetailView({
     return out;
   }, [categoryKey, gamePlayers, gamePlayersByCategory, isCategoryMode, onPlayerSelect, selectedTeamId, tuhScale]);
 
+  const scopeLabel = isCategoryMode ? (categoryLabel ?? categoryKey) : "Overall";
+
+  if (!selectedTeam) {
+    return <TeamPicker teams={pickerTeams} scopeLabel={scopeLabel} onSelect={(teamId) => onTeamChange(String(teamId))} />;
+  }
+
   return (
     <div className="sbTabStack">
-      <div className="sbListingControls">
-        <div className="sbField" style={{ flex: "0 1 340px", minWidth: "240px" }}>
-          <select
-            id="team-detail-team"
-            aria-label="Team"
-            className="sbSelect"
-            value={teamValue}
-            onChange={(e) => onTeamChange(e.target.value)}
-          >
-            {teamOptions.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
       <div>
-        <h3 className="m-0 text-sm font-semibold">{isCategoryMode ? `Games (${categoryLabel ?? categoryKey})` : "Games"}</h3>
+        <StatsViewHeader
+          title={
+            <>
+              {selectedTeam.name}
+              {selectedTeam.record ? <span className="sbMuted font-normal tabular-nums"> · {selectedTeam.record}</span> : null}
+            </>
+          }
+          scope={scopeLabel}
+          control={<DetailBackLink label="All teams" onClick={() => onTeamChange("")} />}
+        />
         <div className="sbTopSpace">
           <DataTable
+            caption={`Games (${scopeLabel})`}
             headers={
               isCategoryMode
                 ? [

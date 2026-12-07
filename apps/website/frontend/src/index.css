@@ -1237,6 +1237,17 @@ img {
   border-bottom: 0;
 }
 
+/* Tab rows still scroll sideways (swipe, trackpad, mouse wheel via TournamentTabs) but show no scroll bar */
+.sbTabNav,
+.sbTabSubNav {
+  scrollbar-width: none;
+}
+
+.sbTabNav::-webkit-scrollbar,
+.sbTabSubNav::-webkit-scrollbar {
+  display: none;
+}
+
 .sbTabSubNav {
   display: flex;
   gap: 4px;
@@ -1248,6 +1259,12 @@ img {
   flex-wrap: nowrap;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
+}
+
+/* Wraps onto more lines instead of scrolling (Games / Rounds round row) */
+.sbTabSubNavWrap {
+  flex-wrap: wrap;
+  overflow: visible;
 }
 
 .sbTabSubButton {
@@ -1641,6 +1658,13 @@ details[open] > .sbDetailsSummary::after {
   padding-left: 44px;
 }
 
+/* 32px instead of --sb-control-height, for a search box inside a stats view header row */
+.sbInputCompact {
+  min-height: 32px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
 .sbIconButton {
   border: 1px solid transparent;
   background: transparent;
@@ -1706,6 +1730,17 @@ details[open] > .sbDetailsSummary::after {
 
 .sbRosterMeta {
   margin-top: 2px;
+}
+
+/* Clickable roster tiles (Results tab player picker) */
+button.sbRosterRow:hover {
+  background: var(--sb-soft);
+  border-color: var(--sb-soft-border);
+}
+
+button.sbRosterRow:focus-visible {
+  outline: 2px solid var(--sb-focus);
+  outline-offset: 2px;
 }
 
 .sbFieldTabHeader {

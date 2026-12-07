@@ -1,80 +1,21 @@
-import { useEffect, useMemo } from "react";
-import { formatPacketOrRoundLabel } from "./statsText";
+import { useMemo } from "react";
 import { comparePointsPerTuh, formatPointsPerTuh, pointsPerTuh, pointsPerTuhLabel } from "./statsRates";
+import { DataTable } from "./DataTable";
+import { toIntOrNull, toInt, formatFixedNumber } from "./statsNumbers";
 
 type RoundReportViewProps = {
   games: Array<Record<string, string>> | null;
   gameTeams: Array<Record<string, string>> | null;
   gamePlayers: Array<Record<string, string>> | null;
-  rounds: Array<Record<string, string>> | null;
+  // A round number or "_unassigned"; the caller resolves it to a round that has games.
   roundValue: string;
-  onRoundChange: (value: string) => void;
+  view: RoundStatsView;
   tuhScale: number;
 };
 
-function toIntOrNull(raw: string | undefined): number | null {
-  if (!raw) return null;
-  const n = Number.parseInt(raw, 10);
-  return Number.isFinite(n) ? n : null;
-}
+export type RoundStatsView = "team" | "individuals";
 
-function toInt(raw: string | undefined): number {
-  return toIntOrNull(raw) ?? 0;
-}
-
-function formatFixedNumber(value: number, digits = 2): string {
-  if (!Number.isFinite(value)) return (0).toFixed(digits);
-  return value.toFixed(digits);
-}
-
-function DataTable({
-  headers,
-  rows,
-}: {
-  headers: Array<{ key: string; label: string; numeric?: boolean }>;
-  rows: Array<Record<string, string | number> & { __key?: string }>;
-}) {
-  return (
-    <div className="sbDataTableWrap">
-      <table className="sbDataTable">
-        <thead>
-          <tr>
-            {headers.map((h) => (
-              <th key={h.key} className={h.numeric ? "sbNum" : undefined}>
-                {h.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, idx) => (
-            <tr key={row.__key ?? idx}>
-              {headers.map((h) => (
-                <td key={h.key} className={h.numeric ? "sbNum" : undefined}>
-                  {row[h.key]}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-export function RoundReportView({ games, gameTeams, gamePlayers, rounds, roundValue, onRoundChange, tuhScale }: RoundReportViewProps) {
-  const parsedRounds = useMemo(() => {
-    const list = (rounds ?? []).map((r) => {
-      const roundNumber = toIntOrNull(r.round_number);
-      return {
-        round_number: roundNumber,
-        round_name: r.round_name ?? "",
-        packet_name: r.packet_name ?? "",
-      };
-    });
-    return list.filter((r) => r.round_number !== null).sort((a, b) => (a.round_number ?? 0) - (b.round_number ?? 0));
-  }, [rounds]);
-
+export function RoundReportView({ games, gameTeams, gamePlayers, roundValue, view, tuhScale }: RoundReportViewProps) {
   const parsedGames = useMemo(() => {
     return (games ?? []).map((g) => ({
       game_id: toInt(g.game_id),
@@ -82,58 +23,13 @@ export function RoundReportView({ games, gameTeams, gamePlayers, rounds, roundVa
     }));
   }, [games]);
 
-  const hasUnassigned = useMemo(() => parsedGames.some((g) => g.round_number === null), [parsedGames]);
-
-  const gameCounts = useMemo(() => {
-    const byRound = new Map<number, number>();
-    let unassigned = 0;
-    for (const g of parsedGames) {
-      if (g.round_number === null) {
-        unassigned += 1;
-        continue;
-      }
-      byRound.set(g.round_number, (byRound.get(g.round_number) ?? 0) + 1);
-    }
-    return { total: parsedGames.length, byRound, unassigned };
-  }, [parsedGames]);
-
-  const roundSelectOptions = useMemo(() => {
-    const gameWord = (n: number) => (n === 1 ? "game" : "games");
-    const opts: Array<{ value: string; label: string }> = [];
-    for (const r of parsedRounds) {
-      if (r.round_number === null) continue;
-      const count = gameCounts.byRound.get(r.round_number) ?? 0;
-      if (count === 0) continue;
-      opts.push({
-        value: String(r.round_number),
-        label: `${formatPacketOrRoundLabel(r.round_number, r.round_name, r.packet_name)} (${count} ${gameWord(count)})`,
-      });
-    }
-    if (hasUnassigned) opts.push({ value: "_unassigned", label: `Unassigned (${gameCounts.unassigned} ${gameWord(gameCounts.unassigned)})` });
-    return opts;
-  }, [gameCounts, hasUnassigned, parsedRounds]);
-
-  useEffect(() => {
-    if (roundSelectOptions.length === 0) return;
-    const available = new Set(roundSelectOptions.map((o) => o.value));
-    if (available.has(roundValue)) return;
-    onRoundChange(roundSelectOptions[0].value);
-  }, [onRoundChange, roundSelectOptions, roundValue]);
-
-  const effectiveRoundValue = useMemo(() => {
-    if (roundSelectOptions.length === 0) return roundValue;
-    const available = new Set(roundSelectOptions.map((o) => o.value));
-    if (available.has(roundValue)) return roundValue;
-    return roundSelectOptions[0].value;
-  }, [roundSelectOptions, roundValue]);
-
   const selectedGameIds = useMemo(() => {
-    if (effectiveRoundValue === "_unassigned") return new Set(parsedGames.filter((g) => g.round_number === null).map((g) => g.game_id));
+    if (roundValue === "_unassigned") return new Set(parsedGames.filter((g) => g.round_number === null).map((g) => g.game_id));
 
-    const selected = Number.parseInt(effectiveRoundValue, 10);
+    const selected = Number.parseInt(roundValue, 10);
     if (!Number.isFinite(selected)) return new Set(parsedGames.map((g) => g.game_id));
     return new Set(parsedGames.filter((g) => g.round_number === selected).map((g) => g.game_id));
-  }, [effectiveRoundValue, parsedGames]);
+  }, [roundValue, parsedGames]);
 
   const showGp = false;
 
@@ -295,65 +191,38 @@ export function RoundReportView({ games, gameTeams, gamePlayers, rounds, roundVa
     return out.map((entry) => entry.row);
   }, [gamePlayers, selectedGameIds, tuhScale]);
 
+  if (view === "individuals") {
+    return (
+      <DataTable
+        headers={[
+          { key: "player", label: "Player" },
+          { key: "team", label: "Team" },
+          ...(showGp ? [{ key: "gp", label: "GP", numeric: true }] : []),
+          { key: "pptuh", label: pointsPerTuhLabel(tuhScale), numeric: true },
+          { key: "4s", label: "4s", numeric: true },
+          { key: "-4s", label: "-4s", numeric: true },
+          { key: "tuh", label: "TUH", numeric: true },
+          { key: "tu_pts", label: "TU Pts", numeric: true },
+        ]}
+        rows={playerRows}
+      />
+    );
+  }
+
   return (
-    <div className="sbTabStack">
-      <div className="sbListingControls">
-        <div className="sbField" style={{ flex: "0 1 340px", minWidth: "240px" }}>
-          <select
-            id="round-report-round"
-            aria-label="Round"
-            className="sbSelect"
-            value={effectiveRoundValue}
-            onChange={(e) => onRoundChange(e.target.value)}
-            disabled={roundSelectOptions.length === 0}
-          >
-            {roundSelectOptions.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <h3 className="m-0 text-sm font-semibold">Team Statistics</h3>
-        <div className="sbTopSpace">
-          <DataTable
-            headers={[
-              { key: "team", label: "Team" },
-              ...(showGp ? [{ key: "gp", label: "GP", numeric: true }] : []),
-              { key: "pptuh", label: pointsPerTuhLabel(tuhScale), numeric: true },
-              { key: "4s", label: "4s", numeric: true },
-              { key: "-4s", label: "-4s", numeric: true },
-              { key: "tuh", label: "TUH", numeric: true },
-              { key: "bh", label: "BH", numeric: true },
-              { key: "bpts", label: "BPTS", numeric: true },
-              { key: "ppb", label: "PPB", numeric: true },
-            ]}
-            rows={teamRows}
-          />
-        </div>
-      </div>
-
-      <div>
-        <h3 className="m-0 text-sm font-semibold">Individual Statistics</h3>
-        <div className="sbTopSpace">
-          <DataTable
-            headers={[
-              { key: "player", label: "Player" },
-              { key: "team", label: "Team" },
-              ...(showGp ? [{ key: "gp", label: "GP", numeric: true }] : []),
-              { key: "pptuh", label: pointsPerTuhLabel(tuhScale), numeric: true },
-              { key: "4s", label: "4s", numeric: true },
-              { key: "-4s", label: "-4s", numeric: true },
-              { key: "tuh", label: "TUH", numeric: true },
-              { key: "tu_pts", label: "TU Pts", numeric: true },
-            ]}
-            rows={playerRows}
-          />
-        </div>
-      </div>
-    </div>
+    <DataTable
+      headers={[
+        { key: "team", label: "Team" },
+        ...(showGp ? [{ key: "gp", label: "GP", numeric: true }] : []),
+        { key: "pptuh", label: pointsPerTuhLabel(tuhScale), numeric: true },
+        { key: "4s", label: "4s", numeric: true },
+        { key: "-4s", label: "-4s", numeric: true },
+        { key: "tuh", label: "TUH", numeric: true },
+        { key: "bh", label: "BH", numeric: true },
+        { key: "bpts", label: "BPTS", numeric: true },
+        { key: "ppb", label: "PPB", numeric: true },
+      ]}
+      rows={teamRows}
+    />
   );
 }
