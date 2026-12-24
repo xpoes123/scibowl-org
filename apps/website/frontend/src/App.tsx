@@ -157,6 +157,9 @@ function AppContent() {
           )}
         </Routes>
       </div>
+      <footer className="sbFooter sbMuted sbSmall">
+        Built by <a href="https://djiang.xyz">David Jiang</a> and Dan Ni
+      </footer>
       <Analytics />
     </div>
   );

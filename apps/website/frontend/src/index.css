@@ -192,6 +192,15 @@ img {
   font-size: 13px;
 }
 
+.sbFooter {
+  padding: 8px 24px 28px;
+  text-align: center;
+}
+
+.sbFooter a {
+  color: #134a9c;
+}
+
 .sbStrong {
   font-weight: 600;
 }
