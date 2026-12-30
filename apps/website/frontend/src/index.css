@@ -14,6 +14,15 @@
   --sb-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
   --sb-control-height: 42px;
 
+  /* Type scale. See TYPOGRAPHY.md for what each step is for. */
+  --sb-type-title: 24px;
+  --sb-type-section: 18px;
+  --sb-type-sub: 16px;
+  --sb-type-reading: 16px;
+  --sb-type-body: 14px;
+  --sb-type-caption: 12px;
+  --sb-text-soft: var(--sb-muted);
+
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica;
   line-height: 1.35;
   color: var(--sb-text);
@@ -1089,7 +1098,7 @@ img {
   gap: 8px;
   flex-wrap: wrap;
   color: var(--sb-muted);
-  font-size: 13px;
+  font-size: var(--sb-type-body);
   line-height: 1.2;
 }
 
@@ -1138,7 +1147,7 @@ img {
 }
 
 .sbLabelInline {
-  font-weight: 500;
+  font-weight: 400;
   color: var(--sb-muted);
 }
 
@@ -1150,11 +1159,6 @@ img {
   color: #134a9c;
   font-weight: 600;
   font-size: 13px;
-}
-
-.sbInlineLinkSmall {
-  font-size: 13px;
-  font-weight: 650;
 }
 
 .sbInlineLink:hover {
@@ -1272,9 +1276,9 @@ img {
   background: none;
   border: none;
   color: var(--sb-muted);
-  font-size: 13px;
+  font-size: var(--sb-type-body);
   line-height: 1;
-  font-weight: 500;
+  font-weight: 400;
   cursor: pointer;
   border-bottom: 2px solid transparent;
   transition: all 0.2s ease;
@@ -1297,9 +1301,8 @@ img {
 }
 
 .sbTabSubButtonActive {
-  color: var(--sb-purple);
-  border-bottom-color: var(--sb-purple);
-  font-weight: 650;
+  color: var(--sb-text);
+  border-bottom-color: var(--sb-text);
 }
 
 .sbTabButton {
@@ -1307,8 +1310,8 @@ img {
   background: none;
   border: none;
   color: var(--sb-muted);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--sb-type-body);
+  font-weight: 600;
   cursor: pointer;
   border-bottom: 2px solid transparent;
   transition: all 0.2s ease;
@@ -1338,8 +1341,8 @@ img {
 }
 
 .sbTabButtonActive {
-  color: var(--sb-purple);
-  border-bottom-color: var(--sb-purple);
+  color: var(--sb-text);
+  border-bottom-color: var(--sb-text);
 }
 
 .sbTabButtonActive:hover {
@@ -1430,16 +1433,36 @@ img {
 
 .sbSectionTitle {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--sb-type-section);
   font-weight: 600;
   color: var(--sb-text);
-  letter-spacing: -0.01em;
+  line-height: 24px;
+}
+
+.sbSubTitle {
+  margin: 0;
+  font-size: var(--sb-type-sub);
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.sbGroupLabel {
+  margin: 0;
+  font-size: var(--sb-type-body);
+  font-weight: 600;
+  line-height: 20px;
+}
+
+/* Prose on the Overview tab: the only running text on the page. */
+.sbReading {
+  font-size: var(--sb-type-reading);
+  line-height: 24px;
 }
 
 .sbSectionSubtitle {
   margin: 0;
   color: var(--sb-muted);
-  font-size: 13px;
+  font-size: var(--sb-type-body);
 }
 
 .sbRegistrationCta {
@@ -1461,8 +1484,8 @@ img {
   border: 1px solid #134a9c;
   border-radius: 12px;
   padding: 10px 14px;
-  font-weight: 700;
-  font-size: 14px;
+  font-weight: 600;
+  font-size: var(--sb-type-body);
 }
 
 .sbCtaButton:hover {
@@ -1524,7 +1547,7 @@ details[open] > .sbDetailsSummary::after {
 }
 
 .sbDetailValue {
-  font-size: 14px;
+  font-size: var(--sb-type-body);
   color: var(--sb-text);
 }
 
@@ -1770,6 +1793,9 @@ button.sbRosterRow:focus-visible {
   border-collapse: collapse;
   min-width: 900px;
   background: var(--sb-card);
+  font-size: var(--sb-type-body);
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
 }
 
 .sbDataTable th,
@@ -1784,11 +1810,12 @@ button.sbRosterRow:focus-visible {
   position: sticky;
   top: 0;
   background: var(--sb-card);
-  font-size: 12px;
-  font-weight: 650;
+  font-size: var(--sb-type-caption);
+  font-weight: 600;
   color: var(--sb-muted);
   letter-spacing: 0.02em;
   text-transform: uppercase;
+  line-height: 16px;
 }
 
 .sbDataTable tr:last-child td {
@@ -1821,12 +1848,13 @@ button.sbRosterRow:focus-visible {
 .sbBuzzpointsHeaderStats {
   display: flex;
   gap: 18px;
-  font-size: 14px;
+  font-size: var(--sb-type-body);
   color: var(--sb-text-soft, #475569);
 }
 
 .sbBuzzpointsHeaderStats strong {
   color: var(--sb-text);
+  font-weight: 600;
 }
 
 .sbBuzzpointsTabs {
@@ -1842,11 +1870,11 @@ button.sbRosterRow:focus-visible {
   border: 0;
   background: transparent;
   padding: 6px 12px;
-  font-size: 13px;
+  font-size: var(--sb-type-body);
   cursor: pointer;
   border-radius: 6px;
   color: var(--sb-text);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .sbBuzzpointsTabActive {
@@ -1863,7 +1891,7 @@ button.sbRosterRow:focus-visible {
   background: var(--sb-soft, #f8fafc);
   border: 1px solid var(--sb-border, #e2e8f0);
   border-radius: 8px;
-  font-size: 13px;
+  font-size: var(--sb-type-body);
 }
 
 .sbBuzzpointsScopeLabel {
@@ -1879,8 +1907,8 @@ button.sbRosterRow:focus-visible {
   padding: 4px 12px;
   border-radius: 999px;
   cursor: pointer;
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--sb-type-caption);
+  font-weight: 400;
   color: var(--sb-text);
 }
 
@@ -1897,8 +1925,7 @@ button.sbRosterRow:focus-visible {
 .sbBuzzpointsScopeMuted {
   margin-left: 6px;
   color: var(--sb-text-soft, #64748b);
-  font-size: 12px;
-  font-style: italic;
+  font-size: var(--sb-type-caption);
 }
 
 .sbBuzzpointsFilters {
@@ -1913,7 +1940,7 @@ button.sbRosterRow:focus-visible {
   border-radius: 6px;
   padding: 6px 10px;
   background: white;
-  font-size: 14px;
+  font-size: var(--sb-type-body);
 }
 
 .sbFieldGrow {
@@ -1927,7 +1954,7 @@ button.sbRosterRow:focus-visible {
   border-radius: 6px;
   padding: 6px 10px;
   background: white;
-  font-size: 14px;
+  font-size: var(--sb-type-body);
   font-family: inherit;
 }
 
@@ -1953,7 +1980,7 @@ button.sbRosterRow:focus-visible {
   background: #dbeafe;
   border-color: #93c5fd;
   color: #1e40af;
-  font-size: 12px;
+  font-size: var(--sb-type-caption);
   padding: 2px 8px;
 }
 
@@ -1961,13 +1988,13 @@ button.sbRosterRow:focus-visible {
   background: #fef3c7;
   border-color: #fcd34d;
   color: #92400e;
-  font-size: 12px;
+  font-size: var(--sb-type-caption);
   padding: 2px 8px;
 }
 
 .sbPillNeutral {
   background: var(--sb-soft, #f1f5f9);
-  font-size: 12px;
+  font-size: var(--sb-type-caption);
   padding: 2px 8px;
 }
 
@@ -1998,22 +2025,21 @@ button.sbRosterRow:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--sb-type-body);
+  font-weight: 600;
 }
 
 .sbBuzzDetailRound {
   color: var(--sb-text-soft, #64748b);
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--sb-type-body);
+  font-weight: 400;
 }
 
 .sbBuzzDetailSummary {
   display: flex;
   flex-wrap: wrap;
   gap: 18px;
-  font-size: 13px;
+  font-size: var(--sb-type-body);
   color: var(--sb-text-soft, #64748b);
 }
 
@@ -2063,7 +2089,7 @@ button.sbRosterRow:focus-visible {
   align-items: center;
   padding: 2px 6px;
   border-radius: 4px;
-  font-size: 9px;
+  font-size: var(--sb-type-caption);
   line-height: 1.1;
   font-weight: 600;
   color: white;
@@ -2094,8 +2120,8 @@ button.sbRosterRow:focus-visible {
   height: 24px;
   padding: 0 6px;
   border-radius: 12px;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--sb-type-caption);
+  font-weight: 600;
   color: white;
   border: 1px solid transparent;
   cursor: pointer;
@@ -2111,7 +2137,7 @@ button.sbRosterRow:focus-visible {
   border: 1px solid var(--sb-border, #e2e8f0);
   border-radius: 999px;
   padding: 4px 10px 4px 14px;
-  font-size: 13px;
+  font-size: var(--sb-type-body);
   margin-bottom: 10px;
 }
 
@@ -2132,18 +2158,17 @@ button.sbRosterRow:focus-visible {
 .sbBuzzLabelInline {
   flex-direction: row;
   gap: 4px;
-  font-size: 10px;
+  font-size: var(--sb-type-caption);
   padding: 3px 7px;
 }
 
 .sbBuzzLabelPlayer {
-  font-size: 10px;
-  letter-spacing: 0.02em;
+  font-size: var(--sb-type-caption);
 }
 
 .sbBuzzLabelTeam {
-  font-size: 8px;
-  font-weight: 500;
+  font-size: var(--sb-type-caption);
+  font-weight: 400;
   opacity: 0.92;
   max-width: 80px;
   overflow: hidden;
@@ -2175,7 +2200,7 @@ button.sbRosterRow:focus-visible {
   gap: 16px;
   align-items: center;
   margin-top: -4px;
-  font-size: 12px;
+  font-size: var(--sb-type-caption);
   color: var(--sb-text-soft, #64748b);
 }
 
@@ -2186,7 +2211,6 @@ button.sbRosterRow:focus-visible {
 }
 
 .sbBuzzLegendItemSoft {
-  font-style: italic;
 }
 
 .sbBuzzLegendSwatch {
@@ -2223,7 +2247,7 @@ button.sbRosterRow:focus-visible {
 .sbSortArrow {
   display: inline-block;
   margin-left: 4px;
-  font-size: 9px;
+  font-size: 10px;
   opacity: 0.7;
 }
 
@@ -2241,11 +2265,11 @@ button.sbRosterRow:focus-visible {
   padding: 6px 12px;
   background: var(--sb-soft, #f8fafc);
   border-radius: 6px;
-  font-size: 14px;
+  font-size: var(--sb-type-body);
 }
 
 .sbBuzzOptionLetter {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--sb-text-soft, #64748b);
 }
 
@@ -2301,14 +2325,14 @@ button.sbRosterRow:focus-visible {
 }
 
 .sbH2HTeamName {
-  font-size: 15px;
+  font-size: var(--sb-type-sub);
   font-weight: 600;
   color: var(--sb-text);
 }
 
 .sbH2HScore {
-  font-size: 42px;
-  font-weight: 800;
+  font-size: 40px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   color: var(--sb-text);
@@ -2317,17 +2341,15 @@ button.sbRosterRow:focus-visible {
 .sbH2HSubScores {
   display: flex;
   gap: 12px;
-  font-size: 12px;
+  font-size: var(--sb-type-caption);
   color: var(--sb-text-soft, #64748b);
 }
 
 .sbH2HDivider {
   align-self: center;
-  font-weight: 700;
-  font-size: 18px;
+  font-weight: 600;
+  font-size: var(--sb-type-sub);
   color: var(--sb-text-soft, #94a3b8);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
 }
 
 .sbH2HRoundSubtable {
@@ -2348,7 +2370,7 @@ button.sbRosterRow:focus-visible {
   border-radius: 14px;
   background: white;
   font-family: KaTeX_Main, "Times New Roman", Times, serif;
-  font-size: 1rem;
+  font-size: var(--sb-type-reading);
   line-height: 1.5;
   color: #111;
 }
@@ -2364,7 +2386,7 @@ button.sbRosterRow:focus-visible {
   gap: 12px;
   margin-bottom: 14px;
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica;
-  font-size: 13px;
+  font-size: var(--sb-type-body);
 }
 
 .sbMossQaMeta {
@@ -2372,23 +2394,20 @@ button.sbRosterRow:focus-visible {
   gap: 8px;
   flex-wrap: wrap;
   align-items: center;
-  color: #444;
+  color: var(--sb-muted);
 }
 
 .sbMossQaRound {
-  color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-size: 12px;
+  color: var(--sb-muted);
+  font-size: var(--sb-type-body);
 }
 
 .sbMossQaTitle {
   grid-column: 2;
   justify-self: center;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: #111;
+  font-size: var(--sb-type-sub);
 }
 
 .sbMossQaSummary {
@@ -2397,7 +2416,7 @@ button.sbRosterRow:focus-visible {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  color: #64748b;
+  color: var(--sb-muted);
 }
 
 .sbMossQaNegs { color: #b91c1c; }
@@ -2470,9 +2489,7 @@ button.sbRosterRow:focus-visible {
 .sbMossWordEnd {
   font-family: ui-sans-serif, system-ui;
   font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #64748b;
+  color: var(--sb-muted);
   border: 1px solid #e6e7ee;
   border-radius: 999px;
   padding: 2px 8px;
@@ -2488,8 +2505,8 @@ button.sbRosterRow:focus-visible {
   z-index: 2;
   margin-left: 2px;
   font-family: ui-sans-serif, system-ui;
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 600;
   background: #0f172a;
   color: white;
   border-radius: 8px;
@@ -2539,8 +2556,8 @@ button.sbRosterRow:focus-visible {
 .sbMossOptionSelected { box-shadow: 0 0 0 2px #0f172a; }
 
 .sbMossOptionLabel {
-  font-weight: 700;
-  color: #64748b;
+  font-weight: 600;
+  color: var(--sb-muted);
 }
 
 .sbMossOptionText {
@@ -2549,8 +2566,8 @@ button.sbRosterRow:focus-visible {
 
 .sbMossOptionCount {
   font-family: ui-sans-serif, system-ui;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--sb-type-caption);
+  font-weight: 600;
   background: #0f172a;
   color: white;
   border-radius: 999px;
@@ -2565,14 +2582,13 @@ button.sbRosterRow:focus-visible {
   align-items: baseline;
   gap: 10px;
   font-family: KaTeX_Main, "Times New Roman", Times, serif;
-  font-size: 0.95rem;
+  font-size: var(--sb-type-reading);
 }
 
 .sbMossQaAnswerLabel {
   font-family: ui-sans-serif, system-ui;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: #64748b;
+  font-size: var(--sb-type-body);
+  color: var(--sb-muted);
   font-weight: 600;
 }
 
@@ -2605,7 +2621,7 @@ button.sbRosterRow:focus-visible {
   border-radius: 999px;
   border: 1px solid transparent;
   font-family: ui-sans-serif, system-ui;
-  font-size: 11px;
+  font-size: var(--sb-type-caption);
   cursor: pointer;
   background: white;
 }
@@ -2634,7 +2650,6 @@ button.sbRosterRow:focus-visible {
 }
 
 .sbMossChipPos {
-  font-style: italic;
   opacity: 0.7;
 }
 
@@ -2642,3 +2657,34 @@ button.sbRosterRow:focus-visible {
 .sbBuzzLegendCorrect { background: #eefbf0; border: 1px solid #a7e3b5; }
 .sbBuzzLegendNeg { background: #fff1f1; border: 1px solid #f3b4b4; }
 .sbBuzzLegendWrong { background: #f3f4f6; border: 1px solid #d1d5db; }
+
+/*
+ * Type on the tournament page. These classes are shared with the list, home and packets pages,
+ * which keep their current type until the guide in TYPOGRAPHY.md is rolled out there.
+ */
+.sbTournamentPage {
+  font-size: var(--sb-type-body);
+  line-height: 1.43;
+}
+
+.sbTournamentPage strong {
+  font-weight: 600;
+}
+
+/* Links keep the size of the text around them. */
+.sbTournamentPage .sbInlineLink {
+  font-size: inherit;
+  font-weight: 600;
+  text-align: left;
+}
+
+.sbTournamentPage .sbLabel,
+.sbTournamentPage .sbFieldLabel,
+.sbTournamentPage .sbSmall {
+  font-size: var(--sb-type-body);
+}
+
+/* Players sit under a team name, so they step back from it. */
+.sbTournamentPage .sbRosterName {
+  font-weight: 400;
+}

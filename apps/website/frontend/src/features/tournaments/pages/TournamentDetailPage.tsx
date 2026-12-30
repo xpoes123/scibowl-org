@@ -118,7 +118,7 @@ export function TournamentDetailPage() {
     heroMetaItemsPrimary.push({
       key: "website",
       node: (
-        <a className="sbInlineLink sbInlineLinkSmall" href={websiteLink.url} target="_blank" rel="noreferrer">
+        <a className="sbInlineLink" href={websiteLink.url} target="_blank" rel="noreferrer">
           Website <span aria-hidden="true">{"\u2197"}</span>
         </a>
       ),
@@ -126,7 +126,7 @@ export function TournamentDetailPage() {
   }
 
   return (
-    <div className="sbStack">
+    <div className="sbStack sbTournamentPage">
       <div className="card sbTournamentCard sbHeroCard" aria-label="Tournament summary">
         <div className="sbTournamentHeader">
           <div className="sbMinW0">

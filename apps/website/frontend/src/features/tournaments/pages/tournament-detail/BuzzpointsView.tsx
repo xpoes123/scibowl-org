@@ -979,7 +979,7 @@ function QuestionDetail({
             <CategoryDot category={q.category} />
             {q.question_style && <span className="sbPill sbPillNeutral">{formatStyle(q.question_style)}</span>}
           </div>
-          <div className="sbMossQaTitle">{q.question_type === "TOSSUP" ? "TOSSUP" : "BONUS"}</div>
+          <div className="sbMossQaTitle">{q.question_type === "TOSSUP" ? "Tossup" : "Bonus"}</div>
           <div className="sbMossQaSummary">
             <span>{buzzes.length} buzz{buzzes.length === 1 ? "" : "es"}</span>
             <span>{corrects}/{buzzes.length} correct</span>
@@ -1116,7 +1116,7 @@ function QuestionDetail({
         )}
 
         <div className="sbMossQaAnswer">
-          <span className="sbMossQaAnswerLabel">ANSWER</span>
+          <span className="sbMossQaAnswerLabel">Answer</span>
           <span className="sbMossQaAnswerText">{formatAnswer(q)}</span>
         </div>
       </div>
@@ -1240,7 +1240,7 @@ function QuestionDetail({
                   <td className="sbMuted">{opponentOf(b)}</td>
                   <td>{pos}</td>
                   <td><span className="sbPill" style={{ background: classColor(cls), color: "white", borderColor: classColor(cls) }}>{cls === "no_penalty" ? "wrong" : cls}</span></td>
-                  <td><code>{b.token}</code></td>
+                  <td>{b.token}</td>
                 </tr>
               );
             })}
@@ -1369,7 +1369,7 @@ function PlayerLeaderboard({
               <td className="sbNum">{r.avgRank !== null ? r.avgRank.toFixed(2) : "—"}</td>
               <td className="sbNum">{fmtPct(r.conv)}</td>
               <td className="sbNum">{fmtPct(r.celerity, 1)}</td>
-              <td className="sbNum" style={r.edge !== null ? { color: r.edge >= 0 ? "#15803d" : "#b91c1c", fontWeight: 500 } : undefined}>{r.edge !== null ? `${r.edge >= 0 ? "+" : ""}${(r.edge * 100).toFixed(1)}%` : "—"}</td>
+              <td className="sbNum" style={r.edge !== null ? { color: r.edge >= 0 ? "#15803d" : "#b91c1c" } : undefined}>{r.edge !== null ? `${r.edge >= 0 ? "+" : ""}${(r.edge * 100).toFixed(1)}%` : "—"}</td>
               <td className="sbNum">{fmtPct(r.negRate)}</td>
             </tr>
           ))}
@@ -1660,7 +1660,7 @@ function TeamLeaderboard({
               <td className="sbNum">{fmtPct(r.bonusConv)}</td>
               <td className="sbNum">{r.bonus_points}</td>
               <td className="sbNum">{fmtPct(r.celerity, 1)}</td>
-              <td className="sbNum" style={r.edge !== null ? { color: r.edge >= 0 ? "#15803d" : "#b91c1c", fontWeight: 500 } : undefined}>{r.edge !== null ? `${r.edge >= 0 ? "+" : ""}${(r.edge * 100).toFixed(1)}%` : "—"}</td>
+              <td className="sbNum" style={r.edge !== null ? { color: r.edge >= 0 ? "#15803d" : "#b91c1c" } : undefined}>{r.edge !== null ? `${r.edge >= 0 ? "+" : ""}${(r.edge * 100).toFixed(1)}%` : "—"}</td>
               <td className="sbNum">{fmtPct(r.negRate)}</td>
             </tr>
           ))}
@@ -2197,10 +2197,10 @@ function H2HView({
       </div>
 
       {mode === "advanced" && teamA && teamB && teamA !== teamB && (
-        <div className="sbBuzzpointsScopeMuted" style={{ fontStyle: "normal", fontSize: 13, lineHeight: 1.5 }}>
+        <div className="sbBuzzpointsScopeMuted" style={{ lineHeight: 1.5 }}>
           <div>
             <strong>Adjustment breakdown</strong>{" "}
-            <span style={{ color: "#64748b" }}>(interrupt celerity; global mean {(teamStrengths.fieldAvg * 100).toFixed(1)}%)</span>
+            <span style={{ color: "var(--sb-muted)" }}>(interrupt celerity; global mean {(teamStrengths.fieldAvg * 100).toFixed(1)}%)</span>
           </div>
           {[teamA, teamB].map((name) => {
             const tAdj = teamStrengths.tournamentAdj.get(name) ?? 0;
@@ -2240,7 +2240,7 @@ function H2HView({
               </div>
             </div>
             <div className="sbH2HDivider">
-              {sim.tuTied > 0 ? <div style={{ fontSize: 11, marginTop: 4 }}>{sim.tuTied} tied</div> : null}
+              {sim.tuTied > 0 ? <div style={{ fontSize: "var(--sb-type-caption)", marginTop: 4 }}>{sim.tuTied} tied</div> : null}
               vs
             </div>
             <div className={`sbH2HTeam ${sim.scoreB > sim.scoreA ? "sbH2HWin" : ""}`}>
@@ -2292,7 +2292,7 @@ function H2HView({
                         <td className="sbNum" style={{ fontWeight: 600, color: g.scoreB > g.scoreA ? "#15803d" : undefined }}>{g.scoreB}</td>
                         <td className="sbNum">
                           {g.tuA} – {g.tuB}
-                          {g.tuTied > 0 && <span className="sbMuted" style={{ marginLeft: 6, fontSize: 12 }}>· {g.tuTied} tied</span>}
+                          {g.tuTied > 0 && <span className="sbMuted" style={{ marginLeft: 6, fontSize: "var(--sb-type-caption)" }}>· {g.tuTied} tied</span>}
                         </td>
                         <td>{winnerLabel === "tie" ? <span className="sbMuted">tie</span> : <strong>{winnerLabel}</strong>}</td>
                       </tr>

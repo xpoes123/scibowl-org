@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 export function StatsViewHeader({ title, scope, control }: { title: ReactNode; scope?: string; control?: ReactNode }) {
   return (
     <div className="flex min-h-8 flex-wrap items-center justify-between gap-x-3 gap-y-2">
-      <h3 className="m-0 text-sm font-semibold">
+      <h3 className="sbSectionTitle">
         {title}
         {scope ? ` (${scope})` : null}
       </h3>
