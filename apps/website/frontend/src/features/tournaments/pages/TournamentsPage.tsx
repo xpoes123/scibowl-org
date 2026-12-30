@@ -5,9 +5,9 @@ import { useTournaments } from "../hooks/useTournaments";
 import type { TournamentDivision, TournamentStatus, TournamentStatusParam } from "../types";
 import { getStatusLabel, parseStatusQueryParam } from "../utils/status";
 import { TournamentRow } from "../components/TournamentRow";
-import { DesignSwitcher } from "../list-designs/DesignSwitcher";
-import { parseListDesign, showDesignSwitcher } from "../list-designs/designs";
-import { TournamentListDesign } from "../list-designs/TournamentListDesign";
+import { TypeSwitcher } from "../list-type/TypeSwitcher";
+import { parseTypeOption, showTypeSwitcher } from "../list-type/typeOptions";
+import "../list-type/listType.css";
 
 function compareWithinStatus(status: TournamentStatus, aKey: { dates: { start: string; end: string }; updated_at?: string; name: string }, bKey: { dates: { start: string; end: string }; updated_at?: string; name: string }): number {
   if (status === "LIVE") {
@@ -56,9 +56,9 @@ const MODE_OPTIONS: Array<{ key: LocationModeFilter; label: string }> = [
 ];
 
 export function TournamentsPage() {
-  const { tournaments, loading, error } = useTournaments();
+  const { tournaments } = useTournaments();
   const [searchParams, setSearchParams] = useSearchParams();
-  const design = parseListDesign(searchParams.get("design"));
+  const typeOption = parseTypeOption(searchParams.get("design"));
   const statusParam = parseStatusQueryParam(searchParams.get("status"));
   const [query, setQuery] = useState("");
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -269,109 +269,93 @@ export function TournamentsPage() {
 
   return (
     <div className="sbStack">
-      {showDesignSwitcher() && <DesignSwitcher active={design} />}
+      {showTypeSwitcher() && <TypeSwitcher active={typeOption} />}
 
-      {design ? (
-        <TournamentListDesign
-          design={design}
-          tournaments={pageItems}
-          loading={loading}
-          error={error}
-          query={query}
-          onQueryChange={(nextQuery) => {
-            setQuery(nextQuery);
-            resetToPageOne();
-          }}
-          filtersOpen={filtersOpen}
-          filtersActive={!(allStatusesSelected && allDivisionsSelected && allModesSelected && allYearsSelected)}
-          onToggleFilters={() => setFiltersOpen((prev) => !prev)}
-          page={clampedPage}
-          pageCount={pageCount}
-          onPageChange={setPage}
-        />
-      ) : (
-        <>
-          <div className="card sbTournamentCard sbHeroCard">
-            <h1 className="sbTitle">Tournaments</h1>
+      <div className="card sbTournamentCard sbHeroCard">
+        <h1 className="sbTitle">Tournaments</h1>
 
-            <div className="sbListingControls sbTopSpace">
-              <div className="sbField">
-                <div className="sbInputWithIcon">
-                  <button
-                    type="button"
-                    className="sbInputIconButton"
-                    aria-label="Search tournaments"
-                    onClick={() => {
-                      resetToPageOne();
-                      searchInputRef.current?.focus();
-                    }}
-                  >
-                    <MagnifyingGlassIcon className="sbIcon" aria-hidden="true" />
-                  </button>
-                  <input
-                    ref={searchInputRef}
-                    type="search"
-                    value={query}
-                    onChange={(e) => {
-                      setQuery(e.target.value);
-                      resetToPageOne();
-                    }}
-                    className="sbInput sbInputPadded"
-                    placeholder={"Search by name or location\u2026"}
-                    aria-label="Search by name or location"
-                  />
-                </div>
-              </div>
-
+        <div className="sbListingControls sbTopSpace">
+          <div className="sbField">
+            <div className="sbInputWithIcon">
               <button
                 type="button"
-                className={filtersOpen ? "sbSquareButton sbSquareButtonActive" : "sbSquareButton"}
-                onClick={() => setFiltersOpen((prev) => !prev)}
-                aria-label="Open filters"
-                title="Filters"
+                className="sbInputIconButton"
+                aria-label="Search tournaments"
+                onClick={() => {
+                  resetToPageOne();
+                  searchInputRef.current?.focus();
+                }}
               >
-                <FunnelIcon className="sbIcon" aria-hidden="true" />
+                <MagnifyingGlassIcon className="sbIcon" aria-hidden="true" />
               </button>
+              <input
+                ref={searchInputRef}
+                type="search"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  resetToPageOne();
+                }}
+                className="sbInput sbInputPadded"
+                placeholder={"Search by name or location\u2026"}
+                aria-label="Search by name or location"
+              />
             </div>
           </div>
 
-          <section className="card sbAccordion sbListingCard" aria-label="Tournament list">
-            <div className="sbRows">
-              {pageItems.length === 0 ? (
-                <div className="sbEmptyState">
-                  <p className="sbMuted">No tournaments found.</p>
-                </div>
-              ) : (
-                pageItems.map((tournament) => <TournamentRow key={tournament.slug} tournament={tournament} />)
-              )}
-            </div>
+          <button
+            type="button"
+            className={filtersOpen ? "sbSquareButton sbSquareButtonActive" : "sbSquareButton"}
+            onClick={() => setFiltersOpen((prev) => !prev)}
+            aria-label="Open filters"
+            title="Filters"
+          >
+            <FunnelIcon className="sbIcon" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
 
-            {filtered.length > pageSize && (
-              <div className="sbPagination">
-                <button
-                  type="button"
-                  className="sbPageButton"
-                  onClick={() => setPage(Math.max(1, clampedPage - 1))}
-                  disabled={clampedPage === 1}
-                >
-                  Prev
-                </button>
-                <div className="sbMuted sbSmall">
-                  Page <span className="sbStrong">{clampedPage}</span> of <span className="sbStrong">{pageCount}</span>
-                </div>
-                <button
-                  type="button"
-                  className="sbPageButton"
-                  onClick={() => setPage(Math.min(pageCount, clampedPage + 1))}
-                  disabled={clampedPage === pageCount}
-                >
-                  Next
-                </button>
-              </div>
-            )}
-          </section>
-        </>
-      )}
+      <section className="card sbAccordion sbListingCard" aria-label="Tournament list">
+        <div className={typeOption ? `sbRows ttList${typeOption}` : "sbRows"}>
+          {pageItems.length === 0 ? (
+            <div className="sbEmptyState">
+              <p className="sbMuted">No tournaments found.</p>
+            </div>
+          ) : (
+            pageItems.map((tournament) => (
+              <TournamentRow
+                key={tournament.slug}
+                tournament={tournament}
+                sentenceCaseStatus={typeOption === "2" || typeOption === "3"}
+              />
+            ))
+          )}
+        </div>
+
+        {filtered.length > pageSize && (
+          <div className="sbPagination">
+            <button
+              type="button"
+              className="sbPageButton"
+              onClick={() => setPage(Math.max(1, clampedPage - 1))}
+              disabled={clampedPage === 1}
+            >
+              Prev
+            </button>
+            <div className="sbMuted sbSmall">
+              Page <span className="sbStrong">{clampedPage}</span> of <span className="sbStrong">{pageCount}</span>
+            </div>
+            <button
+              type="button"
+              className="sbPageButton"
+              onClick={() => setPage(Math.min(pageCount, clampedPage + 1))}
+              disabled={clampedPage === pageCount}
+            >
+              Next
+            </button>
+          </div>
+        )}
+      </section>
 
       {filtersOpen && (
         <div
@@ -390,7 +374,7 @@ export function TournamentsPage() {
           >
             <div className="sbModalHeader">
               <h2 className="sbModalTitle">Filters</h2>
-              <button type="button" className="sbIconButton" onClick={() => setFiltersOpen(false)} aria-label="Close filters" autoFocus={design !== null}>
+              <button type="button" className="sbIconButton" onClick={() => setFiltersOpen(false)} aria-label="Close filters">
                 <XMarkIcon className="sbIcon" aria-hidden="true" />
               </button>
             </div>

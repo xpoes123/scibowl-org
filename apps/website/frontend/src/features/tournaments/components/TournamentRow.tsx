@@ -3,11 +3,14 @@ import { memo, useMemo } from "react";
 import { Link } from "react-router-dom";
 import type { TournamentStatus, TournamentSummary } from "../types";
 import { formatTournamentDate } from "../utils/date";
+import { getStatusLabel } from "../utils/status";
 import { LevelPills } from "./LevelPills";
 
 type TournamentRowProps = {
   tournament: TournamentSummary;
   showStatusPill?: boolean;
+  /** Temporary, for the type comparison on /tournaments: "Finished" instead of "FINISHED". */
+  sentenceCaseStatus?: boolean;
 };
 
 function getTournamentStatusBadgeClass(status: TournamentStatus): string {
@@ -23,17 +26,21 @@ function getTournamentStatusBadgeClass(status: TournamentStatus): string {
   }
 }
 
-function StatusBadge({ status }: { status: TournamentStatus }) {
+function StatusBadge({ status, sentenceCase }: { status: TournamentStatus; sentenceCase: boolean }) {
   const isLive = status === "LIVE";
   return (
     <span className={getTournamentStatusBadgeClass(status)}>
       {isLive && <span className="sbLivePulse sbLivePulseInBadge" aria-hidden="true" />}
-      {status}
+      {sentenceCase ? getStatusLabel(status) : status}
     </span>
   );
 }
 
-export const TournamentRow = memo(function TournamentRow({ tournament, showStatusPill = true }: TournamentRowProps) {
+export const TournamentRow = memo(function TournamentRow({
+  tournament,
+  showStatusPill = true,
+  sentenceCaseStatus = false,
+}: TournamentRowProps) {
   // Determine lifecycle status from dates in tournament's timezone
   const lifecycleStatus: TournamentStatus = useMemo(() => {
     const now = new Date();
@@ -96,7 +103,7 @@ export const TournamentRow = memo(function TournamentRow({ tournament, showStatu
         </div>
 
         <div className="sbRowStatus" aria-hidden={!showStatusPill} aria-label={showStatusPill ? "Tournament status" : undefined}>
-          {showStatusPill ? <StatusBadge status={lifecycleStatus} /> : null}
+          {showStatusPill ? <StatusBadge status={lifecycleStatus} sentenceCase={sentenceCaseStatus} /> : null}
         </div>
 
         <div className="sbRowRight">

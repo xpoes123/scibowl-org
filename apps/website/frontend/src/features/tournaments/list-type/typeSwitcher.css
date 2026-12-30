@@ -1,5 +1,5 @@
-/* Temporary bar for comparing the /tournaments designs. */
-.tdSwitcher {
+/* Temporary bar for comparing the type options on /tournaments. */
+.ttSwitcher {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -10,12 +10,12 @@
   font-size: 15px;
 }
 
-.tdSwitcherLabel {
+.ttSwitcherLabel {
   padding: 0 8px 0 10px;
   color: #c3c8d4;
 }
 
-.tdSwitcherLink {
+.ttSwitcherLink {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -27,22 +27,22 @@
   text-decoration: none;
 }
 
-.tdSwitcherLink:hover {
+.ttSwitcherLink:hover {
   background: #3a404d;
 }
 
-.tdSwitcherLink:focus-visible {
+.ttSwitcherLink:focus-visible {
   outline: 2px solid #fff;
   outline-offset: -4px;
 }
 
-.tdSwitcherLink[aria-current] {
+.ttSwitcherLink[aria-current] {
   background: #fff;
   color: #22262f;
 }
 
 @media (max-width: 720px) {
-  .tdSwitcherLink {
+  .ttSwitcherLink {
     flex: 1 1 auto;
     min-width: 44px;
   }

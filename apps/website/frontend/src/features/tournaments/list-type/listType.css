@@ -1,0 +1,52 @@
+/*
+ * Temporary type options for the /tournaments list. Only font, weight, size and text color change here.
+ * Fonts: SIL Open Font License 1.1, see fonts/OFL-*.txt.
+ */
+
+@font-face {
+  font-family: "Instrument Sans Variable";
+  src: url("./fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader Variable";
+  src: url("./fonts/newsreader-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* 1: same font, lighter names */
+.ttList1 .sbRowName {
+  font-weight: 500;
+}
+
+/* 2: one new font */
+.ttList2,
+.ttList3 {
+  font-family: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+.ttList2 .sbRowName {
+  font-weight: 500;
+}
+
+.ttList2 .sbRowLocation,
+.ttList2 .sbRowDate {
+  color: #4a4f5a;
+}
+
+.ttList2 .sbBadgeCompleted,
+.ttList3 .sbBadgeCompleted {
+  color: #6b6f7a;
+}
+
+/* 3: serif names. The line height and margin center them on the row and still add up to the 21.6px of the 16px names. */
+.ttList3 .sbRowName {
+  font-family: "Newsreader Variable", Georgia, serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 25.6px;
+  margin-bottom: -4px;
+}
