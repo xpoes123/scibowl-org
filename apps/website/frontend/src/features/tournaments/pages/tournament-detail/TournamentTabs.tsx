@@ -155,8 +155,8 @@ function scrollTabRowOnWheel(e: WheelEvent) {
 function OverviewSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="py-6 first:pt-0 border-t border-[var(--sb-border)] first:border-t-0">
-      <h2 className="m-0 text-base font-semibold leading-6">{title}</h2>
-      <div className="mt-3">{children}</div>
+      <h2 className="sbSectionTitle">{title}</h2>
+      <div className="sbReading mt-3">{children}</div>
     </section>
   );
 }

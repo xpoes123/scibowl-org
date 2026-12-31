@@ -419,7 +419,7 @@ export function TeamDetailView({
       </div>
 
       <div>
-        <h3 className="m-0 text-sm font-semibold">
+        <h3 className="sbSectionTitle">
           {isCategoryMode ? `Player Statistics (${categoryLabel ?? categoryKey})` : "Player Statistics"}
         </h3>
         <div className="sbTopSpace">

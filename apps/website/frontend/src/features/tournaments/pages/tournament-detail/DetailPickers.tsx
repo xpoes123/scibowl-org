@@ -121,7 +121,7 @@ export function PlayerPicker({
         ) : (
           groups.map((g) => (
             <div key={g.key}>
-              <h4 className="m-0 text-sm font-semibold">{g.teamName}</h4>
+              <h4 className="sbSubTitle">{g.teamName}</h4>
               <div className="sbRosterGrid sbTopSpace">
                 {g.players.map((p) => (
                   <button key={p.id} type="button" className="sbRosterRow text-left" onClick={() => onSelect(p.id)}>
