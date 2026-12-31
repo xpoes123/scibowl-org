@@ -2102,6 +2102,8 @@ button.word.wordBold {
 
 .scoreboardDisplayRoot--large .scoresheetTable--projector th,
 .scoreboardDisplayRoot--large .scoresheetTable--projector td {
+  /* A row with a buzz is taller than its numbers, so center them on it. */
+  vertical-align: middle;
   border-right: 2px solid #000;
   border-bottom: 2px solid #000;
 }
