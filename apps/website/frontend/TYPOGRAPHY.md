@@ -1,10 +1,10 @@
 # Typography
 
-How text is sized and weighted on the website. It applies to the tournament page (`/tournaments/:slug`) and all of its tabs. The tournament list, home and packets pages have not moved to it yet.
+How text is sized and weighted on the website and in MoSS. On the website it applies to the tournament page (`/tournaments/:slug`) and all of its tabs; the tournament list, home and packets pages have not moved to it yet. In MoSS it applies everywhere, with the differences listed under [MoSS](#moss).
 
 ## Scale
 
-Five sizes and two weights. The sizes are variables in `src/index.css`.
+Five sizes and two weights. The sizes are variables in each app's `src/index.css`. The classes below are the website's.
 
 | Role | Size / line | Weight | Variable | Use it for | Class |
 |---|---|---|---|---|---|
@@ -24,7 +24,7 @@ Five sizes and two weights. The sizes are variables in `src/index.css`.
 4. **Links keep the size of the text around them.** They are blue (`#134a9c`) and 600.
 5. **Main tabs are 600, sub-tabs are 400.** The selected tab is marked by dark text and an underline, never by extra weight, so tabs do not shift when you switch.
 6. **Two text colors:** `--sb-text` for content, `--sb-muted` for labels and details. Green, red and the category colors carry meaning and are not decoration.
-7. **Capitals only for table column headers and status badges.** No italics.
+7. **Capitals only for table column headers and status badges.** No italics. Question text is the exception: see [MoSS](#moss).
 8. **Numbers in tables use `tabular-nums`,** so digits line up.
 
 ## Exceptions
@@ -32,6 +32,27 @@ Five sizes and two weights. The sizes are variables in `src/index.css`.
 - The head-to-head score is 40px, because it is the one result on that screen.
 - Question text and answers use a serif, to match MoSS.
 - Buzz markers inside question text and sort arrows are 10px, so they fit between the words.
+
+## MoSS
+
+MoSS uses the same sizes, weights and variable names. What each role is there:
+
+| Role | In MoSS |
+|---|---|
+| Page title | The page name, and the title of a window such as New Game |
+| Section title | Rosters and Packet in New Game, the packet name and Scoresheet during a game, a packet on the live status page |
+| Subheading | The name of an option you can pick, the title of a small popup, a team on the live status page |
+| Reading text | Question text and answers |
+| Body | Buttons, fields and their labels (labels are 600), the scoresheet |
+| Caption | Badges, keyboard hints, details on the live status page |
+
+Differences:
+
+- TOSSUP, BONUS and ANSWER are in capitals, and the question format is in italics, because they are part of the question text. On the website, "Tossup" and "Bonus" are headings for a card, so they are not.
+- Bold inside a question is 700, because it comes from the packet and the serif has only that bold.
+- Correct and Incorrect, and the two timers, are 16px, because they are used in a hurry.
+- Scoresheet column headers are 14px and not in capitals.
+- The projector and the large scoreboard have their own sizes (18 to 96px) and 700, because they are read from across a room.
 
 ## Adding something new
 

@@ -5347,7 +5347,7 @@ function ModeratorApp() {
                 <div className="modalBody">
                   <div className="packetRow" style={{ marginBottom: 14 }}>
                     <div className="packetMeta">
-                      <div className="fieldLabel">Rosters</div>
+                      <div className="sectionLabel">Rosters</div>
                       <div className="packetBox">
                         <div className="packetBoxText">
                           <div className="packetName">{draftRosterChoice.label}</div>
@@ -5439,7 +5439,7 @@ function ModeratorApp() {
                   <div className="modalFooter">
                     <div className="packetRow">
                       <div className="packetMeta">
-                        <div className="fieldLabel">
+                        <div className="sectionLabel">
                           Packet <span className="required">*</span>
                         </div>
                         <div className="packetBox">
@@ -6646,7 +6646,7 @@ function ModeratorApp() {
                 );
               })()}
 
-              <div className="attemptPopupButtons">
+              <div className="attemptPopupButtons attemptPopupJudge">
                 <button
                   type="button"
                   onClick={() => {
@@ -6692,7 +6692,7 @@ function ModeratorApp() {
               onMouseDown={keepFocusOnMouseDown}
               style={{ left: bonusResultEditor.left, top: bonusResultEditor.top }}
             >
-              <div className="attemptPopupButtons">
+              <div className="attemptPopupButtons attemptPopupJudge">
                 <button
                   type="button"
                   disabled={disabled}

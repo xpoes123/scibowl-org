@@ -97,7 +97,7 @@ export default function TournamentChooserModal({
         </div>
         <div className="modalBody">
           <div className="packetBox" style={{ marginBottom: 12 }}>
-            <label style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <label className="chooserToggle">
               <input
                 type="checkbox"
                 checked={showAll}
